@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <title>US Airport Pulse | Browse</title>
+</head>
+<body data-page="browse">
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>US Airport Pulse</strong><small>21 airports / daily</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Today</a><a class="active" href="browse.html">Browse</a><a href="trends.html">Trends</a></nav><button class="install-button" data-install hidden>Install app</button></header>
+    <main>
+      <section class="page-intro"><div class="eyebrow">Browse / airport index</div><h1>Find your airport signal.</h1><p>Search, filter, sort every tracked airport, and star the places you want to keep close.</p></section>
+      <section class="control-panel" aria-label="Airport filters">
+        <label class="search-field"><span>Search airports</span><input type="search" placeholder="Try Atlanta, JFK, or Pacific" data-search></label>
+        <label><span>Region</span><select data-region><option value="all">All regions</option></select></label>
+        <label><span>Signal</span><select data-signal-filter><option value="all">All signals</option><option value="pressure">Delay pressure</option><option value="activity">Aircraft active</option><option value="clear">Clear</option></select></label>
+        <label><span>Sort by</span><select data-sort><option value="pressure_score">Pressure score</option><option value="arrival_delay_minutes">Arrival delay</option><option value="departure_delay_minutes">Departure delay</option><option value="aircraft_observed">Aircraft observed</option><option value="delay_events">Delay events</option><option value="item">Airport name</option></select></label>
+        <button class="filter-toggle" data-shortlist aria-pressed="false">☆ Shortlist only</button>
+      </section>
+      <section class="browse-meta"><strong data-browse-count>-- airports</strong><span>Sorted by <span data-sort-label>pressure score</span></span><span data-browse-date>Loading snapshot...</span><button class="sort-direction" data-direction aria-label="Toggle sort direction">↓</button></section>
+      <section class="table-shell"><div class="table-scroll"><table class="data-table browse-table"><thead><tr><th>Keep</th><th>Airport</th><th>Region</th><th>Pressure</th><th>Arrivals</th><th>Departures</th><th>Aircraft</th><th>Events</th><th>Status</th></tr></thead><tbody data-browse-table><tr><td colspan="9" class="empty-state">Loading rows...</td></tr></tbody></table></div></section>
+      <section class="tip-row"><div class="tip-icon">✦</div><p><strong>Your shortlist stays on this device.</strong> Stars are saved in your browser, so you can return to the same airports after a reload or while offline.</p></section>
+    </main>
+    <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

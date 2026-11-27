@@ -1,0 +1,314 @@
+const METRICS = {
+  pressure_score: "Pressure score",
+  arrival_delay_minutes: "Arrival delay minutes",
+  departure_delay_minutes: "Departure delay minutes",
+  ground_stop: "Ground stops",
+  ground_delay: "Ground-delay programs",
+  closure: "Closures",
+  delay_events: "Delay events",
+  aircraft_observed: "Aircraft observed",
+  on_ground_aircraft: "On-ground aircraft",
+  airborne_aircraft: "Airborne aircraft",
+  arrival_rate: "Arrival rate"
+};
+const NUMERIC = Object.keys(METRICS).filter(key => key !== "pressure_score");
+const COLORS = ["#0e8f86", "#d47743", "#6d63c7", "#a36a29", "#2d9d65", "#cc5d78", "#2876a9", "#8a8e35"];
+const state = { rows: [], status: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set() };
+
+document.addEventListener("DOMContentLoaded", init);
+
+async function init() {
+  registerServiceWorker();
+  setupInstallPrompt();
+  state.shortlist = new Set(JSON.parse(localStorage.getItem("airport-pulse-shortlist") || "[]"));
+  try {
+    const [rows, status] = await Promise.all([loadCSV("data/history.csv"), loadJSON("data/status.json")]);
+    state.rows = rows;
+    state.status = status || {};
+  } catch (error) {
+    showError("Data is not available yet. Run the pipeline once, then reload this page.");
+    return;
+  }
+  state.dates = [...new Set(state.rows.map(row => row.date).filter(Boolean))].sort();
+  state.latestDate = state.dates.at(-1) || null;
+  state.previousDate = state.dates.at(-2) || null;
+  state.current = combineRows(state.latestDate);
+  state.previous = combineRows(state.previousDate);
+  if (document.body.dataset.page === "today") renderToday();
+  if (document.body.dataset.page === "browse") setupBrowse();
+  if (document.body.dataset.page === "trends") setupTrends();
+}
+
+async function loadJSON(path) {
+  const key = `airport-pulse:${path}`;
+  try {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) throw new Error(response.statusText);
+    const data = await response.json();
+    localStorage.setItem(key, JSON.stringify(data));
+    return data;
+  } catch (error) {
+    const cached = localStorage.getItem(key);
+    if (cached) return JSON.parse(cached);
+    throw error;
+  }
+}
+
+async function loadCSV(path) {
+  const key = `airport-pulse:${path}`;
+  try {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) throw new Error(response.statusText);
+    const text = await response.text();
+    localStorage.setItem(key, text);
+    return parseCSV(text);
+  } catch (error) {
+    const cached = localStorage.getItem(key);
+    if (cached) return parseCSV(cached);
+    throw error;
+  }
+}
+
+function parseCSV(text) {
+  const lines = [];
+  let row = [], value = "", quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    const next = text[index + 1];
+    if (char === '"' && quoted && next === '"') { value += '"'; index += 1; continue; }
+    if (char === '"') { quoted = !quoted; continue; }
+    if (char === "," && !quoted) { row.push(value); value = ""; continue; }
+    if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && next === "\n") index += 1;
+      row.push(value); value = "";
+      if (row.some(cell => cell.length)) lines.push(row);
+      row = [];
+      continue;
+    }
+    value += char;
+  }
+  if (value.length || row.length) { row.push(value); lines.push(row); }
+  const headers = lines.shift() || [];
+  return lines.map(cells => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])));
+}
+
+function number(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const result = Number(value);
+  return Number.isFinite(result) ? result : null;
+}
+
+function combineRows(date) {
+  if (!date) return {};
+  const combined = {};
+  state.rows.filter(row => row.date === date).forEach(row => {
+    const item = combined[row.item_id] ||= { date, item_id: row.item_id, item: row.item, region: row.region, sources: [] };
+    if (!item.sources.includes(row.source)) item.sources.push(row.source);
+    NUMERIC.forEach(field => {
+      const value = number(row[field]);
+      if (value !== null && item[field] === undefined) item[field] = value;
+    });
+  });
+  Object.values(combined).forEach(item => NUMERIC.forEach(field => { if (item[field] === undefined) item[field] = 0; }));
+  return combined;
+}
+
+function pressureScore(item) {
+  return (item.arrival_delay_minutes || 0) + (item.departure_delay_minutes || 0) + (item.ground_stop || 0) * 30 + (item.ground_delay || 0) * 15 + (item.closure || 0) * 60 + (item.delay_events || 0) * 5;
+}
+
+function setText(selector, value) { const element = document.querySelector(selector); if (element) element.textContent = value; }
+function fmt(value, digits = 0) { return value === null || value === undefined || Number.isNaN(Number(value)) ? "-" : Number(value).toLocaleString(undefined, { maximumFractionDigits: digits }); }
+function fmtMinutes(value) { return value ? `${fmt(value)}m` : "0m"; }
+function fmtSigned(value, suffix = "") { return `${value > 0 ? "+" : ""}${fmt(value)}${suffix}`; }
+function esc(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char])); }
+function formatDate(value) { return value ? new Date(`${value}T12:00:00Z`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "-"; }
+function formatTime(value) { return value ? new Date(value).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }) : "-"; }
+
+function signalFor(item) {
+  const pressure = pressureScore(item);
+  if (pressure >= 90) return { label: "High pressure", className: "high" };
+  if (pressure >= 25) return { label: "Pressure", className: "pressure" };
+  if ((item.aircraft_observed || 0) > 0) return { label: "Active", className: "" };
+  return { label: "Clear", className: "" };
+}
+
+function renderToday() {
+  const items = Object.values(state.current).sort((a, b) => pressureScore(b) - pressureScore(a) || b.aircraft_observed - a.aircraft_observed);
+  const sourceByName = Object.fromEntries((state.status.sources || []).map(source => [source.name, source]));
+  const aircraft = items.reduce((sum, item) => sum + (item.aircraft_observed || 0), 0);
+  const events = items.reduce((sum, item) => sum + (item.delay_events || 0), 0);
+  setText("[data-items]", fmt(state.status.items || items.length));
+  setText("[data-aircraft]", fmt(aircraft));
+  setText("[data-events]", fmt(events));
+  setText("[data-days]", fmt(state.status.days_with_success || state.dates.length));
+  setText("[data-radar-value]", fmt(state.status.items || items.length));
+  setText("[data-last-run]", formatTime(state.status.run_time));
+  setText("[data-signal]", sourceByName.faa?.ok && sourceByName.opensky?.ok ? "strong" : "partial");
+  setText("[data-live-note]", `${formatDate(state.latestDate)} snapshot / ${fmt(state.status.items || items.length)} airports tracked`);
+  const sampleBadge = document.querySelector("[data-sample-badge]");
+  if (sampleBadge) sampleBadge.hidden = !state.status.sample_data;
+  ["faa", "opensky"].forEach(name => {
+    const result = sourceByName[name];
+    setText(`[data-source-${name}]`, result ? `${result.ok ? "OK" : "Failed"} / ${result.count || 0} rows` : "No result");
+    const dot = document.querySelector(`[data-source-dot-${name}]`);
+    if (dot) dot.className = `source-status ${result?.ok ? "good" : "warn"}`;
+  });
+  const table = document.querySelector("[data-airport-table]");
+  if (table) table.innerHTML = items.map(item => {
+    const signal = signalFor(item);
+    return `<tr><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty-state">No airport rows for the latest date.</td></tr>`;
+  const moves = biggestMoves();
+  const moveList = document.querySelector("[data-move-list]");
+  if (moveList) moveList.innerHTML = moves.map((move, index) => {
+    const hasPressure = move.pressureDelta !== 0;
+    const value = hasPressure ? `${fmtSigned(move.pressureDelta)} pressure` : `${fmtSigned(move.activityDelta)} aircraft`;
+    const cls = (hasPressure ? move.pressureDelta : move.activityDelta) > 0 ? "trend-up" : "trend-down";
+    return `<div class="move-row"><span class="move-rank">0${index + 1}</span><div><strong>${esc(move.item_id)} / ${esc(move.item)}</strong><small>${hasPressure ? "FAA pressure score" : "OpenSky activity"} vs ${formatDate(state.previousDate)}</small></div><span class="move-value ${cls}">${value}</span></div>`;
+  }).join("") || `<div class="empty-state">A second successful date is needed for day-over-day moves.</div>`;
+}
+
+function biggestMoves() {
+  if (!state.previousDate) return [];
+  return Object.values(state.current).map(item => {
+    const old = state.previous[item.item_id] || {};
+    const pressureDelta = pressureScore(item) - pressureScore(old);
+    const activityDelta = (item.aircraft_observed || 0) - (old.aircraft_observed || 0);
+    return { ...item, pressureDelta, activityDelta, move: Math.abs(pressureDelta) || Math.abs(activityDelta) };
+  }).sort((a, b) => b.move - a.move || a.item_id.localeCompare(b.item_id)).slice(0, 5);
+}
+
+function setupBrowse() {
+  const regions = [...new Set(Object.values(state.current).map(item => item.region).filter(Boolean))].sort();
+  const regionSelect = document.querySelector("[data-region]");
+  regions.forEach(region => regionSelect?.insertAdjacentHTML("beforeend", `<option value="${esc(region)}">${esc(region)}</option>`));
+  document.querySelector("[data-search]")?.addEventListener("input", event => { state.browse.search = event.target.value.toLowerCase(); renderBrowse(); });
+  document.querySelector("[data-region]")?.addEventListener("change", event => { state.browse.region = event.target.value; renderBrowse(); });
+  document.querySelector("[data-signal-filter]")?.addEventListener("change", event => { state.browse.signal = event.target.value; renderBrowse(); });
+  document.querySelector("[data-sort]")?.addEventListener("change", event => { state.browse.sort = event.target.value; renderBrowse(); });
+  document.querySelector("[data-direction]")?.addEventListener("click", () => { state.browse.direction = state.browse.direction === "desc" ? "asc" : "desc"; renderBrowse(); });
+  document.querySelector("[data-shortlist]")?.addEventListener("click", event => { state.browse.shortlist = !state.browse.shortlist; event.currentTarget.setAttribute("aria-pressed", state.browse.shortlist); renderBrowse(); });
+  document.querySelector("[data-browse-table]")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-star]");
+    if (!button) return;
+    const id = button.dataset.star;
+    if (state.shortlist.has(id)) state.shortlist.delete(id); else state.shortlist.add(id);
+    localStorage.setItem("airport-pulse-shortlist", JSON.stringify([...state.shortlist]));
+    renderBrowse();
+  });
+  renderBrowse();
+}
+
+function renderBrowse() {
+  const { search, region, signal, sort, direction, shortlist } = state.browse;
+  let items = Object.values(state.current).filter(item => {
+    const signalInfo = signalFor(item);
+    const searchMatch = !search || `${item.item} ${item.item_id} ${item.region}`.toLowerCase().includes(search);
+    const regionMatch = region === "all" || item.region === region;
+    const signalMatch = signal === "all" || (signal === "pressure" && pressureScore(item) >= 25) || (signal === "activity" && item.aircraft_observed > 0) || (signal === "clear" && pressureScore(item) < 25);
+    return searchMatch && regionMatch && signalMatch && (!shortlist || state.shortlist.has(item.item_id));
+  });
+  items.sort((a, b) => {
+    const first = sort === "pressure_score" ? pressureScore(a) : sort === "item" ? a.item.localeCompare(b.item) : (a[sort] || 0);
+    const second = sort === "pressure_score" ? pressureScore(b) : sort === "item" ? b.item.localeCompare(a.item) : (b[sort] || 0);
+    return sort === "item" ? (direction === "desc" ? second : first) : (direction === "desc" ? second - first : first - second);
+  });
+  setText("[data-browse-count]", `${items.length} airport${items.length === 1 ? "" : "s"}`);
+  setText("[data-sort-label]", METRICS[sort] || sort);
+  setText("[data-browse-date]", `${formatDate(state.latestDate)} snapshot`);
+  setText("[data-direction]", direction === "desc" ? "↓" : "↑");
+  const table = document.querySelector("[data-browse-table]");
+  if (table) table.innerHTML = items.map(item => {
+    const signalInfo = signalFor(item);
+    return `<tr><td><button class="star-button" data-star="${esc(item.item_id)}" aria-label="${state.shortlist.has(item.item_id) ? "Remove" : "Add"} ${esc(item.item_id)} ${state.shortlist.has(item.item_id) ? "from" : "to"} shortlist" aria-pressed="${state.shortlist.has(item.item_id)}">${state.shortlist.has(item.item_id) ? "★" : "☆"}</button></td><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td class="number">${fmt(item.delay_events)}</td><td><span class="signal-pill ${signalInfo.className}">${signalInfo.label}</span></td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="empty-state">No airports match those filters.</td></tr>`;
+}
+
+function setupTrends() {
+  const metricSelect = document.querySelector("[data-metric]");
+  Object.entries(METRICS).forEach(([key, label]) => metricSelect?.insertAdjacentHTML("beforeend", `<option value="${key}">${label}</option>`));
+  const items = Object.values(state.current).sort((a, b) => a.item.localeCompare(b.item));
+  state.selectedItems = new Set(items.slice(0, 5).map(item => item.item_id));
+  const controls = document.querySelector("[data-item-controls]");
+  if (controls) controls.innerHTML = items.map(item => `<label class="checkbox-chip"><input type="checkbox" value="${esc(item.item_id)}" ${state.selectedItems.has(item.item_id) ? "checked" : ""}>${esc(item.item_id)}</label>`).join("");
+  metricSelect?.addEventListener("change", event => { state.metric = event.target.value; renderTrends(); });
+  controls?.addEventListener("change", event => { if (event.target.type !== "checkbox") return; if (event.target.checked) state.selectedItems.add(event.target.value); else state.selectedItems.delete(event.target.value); renderTrends(); });
+  renderTrends();
+}
+
+function renderTrends() {
+  setText("[data-chart-title]", `${METRICS[state.metric]} over time`);
+  setText("[data-trend-date]", `${state.dates.length} day${state.dates.length === 1 ? "" : "s"} in history / through ${formatDate(state.latestDate)}`);
+  const selected = [...state.selectedItems];
+  const series = selected.map((id, index) => ({ name: id, color: COLORS[index % COLORS.length], values: state.dates.map(date => number(combineRows(date)[id]?.[state.metric === "pressure_score" ? "pressure_score" : state.metric]) ?? (state.metric === "pressure_score" && combineRows(date)[id] ? pressureScore(combineRows(date)[id]) : null)) }));
+  drawLineChart(document.querySelector("[data-main-chart]"), series, state.dates);
+  const legend = document.querySelector("[data-main-legend]");
+  if (legend) legend.innerHTML = series.map(item => `<span><i style="background:${item.color}"></i>${esc(item.name)}</span>`).join("");
+  renderFindings();
+}
+
+function renderFindings() {
+  const items = Object.values(state.current);
+  const firstDate = state.dates[0];
+  const snapshots = date => combineRows(date);
+  const pressureChange = items.map(item => ({ label: item.item_id, value: pressureScore(item) - pressureScore(snapshots(firstDate)[item.item_id] || {}) })).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+  const busiest = items.map(item => ({ label: item.item_id, value: average(state.dates.map(date => snapshots(date)[item.item_id]?.aircraft_observed || 0)) })).sort((a, b) => b.value - a.value);
+  const spread = items.map(item => { const values = state.dates.map(date => pressureScore(snapshots(date)[item.item_id] || {})); return { label: item.item_id, value: Math.max(...values) - Math.min(...values) }; }).sort((a, b) => b.value - a.value);
+  const dayPressure = state.dates.map(date => ({ label: date.slice(5), value: Object.values(snapshots(date)).reduce((sum, item) => sum + pressureScore(item), 0) })).sort((a, b) => b.value - a.value);
+  const delayWinner = pressureChange[0] || { label: "-", value: 0 };
+  const activityWinner = busiest[0] || { label: "-", value: 0 };
+  const spreadWinner = spread[0] || { label: "-", value: 0 };
+  const dayWinner = dayPressure[0] || { label: "-", value: 0 };
+  setText("[data-finding-title-delay]", `${delayWinner.label} moved ${delayWinner.value >= 0 ? "up" : "down"} the most`);
+  setText("[data-finding-copy-delay]", `${delayWinner.label} changed by ${fmtSigned(delayWinner.value)} pressure points between ${formatDate(firstDate)} and ${formatDate(state.latestDate)}. The score adds delay minutes to weighted ground stops, ground-delay programs, closures, and event counts.`);
+  setText("[data-finding-title-activity]", `${activityWinner.label} had the busiest airspace`);
+  setText("[data-finding-copy-activity]", `${activityWinner.label} averaged ${fmt(activityWinner.value)} observed aircraft per recorded day. The average is calculated from OpenSky snapshots near the tracked airport.`);
+  setText("[data-finding-title-spread]", `${spreadWinner.label} had the widest pressure range`);
+  setText("[data-finding-copy-spread]", `${spreadWinner.label} covered ${fmt(spreadWinner.value)} pressure points from its lowest to highest day. A larger range means a more variable FAA event picture in this history.`);
+  setText("[data-finding-title-day]", `${dayWinner.label} was the highest-pressure day`);
+  setText("[data-finding-copy-day]", `The network totaled ${fmt(dayWinner.value)} pressure points on ${formatDate(state.dates.find(date => date.slice(5) === dayWinner.label) || state.latestDate)}. Each day is the sum of every tracked airport's pressure score.`);
+  drawBars(document.querySelector("[data-finding-chart-delay]"), pressureChange.slice(0, 8));
+  drawBars(document.querySelector("[data-finding-chart-activity]"), busiest.slice(0, 8));
+  drawBars(document.querySelector("[data-finding-chart-spread]"), spread.slice(0, 8));
+  drawBars(document.querySelector("[data-finding-chart-day]"), [...dayPressure].reverse());
+}
+
+function average(values) { return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0; }
+
+function drawLineChart(canvas, series, labels) {
+  if (!canvas) return;
+  const { ctx, width, height } = chartContext(canvas, 300);
+  const values = series.flatMap(item => item.values.filter(value => value !== null));
+  const max = Math.max(1, ...values); const min = Math.min(0, ...values); const range = max - min || 1;
+  const pad = { left: 43, right: 18, top: 16, bottom: 31 }; const plotWidth = width - pad.left - pad.right; const plotHeight = height - pad.top - pad.bottom;
+  ctx.font = "10px Inter, sans-serif"; ctx.lineWidth = 1; ctx.strokeStyle = "#e6ece8"; ctx.fillStyle = "#82908e";
+  for (let step = 0; step <= 4; step += 1) { const y = pad.top + plotHeight * step / 4; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke(); ctx.fillText(fmt(max - range * step / 4), 2, y + 3); }
+  labels.forEach((label, index) => { if (index === 0 || index === labels.length - 1 || index === Math.floor(labels.length / 2)) { const x = pad.left + (labels.length === 1 ? 0 : plotWidth * index / (labels.length - 1)); ctx.fillText(label.slice(5), x - 15, height - 8); } });
+  series.forEach(item => {
+    ctx.strokeStyle = item.color; ctx.lineWidth = 2.4; ctx.beginPath(); let started = false;
+    item.values.forEach((value, index) => { if (value === null) { started = false; return; } const x = pad.left + (labels.length === 1 ? plotWidth / 2 : plotWidth * index / (labels.length - 1)); const y = pad.top + (max - value) / range * plotHeight; if (!started) ctx.moveTo(x, y); else ctx.lineTo(x, y); started = true; });
+    ctx.stroke();
+    item.values.forEach((value, index) => { if (value === null) return; const x = pad.left + (labels.length === 1 ? plotWidth / 2 : plotWidth * index / (labels.length - 1)); const y = pad.top + (max - value) / range * plotHeight; ctx.fillStyle = item.color; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); });
+  });
+}
+
+function drawBars(canvas, entries) {
+  if (!canvas) return;
+  const { ctx, width, height } = chartContext(canvas, 120); const max = Math.max(1, ...entries.map(entry => Math.abs(entry.value))); const rowHeight = Math.min(20, (height - 8) / Math.max(1, entries.length));
+  ctx.font = "10px Inter, sans-serif";
+  entries.forEach((entry, index) => { const y = 5 + index * rowHeight; const barWidth = Math.abs(entry.value) / max * Math.max(50, width - 100); ctx.fillStyle = index === 0 ? "#0e8f86" : "#b8d9d3"; ctx.fillRect(55, y + 2, barWidth, Math.max(7, rowHeight - 7)); ctx.fillStyle = "#627171"; ctx.fillText(entry.label, 0, y + 11); ctx.fillText(fmt(entry.value), Math.min(width - 27, 61 + barWidth), y + 11); });
+}
+
+function chartContext(canvas, fallbackHeight) {
+  const width = Math.max(300, Math.floor(canvas.getBoundingClientRect().width || 700)); const height = fallbackHeight; const scale = Math.min(window.devicePixelRatio || 1, 2); canvas.width = width * scale; canvas.height = height * scale; canvas.style.height = `${height}px`; const ctx = canvas.getContext("2d"); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, width, height); return { ctx, width, height };
+}
+
+function showError(message) { document.querySelectorAll(".empty-state").forEach(element => { element.textContent = message; }); }
+
+function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {}); }
+
+function setupInstallPrompt() {
+  let deferred;
+  window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); deferred = event; document.querySelectorAll("[data-install]").forEach(button => { button.hidden = false; button.onclick = async () => { deferred.prompt(); await deferred.userChoice; deferred = null; button.hidden = true; }; }); });
+}

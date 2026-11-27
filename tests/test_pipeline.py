@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import csv
+import gzip
+import json
+from pathlib import Path
+
+import pipeline
+
+
+def test_faa_source_becomes_common_columns() -> None:
+    payload = [
+        {
+            "airportId": "ATL",
+            "arrivalDelay": {"averageDelay": 24},
+            "departureDelay": {"averageDelay": 18},
+            "groundStop": None,
+            "groundDelay": {"averageDelay": 20},
+            "airportClosure": None,
+            "airportConfig": {"arrivalRate": 42},
+        }
+    ]
+    rows = pipeline.normalize_faa(payload, "2026-11-26")
+    atl = next(row for row in rows if row["item_id"] == "ATL")
+    assert set(pipeline.FIELDNAMES) == set(atl)
+    assert atl["arrival_delay_minutes"] == 24
+    assert atl["departure_delay_minutes"] == 18
+    assert atl["ground_delay"] == 1
+    assert atl["arrival_rate"] == 42
+
+
+def test_opensky_source_counts_aircraft_near_each_airport() -> None:
+    airport = pipeline.AIRPORT_BY_ID["ATL"]
+    payload = {
+        "states": [
+            ["a", "A", "US", None, 0, airport["lon"], airport["lat"], 10000, False],
+            ["b", "B", "US", None, 0, airport["lon"] + 0.1, airport["lat"] + 0.1, 0, True],
+            ["c", "C", "US", None, 0, -100, 40, 0, True],
+        ]
+    }
+    rows = pipeline.normalize_opensky(payload, "2026-11-26")
+    atl = next(row for row in rows if row["item_id"] == "ATL")
+    assert atl["aircraft_observed"] == 2
+    assert atl["on_ground_aircraft"] == 1
+    assert atl["airborne_aircraft"] == 1
+
+
+def test_moverule_uses_pressure_change_then_activity_change() -> None:
+    rows = [
+        {"date": "2026-11-25", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "10", "departure_delay_minutes": "10", "ground_stop": "0", "ground_delay": "0", "closure": "0", "delay_events": "1", "aircraft_observed": "0"},
+        {"date": "2026-11-25", "item_id": "DFW", "item": "Dallas", "region": "South Central", "source": "opensky", "aircraft_observed": "10"},
+        {"date": "2026-11-26", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "40", "departure_delay_minutes": "20", "ground_stop": "1", "ground_delay": "0", "closure": "0", "delay_events": "2", "aircraft_observed": "0"},
+        {"date": "2026-11-26", "item_id": "DFW", "item": "Dallas", "region": "South Central", "source": "opensky", "aircraft_observed": "25"},
+    ]
+    moves = pipeline.biggest_moves(rows, "2026-11-26")
+    assert moves[0]["item_id"] == "ATL"
+    assert moves[0]["pressure_delta"] > 0
+    assert moves[1]["item_id"] == "DFW"
+    assert moves[1]["activity_delta"] == 15
+
+
+def test_history_rebuild_replaces_a_same_day_source_without_duplicates(tmp_path: Path) -> None:
+    raw_root = tmp_path / "raw"
+    date = "2026-11-26"
+    faa_path = raw_root / date / "faa.json.gz"
+    faa_path.parent.mkdir(parents=True)
+    payload = [{"airportId": "ATL", "arrivalDelay": {"averageDelay": 11}}]
+    with gzip.open(faa_path, "wb") as stream:
+        stream.write(json.dumps(payload).encode())
+    original_raw = pipeline.RAW_DIR
+    try:
+        pipeline.RAW_DIR = raw_root
+        output = tmp_path / "history.csv"
+        first = pipeline.build_history(output)
+        assert len(first) == len(pipeline.AIRPORTS)
+        payload[0]["arrivalDelay"]["averageDelay"] = 44
+        with gzip.open(faa_path, "wb") as stream:
+            stream.write(json.dumps(payload).encode())
+        second = pipeline.build_history(output)
+        assert len(second) == len(pipeline.AIRPORTS)
+        with output.open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+        atl = next(row for row in rows if row["item_id"] == "ATL")
+        assert atl["arrival_delay_minutes"] == "44"
+    finally:
+        pipeline.RAW_DIR = original_raw

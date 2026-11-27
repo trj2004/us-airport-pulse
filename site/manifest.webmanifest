@@ -1,0 +1,10 @@
+{
+  "name": "US Airport Pulse",
+  "short_name": "Airport Pulse",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "description": "Daily U.S. airport delay events and observed aircraft activity.",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

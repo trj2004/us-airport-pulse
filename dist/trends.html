@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <title>US Airport Pulse | Trends</title>
+</head>
+<body data-page="trends">
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>US Airport Pulse</strong><small>21 airports / daily</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Today</a><a href="browse.html">Browse</a><a class="active" href="trends.html">Trends</a></nav><button class="install-button" data-install hidden>Install app</button></header>
+    <main>
+      <section class="page-intro trend-intro"><div class="eyebrow">Trends / computed in your browser</div><h1>Read the air network as a timeline.</h1><p>Every number below is calculated from the raw-built history file in your browser. Select a metric and choose the airports you want to compare.</p></section>
+      <section class="trend-controls">
+        <label><span>Metric</span><select data-metric></select></label>
+        <div class="item-picker"><span>Airports shown</span><div class="checkbox-grid" data-item-controls></div></div>
+      </section>
+      <section class="chart-card main-chart-card"><div class="chart-head"><div><div class="eyebrow">History explorer</div><h2 data-chart-title>Metric over time</h2></div><span class="chart-note" data-trend-date>Loading history...</span></div><canvas class="chart" data-main-chart aria-label="Selected metric over time"></canvas><div class="legend" data-main-legend></div></section>
+
+      <section class="finding-grid">
+        <article class="finding-card finding-wide"><div class="eyebrow">Finding 01 / delay pressure</div><h2 data-finding-title-delay>Loading the largest pressure change...</h2><p data-finding-copy-delay>We are calculating the change from the first recorded date to the latest date.</p><canvas class="mini-chart" data-finding-chart-delay></canvas></article>
+        <article class="finding-card"><div class="eyebrow">Finding 02 / activity</div><h2 data-finding-title-activity>Loading busiest airport...</h2><p data-finding-copy-activity>Average observed aircraft will appear here.</p><canvas class="mini-chart" data-finding-chart-activity></canvas></article>
+        <article class="finding-card"><div class="eyebrow">Finding 03 / spread</div><h2 data-finding-title-spread>Loading widest spread...</h2><p data-finding-copy-spread>We are measuring each airport's range of pressure scores.</p><canvas class="mini-chart" data-finding-chart-spread></canvas></article>
+        <article class="finding-card finding-wide"><div class="eyebrow">Finding 04 / national pressure</div><h2 data-finding-title-day>Loading highest-pressure day...</h2><p data-finding-copy-day>Daily pressure is the sum of each airport's FAA pressure score.</p><canvas class="mini-chart" data-finding-chart-day></canvas></article>
+      </section>
+      <section class="method-card"><div class="method-number">04</div><div><div class="eyebrow">Method note</div><h2>Transparent by design.</h2><p>Pressure is an analysis score, not an FAA rating: delay minutes are combined with weighted restriction flags and event counts. Aircraft activity is kept separate because it comes from a different source and represents a snapshot, not scheduled flights.</p></div></section>
+    </main>
+    <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

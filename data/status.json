@@ -1,0 +1,25 @@
+{
+  "run_time": "2026-11-27T04:22:59.499113Z",
+  "first_run_date": "2026-11-21",
+  "days_with_success": 7,
+  "items": 21,
+  "new_today": 0,
+  "gone_today": 0,
+  "sources": [
+    {
+      "name": "faa",
+      "format": "json",
+      "ok": true,
+      "count": 21,
+      "error": null
+    },
+    {
+      "name": "opensky",
+      "format": "json",
+      "ok": true,
+      "count": 21,
+      "error": null
+    }
+  ],
+  "sample_data": false
+}
