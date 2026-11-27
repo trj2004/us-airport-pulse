@@ -1,14 +1,14 @@
 # Airport Pulse for 2026-11-27
 
 Tracked airports: **21**
-Successful days: **7**
+Successful days: **1**
 
 ## Biggest moves
 
-- **IAH - George Bush Houston**: down; pressure change -131, aircraft activity change -21.
-- **DFW - Dallas Fort Worth**: down; pressure change -94, aircraft activity change -22.
-- **HNL - Daniel K. Inouye Honolulu**: down; pressure change -91, aircraft activity change -9.
-- **SEA - Seattle-Tacoma**: down; pressure change -90, aircraft activity change -10.
-- **ATL - Hartsfield-Jackson Atlanta**: down; pressure change -68, aircraft activity change -22.
+- **LAX - Los Angeles International**: activity changed; pressure change +0, aircraft activity change +20.
+- **SFO - San Francisco International**: activity changed; pressure change +0, aircraft activity change +19.
+- **FLL - Fort Lauderdale**: activity changed; pressure change +0, aircraft activity change +14.
+- **MIA - Miami International**: activity changed; pressure change +0, aircraft activity change +13.
+- **MSP - Minneapolis-Saint Paul**: activity changed; pressure change +0, aircraft activity change +13.
 
 Sources: FAA NAS Status and OpenSky state vectors. Aircraft activity is an observed snapshot, not an airline schedule.

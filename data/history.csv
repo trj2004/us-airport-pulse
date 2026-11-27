@@ -1,295 +1,43 @@
 date,item_id,item,source,region,arrival_delay_minutes,departure_delay_minutes,ground_stop,ground_delay,closure,delay_events,aircraft_observed,on_ground_aircraft,airborne_aircraft,arrival_rate
-2026-11-21,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,72
-2026-11-21,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,12,3,9,
-2026-11-21,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,57
-2026-11-21,BOS,Boston Logan,opensky,Northeast,,,,,,,31,8,23,
-2026-11-21,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,67
-2026-11-21,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,37,10,27,
-2026-11-21,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,70
-2026-11-21,DEN,Denver International,opensky,Mountain,,,,,,,22,6,16,
-2026-11-21,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,71
-2026-11-21,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,17,5,12,
-2026-11-21,DTW,Detroit Metro,faa,Midwest,33,22,0,0,0,2,,,,55
-2026-11-21,DTW,Detroit Metro,opensky,Midwest,,,,,,,13,4,9,
-2026-11-21,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,59
-2026-11-21,EWR,Newark Liberty,opensky,Northeast,,,,,,,37,10,27,
-2026-11-21,FLL,Fort Lauderdale,faa,Southeast,37,24,0,1,0,3,,,,54
-2026-11-21,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,47,13,34,
-2026-11-21,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,52
-2026-11-21,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,28,7,21,
-2026-11-21,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,61
-2026-11-21,IAH,George Bush Houston,opensky,South Central,,,,,,,39,10,29,
-2026-11-21,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,60
-2026-11-21,JFK,John F. Kennedy,opensky,Northeast,,,,,,,37,10,27,
-2026-11-21,LAS,Harry Reid International,faa,West,32,21,0,0,0,2,,,,65
-2026-11-21,LAS,Harry Reid International,opensky,West,,,,,,,19,5,14,
-2026-11-21,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
-2026-11-21,LAX,Los Angeles International,opensky,West,,,,,,,32,8,24,
-2026-11-21,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,66
-2026-11-21,MCO,Orlando International,opensky,Southeast,,,,,,,14,4,10,
-2026-11-21,MIA,Miami International,faa,Southeast,39,26,1,1,0,4,,,,63
-2026-11-21,MIA,Miami International,opensky,Southeast,,,,,,,47,13,34,
-2026-11-21,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,56
-2026-11-21,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,36,9,27,
-2026-11-21,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,69
-2026-11-21,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,27,7,20,
-2026-11-21,PHL,Philadelphia International,faa,Northeast,40,26,1,1,0,4,,,,53
-2026-11-21,PHL,Philadelphia International,opensky,Northeast,,,,,,,23,6,17,
-2026-11-21,PHX,Phoenix Sky Harbor,faa,Southwest,36,23,0,0,0,2,,,,64
-2026-11-21,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,24,6,18,
-2026-11-21,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,62
-2026-11-21,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,34,9,25,
-2026-11-21,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,58
-2026-11-21,SFO,San Francisco International,opensky,West,,,,,,,26,7,19,
-2026-11-22,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,72
-2026-11-22,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,15,4,11,
-2026-11-22,BOS,Boston Logan,faa,Northeast,32,21,0,0,0,2,,,,57
-2026-11-22,BOS,Boston Logan,opensky,Northeast,,,,,,,34,9,25,
-2026-11-22,CLT,Charlotte Douglas,faa,Southeast,31,20,0,0,0,2,,,,67
-2026-11-22,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,12,3,9,
-2026-11-22,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,70
-2026-11-22,DEN,Denver International,opensky,Mountain,,,,,,,25,7,18,
-2026-11-22,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,71
-2026-11-22,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,20,5,15,
-2026-11-22,DTW,Detroit Metro,faa,Midwest,39,25,0,1,0,3,,,,55
-2026-11-22,DTW,Detroit Metro,opensky,Midwest,,,,,,,16,4,12,
-2026-11-22,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,59
-2026-11-22,EWR,Newark Liberty,opensky,Northeast,,,,,,,43,11,32,
-2026-11-22,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,54
-2026-11-22,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,53,14,39,
-2026-11-22,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,52
-2026-11-22,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,31,8,23,
-2026-11-22,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,61
-2026-11-22,IAH,George Bush Houston,opensky,South Central,,,,,,,14,4,10,
-2026-11-22,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,60
-2026-11-22,JFK,John F. Kennedy,opensky,Northeast,,,,,,,43,11,32,
-2026-11-22,LAS,Harry Reid International,faa,West,38,25,0,1,0,3,,,,65
-2026-11-22,LAS,Harry Reid International,opensky,West,,,,,,,22,6,16,
-2026-11-22,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
-2026-11-22,LAX,Los Angeles International,opensky,West,,,,,,,35,9,26,
-2026-11-22,MCO,Orlando International,faa,Southeast,34,22,0,0,0,2,,,,66
-2026-11-22,MCO,Orlando International,opensky,Southeast,,,,,,,17,5,12,
-2026-11-22,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,63
-2026-11-22,MIA,Miami International,opensky,Southeast,,,,,,,53,14,39,
-2026-11-22,MSP,Minneapolis-Saint Paul,faa,Midwest,35,23,0,0,0,2,,,,56
-2026-11-22,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,39,10,29,
-2026-11-22,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,69
-2026-11-22,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,30,8,22,
-2026-11-22,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,53
-2026-11-22,PHL,Philadelphia International,opensky,Northeast,,,,,,,26,7,19,
-2026-11-22,PHX,Phoenix Sky Harbor,faa,Southwest,41,27,1,1,0,4,,,,64
-2026-11-22,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,27,7,20,
-2026-11-22,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,62
-2026-11-22,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,37,10,27,
-2026-11-22,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,58
-2026-11-22,SFO,San Francisco International,opensky,West,,,,,,,29,8,21,
-2026-11-23,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,72
-2026-11-23,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,18,5,13,
-2026-11-23,BOS,Boston Logan,faa,Northeast,37,24,0,1,0,3,,,,57
-2026-11-23,BOS,Boston Logan,opensky,Northeast,,,,,,,37,10,27,
-2026-11-23,CLT,Charlotte Douglas,faa,Southeast,36,24,0,1,0,3,,,,67
-2026-11-23,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,15,4,11,
-2026-11-23,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,70
-2026-11-23,DEN,Denver International,opensky,Mountain,,,,,,,28,7,21,
-2026-11-23,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,71
-2026-11-23,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,23,6,17,
-2026-11-23,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,55
-2026-11-23,DTW,Detroit Metro,opensky,Midwest,,,,,,,19,5,14,
-2026-11-23,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,59
-2026-11-23,EWR,Newark Liberty,opensky,Northeast,,,,,,,49,13,36,
-2026-11-23,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,54
-2026-11-23,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,59,15,44,
-2026-11-23,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,52
-2026-11-23,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,34,9,25,
-2026-11-23,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,61
-2026-11-23,IAH,George Bush Houston,opensky,South Central,,,,,,,17,5,12,
-2026-11-23,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,60
-2026-11-23,JFK,John F. Kennedy,opensky,Northeast,,,,,,,49,13,36,
-2026-11-23,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,65
-2026-11-23,LAS,Harry Reid International,opensky,West,,,,,,,25,7,18,
-2026-11-23,LAX,Los Angeles International,faa,West,33,21,0,0,0,2,,,,68
-2026-11-23,LAX,Los Angeles International,opensky,West,,,,,,,38,10,28,
-2026-11-23,MCO,Orlando International,faa,Southeast,40,26,1,1,0,4,,,,66
-2026-11-23,MCO,Orlando International,opensky,Southeast,,,,,,,20,5,15,
-2026-11-23,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,63
-2026-11-23,MIA,Miami International,opensky,Southeast,,,,,,,59,15,44,
-2026-11-23,MSP,Minneapolis-Saint Paul,faa,Midwest,41,27,1,1,0,4,,,,56
-2026-11-23,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,14,4,10,
-2026-11-23,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,69
-2026-11-23,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,33,9,24,
-2026-11-23,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,53
-2026-11-23,PHL,Philadelphia International,opensky,Northeast,,,,,,,29,8,21,
-2026-11-23,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,64
-2026-11-23,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,30,8,22,
-2026-11-23,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,62
-2026-11-23,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,12,3,9,
-2026-11-23,SFO,San Francisco International,faa,West,34,22,0,0,0,2,,,,58
-2026-11-23,SFO,San Francisco International,opensky,West,,,,,,,32,8,24,
-2026-11-24,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,72
-2026-11-24,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,21,6,15,
-2026-11-24,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,57
-2026-11-24,BOS,Boston Logan,opensky,Northeast,,,,,,,12,3,9,
-2026-11-24,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,67
-2026-11-24,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,18,5,13,
-2026-11-24,DEN,Denver International,faa,Mountain,31,20,0,0,0,2,,,,70
-2026-11-24,DEN,Denver International,opensky,Mountain,,,,,,,31,8,23,
-2026-11-24,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,71
-2026-11-24,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,26,7,19,
-2026-11-24,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,55
-2026-11-24,DTW,Detroit Metro,opensky,Midwest,,,,,,,22,6,16,
-2026-11-24,EWR,Newark Liberty,faa,Northeast,36,23,0,0,0,2,,,,59
-2026-11-24,EWR,Newark Liberty,opensky,Northeast,,,,,,,55,15,40,
-2026-11-24,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,54
-2026-11-24,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,65,17,48,
-2026-11-24,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,52
-2026-11-24,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,37,10,27,
-2026-11-24,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,61
-2026-11-24,IAH,George Bush Houston,opensky,South Central,,,,,,,20,5,15,
-2026-11-24,JFK,John F. Kennedy,faa,Northeast,32,21,0,0,0,2,,,,60
-2026-11-24,JFK,John F. Kennedy,opensky,Northeast,,,,,,,55,15,40,
-2026-11-24,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,65
-2026-11-24,LAS,Harry Reid International,opensky,West,,,,,,,28,7,21,
-2026-11-24,LAX,Los Angeles International,faa,West,38,25,0,1,0,3,,,,68
-2026-11-24,LAX,Los Angeles International,opensky,West,,,,,,,13,4,9,
-2026-11-24,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,66
-2026-11-24,MCO,Orlando International,opensky,Southeast,,,,,,,23,6,17,
-2026-11-24,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,63
-2026-11-24,MIA,Miami International,opensky,Southeast,,,,,,,65,17,48,
-2026-11-24,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,56
-2026-11-24,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,17,5,12,
-2026-11-24,ORD,Chicago O'Hare,faa,Midwest,35,23,0,0,0,2,,,,69
-2026-11-24,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,36,9,27,
-2026-11-24,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,53
-2026-11-24,PHL,Philadelphia International,opensky,Northeast,,,,,,,32,8,24,
-2026-11-24,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,64
-2026-11-24,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,33,9,24,
-2026-11-24,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,62
-2026-11-24,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,15,4,11,
-2026-11-24,SFO,San Francisco International,faa,West,39,26,1,1,0,4,,,,58
-2026-11-24,SFO,San Francisco International,opensky,West,,,,,,,35,9,26,
-2026-11-25,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,72
-2026-11-25,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,24,6,18,
-2026-11-25,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,57
-2026-11-25,BOS,Boston Logan,opensky,Northeast,,,,,,,15,4,11,
-2026-11-25,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,67
-2026-11-25,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,21,6,15,
-2026-11-25,DEN,Denver International,faa,Mountain,37,24,0,1,0,3,,,,70
-2026-11-25,DEN,Denver International,opensky,Mountain,,,,,,,34,9,25,
-2026-11-25,DFW,Dallas Fort Worth,faa,South Central,33,22,0,0,0,2,,,,71
-2026-11-25,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,29,8,21,
-2026-11-25,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,55
-2026-11-25,DTW,Detroit Metro,opensky,Midwest,,,,,,,25,7,18,
-2026-11-25,EWR,Newark Liberty,faa,Northeast,41,27,1,1,0,4,,,,59
-2026-11-25,EWR,Newark Liberty,opensky,Northeast,,,,,,,61,16,45,
-2026-11-25,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,54
-2026-11-25,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,43,12,31,
-2026-11-25,HNL,Daniel K. Inouye Honolulu,faa,Pacific,32,21,0,0,0,2,,,,52
-2026-11-25,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,12,3,9,
-2026-11-25,IAH,George Bush Houston,faa,South Central,34,22,0,0,0,2,,,,61
-2026-11-25,IAH,George Bush Houston,opensky,South Central,,,,,,,23,6,17,
-2026-11-25,JFK,John F. Kennedy,faa,Northeast,38,25,0,1,0,3,,,,60
-2026-11-25,JFK,John F. Kennedy,opensky,Northeast,,,,,,,61,16,45,
-2026-11-25,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,65
-2026-11-25,LAS,Harry Reid International,opensky,West,,,,,,,31,8,23,
-2026-11-25,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
-2026-11-25,LAX,Los Angeles International,opensky,West,,,,,,,16,4,12,
-2026-11-25,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,66
-2026-11-25,MCO,Orlando International,opensky,Southeast,,,,,,,26,7,19,
-2026-11-25,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,63
-2026-11-25,MIA,Miami International,opensky,Southeast,,,,,,,43,12,31,
-2026-11-25,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,56
-2026-11-25,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,20,5,15,
-2026-11-25,ORD,Chicago O'Hare,faa,Midwest,40,26,1,1,0,4,,,,69
-2026-11-25,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,39,10,29,
-2026-11-25,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,53
-2026-11-25,PHL,Philadelphia International,opensky,Northeast,,,,,,,35,9,26,
-2026-11-25,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,64
-2026-11-25,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,36,9,27,
-2026-11-25,SEA,Seattle-Tacoma,faa,Northwest,31,20,0,0,0,2,,,,62
-2026-11-25,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,18,5,13,
-2026-11-25,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,58
-2026-11-25,SFO,San Francisco International,opensky,West,,,,,,,38,10,28,
-2026-11-26,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,35,23,0,0,0,2,,,,72
-2026-11-26,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,27,7,20,
-2026-11-26,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,57
-2026-11-26,BOS,Boston Logan,opensky,Northeast,,,,,,,18,5,13,
-2026-11-26,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,67
-2026-11-26,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,24,6,18,
-2026-11-26,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,70
-2026-11-26,DEN,Denver International,opensky,Mountain,,,,,,,37,10,27,
-2026-11-26,DFW,Dallas Fort Worth,faa,South Central,39,25,0,1,0,3,,,,71
-2026-11-26,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,32,8,24,
-2026-11-26,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,55
-2026-11-26,DTW,Detroit Metro,opensky,Midwest,,,,,,,28,7,21,
-2026-11-26,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,59
-2026-11-26,EWR,Newark Liberty,opensky,Northeast,,,,,,,67,17,50,
-2026-11-26,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,54
-2026-11-26,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,49,13,36,
-2026-11-26,HNL,Daniel K. Inouye Honolulu,faa,Pacific,37,24,0,1,0,3,,,,52
-2026-11-26,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,15,4,11,
-2026-11-26,IAH,George Bush Houston,faa,South Central,40,26,1,1,0,4,,,,61
-2026-11-26,IAH,George Bush Houston,opensky,South Central,,,,,,,26,7,19,
-2026-11-26,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,60
-2026-11-26,JFK,John F. Kennedy,opensky,Northeast,,,,,,,67,17,50,
-2026-11-26,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,65
-2026-11-26,LAS,Harry Reid International,opensky,West,,,,,,,34,9,25,
-2026-11-26,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
-2026-11-26,LAX,Los Angeles International,opensky,West,,,,,,,19,5,14,
-2026-11-26,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,66
-2026-11-26,MCO,Orlando International,opensky,Southeast,,,,,,,29,8,21,
-2026-11-26,MIA,Miami International,faa,Southeast,33,21,0,0,0,2,,,,63
-2026-11-26,MIA,Miami International,opensky,Southeast,,,,,,,49,13,36,
-2026-11-26,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,56
-2026-11-26,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,23,6,17,
-2026-11-26,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,69
-2026-11-26,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,14,4,10,
-2026-11-26,PHL,Philadelphia International,faa,Northeast,34,22,0,0,0,2,,,,53
-2026-11-26,PHL,Philadelphia International,opensky,Northeast,,,,,,,38,10,28,
-2026-11-26,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,64
-2026-11-26,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,39,10,29,
-2026-11-26,SEA,Seattle-Tacoma,faa,Northwest,36,24,0,1,0,3,,,,62
-2026-11-26,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,21,6,15,
-2026-11-26,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,58
-2026-11-26,SFO,San Francisco International,opensky,West,,,,,,,13,4,9,
 2026-11-27,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,0
-2026-11-27,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,5,2,3,
+2026-11-27,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,6,2,4,
 2026-11-27,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,0
-2026-11-27,BOS,Boston Logan,opensky,Northeast,,,,,,,9,7,2,
+2026-11-27,BOS,Boston Logan,opensky,Northeast,,,,,,,5,5,0,
 2026-11-27,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,0
-2026-11-27,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,3,0,3,
+2026-11-27,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,4,0,4,
 2026-11-27,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,0
-2026-11-27,DEN,Denver International,opensky,Mountain,,,,,,,9,7,2,
+2026-11-27,DEN,Denver International,opensky,Mountain,,,,,,,11,6,5,
 2026-11-27,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,0
-2026-11-27,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,10,6,4,
+2026-11-27,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,10,5,5,
 2026-11-27,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,0
-2026-11-27,DTW,Detroit Metro,opensky,Midwest,,,,,,,4,0,4,
+2026-11-27,DTW,Detroit Metro,opensky,Midwest,,,,,,,5,0,5,
 2026-11-27,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,0
-2026-11-27,EWR,Newark Liberty,opensky,Northeast,,,,,,,15,4,11,
+2026-11-27,EWR,Newark Liberty,opensky,Northeast,,,,,,,10,3,7,
 2026-11-27,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,0
 2026-11-27,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,14,3,11,
 2026-11-27,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,40
-2026-11-27,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,6,4,2,
+2026-11-27,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,4,0,4,
 2026-11-27,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,0
 2026-11-27,IAH,George Bush Houston,opensky,South Central,,,,,,,5,0,5,
 2026-11-27,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,0
-2026-11-27,JFK,John F. Kennedy,opensky,Northeast,,,,,,,15,4,11,
+2026-11-27,JFK,John F. Kennedy,opensky,Northeast,,,,,,,10,3,7,
 2026-11-27,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,56
-2026-11-27,LAS,Harry Reid International,opensky,West,,,,,,,9,3,6,
+2026-11-27,LAS,Harry Reid International,opensky,West,,,,,,,9,1,8,
 2026-11-27,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
-2026-11-27,LAX,Los Angeles International,opensky,West,,,,,,,16,4,12,
+2026-11-27,LAX,Los Angeles International,opensky,West,,,,,,,20,4,16,
 2026-11-27,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,0
-2026-11-27,MCO,Orlando International,opensky,Southeast,,,,,,,8,1,7,
+2026-11-27,MCO,Orlando International,opensky,Southeast,,,,,,,12,2,10,
 2026-11-27,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,0
-2026-11-27,MIA,Miami International,opensky,Southeast,,,,,,,16,3,13,
+2026-11-27,MIA,Miami International,opensky,Southeast,,,,,,,13,3,10,
 2026-11-27,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,0
-2026-11-27,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,8,6,2,
+2026-11-27,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,13,9,4,
 2026-11-27,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,0
-2026-11-27,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,10,7,3,
+2026-11-27,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,7,4,3,
 2026-11-27,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,0
-2026-11-27,PHL,Philadelphia International,opensky,Northeast,,,,,,,6,1,5,
+2026-11-27,PHL,Philadelphia International,opensky,Northeast,,,,,,,6,0,6,
 2026-11-27,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,0
 2026-11-27,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,5,0,5,
 2026-11-27,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,0
-2026-11-27,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,11,1,10,
+2026-11-27,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,7,4,3,
 2026-11-27,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,0
-2026-11-27,SFO,San Francisco International,opensky,West,,,,,,,18,8,10,
+2026-11-27,SFO,San Francisco International,opensky,West,,,,,,,19,9,10,

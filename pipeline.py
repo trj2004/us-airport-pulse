@@ -7,6 +7,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -322,6 +323,21 @@ def write_status(rows: list[dict[str, Any]], source_results: list[dict[str, Any]
     return status
 
 
+def clear_seed_history_if_needed() -> None:
+    """Remove starter dates automatically when the first live run begins."""
+    if not STATUS_FILE.exists():
+        return
+    try:
+        previous_status = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    if not previous_status.get("sample_data") or not RAW_DIR.exists():
+        return
+    for date_dir in RAW_DIR.iterdir():
+        if date_dir.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_dir.name):
+            shutil.rmtree(date_dir)
+
+
 def issue_body(rows: list[dict[str, Any]], status: dict[str, Any], date: str) -> str:
     moves = biggest_moves(rows, date)
     lines = [f"# Airport Pulse for {date}", "", f"Tracked airports: **{status['items']}**", f"Successful days: **{status['days_with_success']}**", "", "## Biggest moves", ""]
@@ -354,6 +370,7 @@ def update_github_issue(rows: list[dict[str, Any]], status: dict[str, Any], date
 def run_live(date: str | None = None) -> dict[str, Any]:
     run_time = utc_now()
     run_date = date or utc_date(run_time)
+    clear_seed_history_if_needed()
     results = [fetch_source(source, run_date) for source in ("faa", "opensky")]
     rows = build_history()
     status = write_status(rows, results, run_time=run_time, sample_data=False)
