@@ -494,7 +494,7 @@ function chartContext(canvas, fallbackHeight) {
 
 function showError(message) { document.querySelectorAll(".empty-state").forEach(element => { element.textContent = message; }); }
 
-function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {}); }
+function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js?version=6").catch(() => {}); }
 
 function setupInstallPrompt() {
   let deferred;
