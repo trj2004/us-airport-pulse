@@ -193,6 +193,13 @@ function openFlightPanel(airportId) {
   overlay.hidden = false;
   document.body.classList.add("panel-open");
   overlay.querySelector(".panel-close")?.focus();
+  refreshFlightSnapshot().then(() => renderFlightPanel(airportId)).catch(() => {});
+}
+
+async function refreshFlightSnapshot() {
+  const response = await fetch(`data/flights_latest.json?refresh=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(response.statusText);
+  state.flights = await response.json();
 }
 
 function closeFlightPanel() {
