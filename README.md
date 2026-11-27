@@ -9,7 +9,7 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 ## Pages
 
 - `site/index.html` - Today page with source health, counts, current airport pressure, latest activity, and biggest moves.
-- `site/browse.html` - Searchable and sortable airport table with region/status filters and a browser-persisted shortlist.
+- `site/browse.html` - Flight-level browser with individual aircraft cards, callsign/ICAO search, airport/status filters, and expandable details.
 - `site/flights.html` - Direct aircraft board with search, airborne/on-ground filters, and expandable individual flight details.
 - `site/trends.html` - Browser-side calculations from `data/history.csv`, including a metric chart and four written findings with charts.
 - `site/styles.css` - Shared responsive visual system.

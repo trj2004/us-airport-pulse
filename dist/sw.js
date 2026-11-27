@@ -1,4 +1,4 @@
-const CACHE = "airport-pulse-v4";
+const CACHE = "airport-pulse-v5";
 const ASSETS = ["./", "./index.html", "./browse.html", "./flights.html", "./trends.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

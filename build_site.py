@@ -91,16 +91,17 @@ def _static_flight_board() -> tuple[str, int, int, str]:
 
 
 def _inject_static_flights() -> None:
-    page = DIST / "flights.html"
-    if not page.exists():
-        return
     board, count, airport_count, date = _static_flight_board()
-    content = page.read_text(encoding="utf-8")
-    content = content.replace("<!-- STATIC_FLIGHT_BOARD -->", board)
-    content = content.replace("<strong data-flight-total>-- flights</strong>", f"<strong data-flight-total>{count:,} observed aircraft</strong>")
-    content = content.replace("<span data-flight-airports>Loading airports...</span>", f"<span data-flight-airports>{airport_count:,} airports represented</span>")
-    content = content.replace("<span data-flight-updated>Loading snapshot...</span>", f"<span data-flight-updated>{html.escape(date)} snapshot</span>")
-    page.write_text(content, encoding="utf-8")
+    for filename in ("flights.html", "browse.html"):
+        page = DIST / filename
+        if not page.exists():
+            continue
+        content = page.read_text(encoding="utf-8")
+        content = content.replace("<!-- STATIC_FLIGHT_BOARD -->", board)
+        content = content.replace("<strong data-flight-total>-- flights</strong>", f"<strong data-flight-total>{count:,} observed aircraft</strong>")
+        content = content.replace("<span data-flight-airports>Loading airports...</span>", f"<span data-flight-airports>{airport_count:,} airports represented</span>")
+        content = content.replace("<span data-flight-updated>Loading snapshot...</span>", f"<span data-flight-updated>{html.escape(date)} snapshot</span>")
+        page.write_text(content, encoding="utf-8")
 
 
 def main() -> None:

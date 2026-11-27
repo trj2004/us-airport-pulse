@@ -13,7 +13,7 @@ const METRICS = {
 };
 const NUMERIC = Object.keys(METRICS).filter(key => key !== "pressure_score");
 const COLORS = ["#0e8f86", "#d47743", "#6d63c7", "#a36a29", "#2d9d65", "#cc5d78", "#2876a9", "#8a8e35"];
-const state = { rows: [], status: {}, flights: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all" } };
+const state = { rows: [], status: {}, flights: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all", airport: "all" } };
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -235,9 +235,12 @@ function flightFieldsMarkup(flight) {
 function setupFlightsPage() {
   const search = document.querySelector("[data-flight-search]");
   const status = document.querySelector("[data-flight-status]");
+  const airport = document.querySelector("[data-flight-airport-filter]");
   const refresh = document.querySelector("[data-flight-refresh]");
+  populateFlightAirportFilter();
   search?.addEventListener("input", event => { state.flightBoard.search = event.target.value.toLowerCase(); renderFlightsPage(); });
   status?.addEventListener("change", event => { state.flightBoard.status = event.target.value; renderFlightsPage(); });
+  airport?.addEventListener("change", event => { state.flightBoard.airport = event.target.value; renderFlightsPage(); });
   refresh?.addEventListener("click", async () => {
     refresh.disabled = true;
     refresh.textContent = "Refreshing...";
@@ -249,13 +252,23 @@ function setupFlightsPage() {
   refreshFlightSnapshot().then(renderFlightsPage).catch(() => {});
 }
 
+function populateFlightAirportFilter() {
+  const select = document.querySelector("[data-flight-airport-filter]");
+  if (!select) return;
+  const current = state.flightBoard.airport;
+  const airports = Object.values(state.flights?.airports || {}).sort((a, b) => (a.airport_id || "").localeCompare(b.airport_id || ""));
+  select.innerHTML = `<option value="all">All airports</option>${airports.map(airport => `<option value="${esc(airport.airport_id)}">${esc(airport.airport_id)} / ${esc(airport.airport || "Airport")}</option>`).join("")}`;
+  select.value = airports.some(airport => airport.airport_id === current) ? current : "all";
+}
+
 function renderFlightsPage() {
-  const { search, status } = state.flightBoard;
+  const { search, status, airport } = state.flightBoard;
   const records = allFlights().filter(flight => {
     const haystack = `${flight.callsign || ""} ${flight.icao24 || ""} ${flight.airport_id || ""} ${flight.airport_name || ""} ${flight.origin_country || ""}`.toLowerCase();
     const searchMatch = !search || haystack.includes(search);
     const statusMatch = status === "all" || (status === "ground" && flight.on_ground) || (status === "air" && !flight.on_ground);
-    return searchMatch && statusMatch;
+    const airportMatch = airport === "all" || flight.airport_id === airport;
+    return searchMatch && statusMatch && airportMatch;
   }).sort((a, b) => `${a.airport_id} ${a.callsign || a.icao24 || ""}`.localeCompare(`${b.airport_id} ${b.callsign || b.icao24 || ""}`));
   const airports = new Set(records.map(flight => flight.airport_id).filter(Boolean));
   setText("[data-flight-total]", `${fmt(records.length)} observed aircraft`);
