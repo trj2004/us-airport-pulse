@@ -1,6 +1,6 @@
 # US Airport Pulse
 
-[![Tests](https://github.com/OWNER/REPOSITORY/actions/workflows/test.yml/badge.svg)](https://github.com/OWNER/REPOSITORY/actions/workflows/test.yml)
+[![Tests](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml/badge.svg)](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml)
 
 US Airport Pulse is a daily data tracker for the Financial Data Analytics course project. It follows 21 major U.S. airports, combines FAA delay events with OpenSky aircraft observations, rebuilds a reproducible history, and publishes a small installable dashboard.
 
