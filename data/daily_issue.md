@@ -5,10 +5,10 @@ Successful days: **1**
 
 ## Biggest moves
 
-- **LAX - Los Angeles International**: activity changed; pressure change +0, aircraft activity change +26.
-- **SFO - San Francisco International**: activity changed; pressure change +0, aircraft activity change +20.
-- **JFK - John F. Kennedy**: activity changed; pressure change +0, aircraft activity change +14.
-- **EWR - Newark Liberty**: activity changed; pressure change +0, aircraft activity change +13.
-- **DFW - Dallas Fort Worth**: activity changed; pressure change +0, aircraft activity change +12.
+- **LAX - Los Angeles International**: activity changed; pressure change +0, aircraft activity change +133.
+- **DFW - Dallas Fort Worth**: activity changed; pressure change +0, aircraft activity change +121.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure change +0, aircraft activity change +120.
+- **SFO - San Francisco International**: activity changed; pressure change +0, aircraft activity change +110.
+- **ORD - Chicago O'Hare**: activity changed; pressure change +0, aircraft activity change +98.
 
 Sources: FAA NAS Status and OpenSky state vectors. Aircraft activity is an observed snapshot, not an airline schedule.
