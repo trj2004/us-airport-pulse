@@ -1,5 +1,5 @@
-const CACHE = "airport-pulse-v3";
-const ASSETS = ["./", "./index.html", "./browse.html", "./trends.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "airport-pulse-v4";
+const ASSETS = ["./", "./index.html", "./browse.html", "./flights.html", "./trends.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

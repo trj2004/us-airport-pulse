@@ -13,7 +13,7 @@ const METRICS = {
 };
 const NUMERIC = Object.keys(METRICS).filter(key => key !== "pressure_score");
 const COLORS = ["#0e8f86", "#d47743", "#6d63c7", "#a36a29", "#2d9d65", "#cc5d78", "#2876a9", "#8a8e35"];
-const state = { rows: [], status: {}, flights: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null };
+const state = { rows: [], status: {}, flights: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all" } };
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -38,6 +38,7 @@ async function init() {
   setupFlightPanel();
   if (document.body.dataset.page === "today") renderToday();
   if (document.body.dataset.page === "browse") setupBrowse();
+  if (document.body.dataset.page === "flights") setupFlightsPage();
   if (document.body.dataset.page === "trends") setupTrends();
 }
 
@@ -202,6 +203,78 @@ async function refreshFlightSnapshot() {
   state.flights = await response.json();
 }
 
+function allFlights() {
+  return Object.values(state.flights?.airports || {}).flatMap(airport => (airport.flights || []).map(flight => ({
+    ...flight,
+    airport_id: airport.airport_id || flight.airport_id,
+    airport_name: airport.airport || "Airport"
+  })));
+}
+
+function flightFieldsMarkup(flight) {
+  return [
+    flightField("ICAO24", flight.icao24 || "-"),
+    flightField("Callsign", flight.callsign || "Unknown callsign"),
+    flightField("Origin country", flight.origin_country || "-"),
+    flightField("Position", `${formatCoordinate(flight.latitude)}, ${formatCoordinate(flight.longitude)}`),
+    flightField("Barometric altitude", formatMeters(flight.baro_altitude)),
+    flightField("Geometric altitude", formatMeters(flight.geo_altitude)),
+    flightField("Ground speed", formatMps(flight.velocity)),
+    flightField("Heading", number(flight.true_track) === null ? "-" : `${fmt(flight.true_track, 1)}°`),
+    flightField("Vertical rate", formatVerticalRate(flight.vertical_rate)),
+    flightField("Last contact", formatFlightEpoch(flight.last_contact)),
+    flightField("Position time", formatFlightEpoch(flight.time_position)),
+    flightField("Squawk", flight.squawk || "-"),
+    flightField("Category", flight.category ?? "-"),
+    flightField("Position source", flight.position_source ?? "-"),
+    flightField("Sensors", Array.isArray(flight.sensors) ? flight.sensors.join(", ") : flight.sensors ?? "-"),
+    flightField("Special position", flight.spi ? "Yes" : "No")
+  ].join("");
+}
+
+function setupFlightsPage() {
+  const search = document.querySelector("[data-flight-search]");
+  const status = document.querySelector("[data-flight-status]");
+  const refresh = document.querySelector("[data-flight-refresh]");
+  search?.addEventListener("input", event => { state.flightBoard.search = event.target.value.toLowerCase(); renderFlightsPage(); });
+  status?.addEventListener("change", event => { state.flightBoard.status = event.target.value; renderFlightsPage(); });
+  refresh?.addEventListener("click", async () => {
+    refresh.disabled = true;
+    refresh.textContent = "Refreshing...";
+    try { await refreshFlightSnapshot(); renderFlightsPage(); } catch (error) { showFlightBoardError("The latest flight snapshot could not be loaded. Try again in a moment."); }
+    refresh.disabled = false;
+    refresh.textContent = "Refresh snapshot";
+  });
+  renderFlightsPage();
+  refreshFlightSnapshot().then(renderFlightsPage).catch(() => {});
+}
+
+function renderFlightsPage() {
+  const { search, status } = state.flightBoard;
+  const records = allFlights().filter(flight => {
+    const haystack = `${flight.callsign || ""} ${flight.icao24 || ""} ${flight.airport_id || ""} ${flight.airport_name || ""} ${flight.origin_country || ""}`.toLowerCase();
+    const searchMatch = !search || haystack.includes(search);
+    const statusMatch = status === "all" || (status === "ground" && flight.on_ground) || (status === "air" && !flight.on_ground);
+    return searchMatch && statusMatch;
+  }).sort((a, b) => `${a.airport_id} ${a.callsign || a.icao24 || ""}`.localeCompare(`${b.airport_id} ${b.callsign || b.icao24 || ""}`));
+  const airports = new Set(records.map(flight => flight.airport_id).filter(Boolean));
+  setText("[data-flight-total]", `${fmt(records.length)} observed aircraft`);
+  setText("[data-flight-airports]", `${fmt(airports.size)} airports represented`);
+  setText("[data-flight-updated]", `${formatDate(state.flights?.date || state.latestDate)} snapshot · ${formatTimeFromEpoch(state.flights?.snapshot_time)}`);
+  const board = document.querySelector("[data-flight-board]");
+  if (!board) return;
+  board.innerHTML = records.map(flight => {
+    const callsign = flight.callsign || "Unknown callsign";
+    const airportLabel = `${flight.airport_id || "Airport"} / ${flight.airport_name || ""}`;
+    return `<details class="flight-card board-flight-card"><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(airportLabel)} · ${esc(flight.icao24 || "ICAO24 unavailable")} · ${esc(flight.origin_country || "Origin country unavailable")}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary><div class="flight-fields">${flightFieldsMarkup(flight)}</div></details>`;
+  }).join("") || `<div class="empty-state">No individual aircraft match these filters. Refresh the snapshot or clear the search.</div>`;
+}
+
+function showFlightBoardError(message) {
+  const board = document.querySelector("[data-flight-board]");
+  if (board) board.innerHTML = `<div class="empty-state">${esc(message)}</div>`;
+}
+
 function closeFlightPanel() {
   const overlay = document.querySelector("[data-flight-overlay]");
   if (!overlay || overlay.hidden) return;
@@ -225,24 +298,7 @@ function renderFlightPanel(airportId) {
   list.innerHTML = records.map((flight, index) => {
     const callsign = flight.callsign || "Unknown callsign";
     const identity = `${flight.icao24 || "ICAO24 unavailable"} · ${flight.origin_country || "Origin country unavailable"}`;
-    const details = [
-      flightField("ICAO24", flight.icao24 || "-"),
-      flightField("Callsign", callsign),
-      flightField("Origin country", flight.origin_country || "-"),
-      flightField("Position", `${formatCoordinate(flight.latitude)}, ${formatCoordinate(flight.longitude)}`),
-      flightField("Barometric altitude", formatMeters(flight.baro_altitude)),
-      flightField("Geometric altitude", formatMeters(flight.geo_altitude)),
-      flightField("Ground speed", formatMps(flight.velocity)),
-      flightField("Heading", number(flight.true_track) === null ? "-" : `${fmt(flight.true_track, 1)}°`),
-      flightField("Vertical rate", formatVerticalRate(flight.vertical_rate)),
-      flightField("Last contact", formatFlightEpoch(flight.last_contact)),
-      flightField("Position time", formatFlightEpoch(flight.time_position)),
-      flightField("Squawk", flight.squawk || "-"),
-      flightField("Category", flight.category ?? "-"),
-      flightField("Position source", flight.position_source ?? "-"),
-      flightField("Sensors", Array.isArray(flight.sensors) ? flight.sensors.join(", ") : flight.sensors ?? "-"),
-      flightField("Special position", flight.spi ? "Yes" : "No")
-    ].join("");
+    const details = flightFieldsMarkup(flight);
     return `<details class="flight-card" ${index === 0 ? "open" : ""}><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(identity)}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary><div class="flight-fields">${details}</div></details>`;
   }).join("");
 }
