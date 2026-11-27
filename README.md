@@ -23,7 +23,7 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 | Source | Format | What is kept |
 | --- | --- | --- |
 | FAA NAS Status API (`https://nasstatus.faa.gov/api/airport-events`) | JSON | One normalized row for every tracked airport. Active arrival delays, departure delays, ground stops, ground-delay programs, closures, delay-event count, and arrival rate are retained. |
-| OpenSky REST API (`https://opensky-network.org/api/states/all`) | JSON | One normalized row for every tracked airport. The pipeline counts state vectors in a small airport bounding box and keeps total observed aircraft, on-ground aircraft, and airborne aircraft. |
+| OpenSky REST API (`https://opensky-network.org/api/states/all`) | JSON | One normalized row for every tracked airport, plus the latest nearby state vectors in `data/flights_latest.json` for the clickable flight-detail drawer. |
 
 The FAA response can contain many airport events; the pipeline keeps only the 21 airports in `pipeline.py`. The OpenSky response can contain thousands of aircraft; the pipeline keeps only state vectors close to those 21 airports.
 
@@ -50,6 +50,12 @@ The first four columns are fixed by the assignment: `date`, `item_id`, `item`, a
 | `arrival_rate` | FAA airport configuration arrival rate when reported | aircraft/hour |
 
 Source-specific values that do not apply are blank. This keeps the common history schema honest while letting the browser combine the FAA and OpenSky rows by airport.
+
+## Flight details
+
+The Today and Browse tables are keyboard-accessible clickable rows. Each opens the latest OpenSky aircraft observed near that airport. The detail drawer keeps the fields exposed by the state-vector endpoint: ICAO24, callsign, origin country, position, position and contact timestamps, barometric and geometric altitude, ground speed, heading, vertical rate, squawk, category, position source, sensor IDs, and special-position status. Values are kept in `data/flights_latest.json` and copied to `dist/data/flights_latest.json` during the static build.
+
+OpenSky state vectors do not reliably provide commercial route, schedule, gate, arrival/departure assignment, or airline metadata. The interface labels this clearly so an observed aircraft is not mistaken for a flight schedule.
 
 ## Move rule
 

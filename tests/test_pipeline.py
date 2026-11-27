@@ -45,6 +45,25 @@ def test_opensky_source_counts_aircraft_near_each_airport() -> None:
     assert atl["airborne_aircraft"] == 1
 
 
+def test_opensky_flight_details_keep_accessible_state_vector_fields() -> None:
+    airport = pipeline.AIRPORT_BY_ID["DFW"]
+    payload = {
+        "time": 1795800000,
+        "states": [[
+            "ABC123", "DAL123 ", "United States", 1795799990, 1795799999,
+            airport["lon"], airport["lat"], 9144, False, 230.5, 180.0,
+            -1.2, [1, 2], 9200, "1234", False, 0, 3,
+        ]],
+    }
+    details = pipeline.normalize_flight_details(payload, "2026-11-26")
+    dfw = details["airports"]["DFW"]
+    assert dfw["observed"] == 1
+    assert dfw["flights"][0]["icao24"] == "abc123"
+    assert dfw["flights"][0]["callsign"] == "DAL123"
+    assert dfw["flights"][0]["baro_altitude"] == 9144
+    assert dfw["flights"][0]["velocity"] == 230.5
+
+
 def test_moverule_uses_pressure_change_then_activity_change() -> None:
     rows = [
         {"date": "2026-11-25", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "10", "departure_delay_minutes": "10", "ground_stop": "0", "ground_delay": "0", "closure": "0", "delay_events": "1", "aircraft_observed": "0"},

@@ -21,6 +21,7 @@ RAW_DIR = DATA_DIR / "raw"
 HISTORY_FILE = DATA_DIR / "history.csv"
 STATUS_FILE = DATA_DIR / "status.json"
 ISSUE_FILE = DATA_DIR / "daily_issue.md"
+FLIGHTS_FILE = DATA_DIR / "flights_latest.json"
 
 FAA_URL = "https://nasstatus.faa.gov/api/airport-events"
 OPENSKY_URL = (
@@ -177,6 +178,64 @@ def normalize_opensky(payload: Any, date: str) -> list[dict[str, Any]]:
     return rows
 
 
+def normalize_flight_details(payload: Any, date: str) -> dict[str, Any]:
+    """Keep the usable flight-level fields from the latest OpenSky snapshot."""
+    states = payload.get("states", []) if isinstance(payload, dict) else []
+    snapshot_time = payload.get("time") if isinstance(payload, dict) else None
+    by_airport: dict[str, list[dict[str, Any]]] = {airport["id"]: [] for airport in AIRPORTS}
+    for state in states:
+        if not isinstance(state, list) or len(state) < 9:
+            continue
+        nearby_airports = [airport for airport in AIRPORTS if _nearby(state, airport)]
+        if not nearby_airports:
+            continue
+        detail = {
+            "icao24": str(state[0]).strip().lower() if state[0] else None,
+            "callsign": str(state[1]).strip() if state[1] else None,
+            "origin_country": str(state[2]).strip() if state[2] else None,
+            "time_position": state[3] if len(state) > 3 else None,
+            "last_contact": state[4] if len(state) > 4 else None,
+            "longitude": state[5] if len(state) > 5 else None,
+            "latitude": state[6] if len(state) > 6 else None,
+            "baro_altitude": state[7] if len(state) > 7 else None,
+            "on_ground": state[8] is True,
+            "velocity": state[9] if len(state) > 9 else None,
+            "true_track": state[10] if len(state) > 10 else None,
+            "vertical_rate": state[11] if len(state) > 11 else None,
+            "sensors": state[12] if len(state) > 12 else None,
+            "geo_altitude": state[13] if len(state) > 13 else None,
+            "squawk": state[14] if len(state) > 14 else None,
+            "spi": state[15] is True if len(state) > 15 else False,
+            "position_source": state[16] if len(state) > 16 else None,
+            "category": state[17] if len(state) > 17 else None,
+        }
+        for airport in nearby_airports:
+            by_airport[airport["id"]].append({"airport_id": airport["id"], **detail})
+    airports = {}
+    for airport in AIRPORTS:
+        flights = by_airport[airport["id"]]
+        airports[airport["id"]] = {
+            "airport_id": airport["id"],
+            "airport": airport["item"],
+            "observed": len(flights),
+            "flights": flights,
+        }
+    return {
+        "date": date,
+        "source": "opensky",
+        "snapshot_time": snapshot_time,
+        "retrieved_at": utc_now().isoformat().replace("+00:00", "Z"),
+        "airports": airports,
+    }
+
+
+def write_flight_details(payload: Any, date: str, output: Path = FLIGHTS_FILE) -> dict[str, Any]:
+    details = normalize_flight_details(payload, date)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+    return details
+
+
 def fetch_json(url: str) -> tuple[bytes, Any]:
     request = urllib.request.Request(
         url,
@@ -203,6 +262,8 @@ def fetch_source(source: str, date: str) -> dict[str, Any]:
     try:
         body, payload = fetch_json(url)
         write_raw(date, source, body)
+        if source == "opensky":
+            write_flight_details(payload, date)
         rows = normalize_faa(payload, date) if source == "faa" else normalize_opensky(payload, date)
         return {"name": source, "format": "json", "ok": True, "count": len(rows), "error": None}
     except Exception as exc:  # A source failure must not stop the daily run.
@@ -422,6 +483,7 @@ def seed_demo(days: int = 7, end_date: str | None = None) -> dict[str, Any]:
         date = current.isoformat()
         write_raw(date, "faa", json.dumps(_demo_faa(days - 1 - offset)).encode())
         write_raw(date, "opensky", json.dumps(_demo_opensky(days - 1 - offset)).encode())
+    write_flight_details(_demo_opensky(days - 1), final.isoformat())
     rows = build_history()
     status = write_status(
         rows,

@@ -18,8 +18,16 @@
         <button class="filter-toggle" data-shortlist aria-pressed="false">☆ Shortlist only</button>
       </section>
       <section class="browse-meta"><strong data-browse-count>-- airports</strong><span>Sorted by <span data-sort-label>pressure score</span></span><span data-browse-date>Loading snapshot...</span><button class="sort-direction" data-direction aria-label="Toggle sort direction">↓</button></section>
-      <section class="table-shell"><div class="table-scroll"><table class="data-table browse-table"><thead><tr><th>Keep</th><th>Airport</th><th>Region</th><th>Pressure</th><th>Arrivals</th><th>Departures</th><th>Aircraft</th><th>Events</th><th>Status</th></tr></thead><tbody data-browse-table><tr><td colspan="9" class="empty-state">Loading rows...</td></tr></tbody></table></div></section>
+      <section class="table-shell"><div class="table-scroll"><table class="data-table browse-table"><thead><tr><th>Keep</th><th>Airport</th><th>Region</th><th>Pressure</th><th>Arrivals</th><th>Departures</th><th>Aircraft</th><th>Events</th><th>Status</th><th>Details</th></tr></thead><tbody data-browse-table><tr><td colspan="10" class="empty-state">Loading rows...</td></tr></tbody></table></div></section>
       <section class="tip-row"><div class="tip-icon">✦</div><p><strong>Your shortlist stays on this device.</strong> Stars are saved in your browser, so you can return to the same airports after a reload or while offline.</p></section>
+      <div class="flight-overlay" data-flight-overlay hidden>
+        <button class="flight-backdrop" data-flight-close aria-label="Close flight details"></button>
+        <aside class="flight-panel" role="dialog" aria-modal="true" aria-labelledby="flight-panel-title">
+          <div class="flight-panel-top"><div><div class="eyebrow">Observed aircraft / OpenSky</div><h2 id="flight-panel-title" data-flight-airport-title>Flight details</h2><p data-flight-airport-subtitle>Loading snapshot...</p></div><button class="panel-close" data-flight-close aria-label="Close flight details">×</button></div>
+          <div class="flight-panel-note">State-vector data is a live observation near the airport. It may not include a route, scheduled flight number, airline, or arrival/departure assignment.</div>
+          <div class="flight-list" data-flight-list><div class="empty-state">Select an airport to view observed aircraft.</div></div>
+        </aside>
+      </div>
     </main>
     <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>
   </div>

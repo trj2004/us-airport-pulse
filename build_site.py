@@ -15,7 +15,7 @@ def main() -> None:
     shutil.copytree(SOURCE, DIST)
     data = DIST / "data"
     data.mkdir(parents=True, exist_ok=True)
-    for filename in ("history.csv", "status.json"):
+    for filename in ("history.csv", "status.json", "flights_latest.json"):
         source = ROOT / "data" / filename
         if source.exists():
             shutil.copy2(source, data / filename)

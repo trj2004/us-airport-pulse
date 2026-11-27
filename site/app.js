@@ -13,7 +13,7 @@ const METRICS = {
 };
 const NUMERIC = Object.keys(METRICS).filter(key => key !== "pressure_score");
 const COLORS = ["#0e8f86", "#d47743", "#6d63c7", "#a36a29", "#2d9d65", "#cc5d78", "#2876a9", "#8a8e35"];
-const state = { rows: [], status: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set() };
+const state = { rows: [], status: {}, flights: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null };
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -22,9 +22,10 @@ async function init() {
   setupInstallPrompt();
   state.shortlist = new Set(JSON.parse(localStorage.getItem("airport-pulse-shortlist") || "[]"));
   try {
-    const [rows, status] = await Promise.all([loadCSV("data/history.csv"), loadJSON("data/status.json")]);
+    const [rows, status, flights] = await Promise.all([loadCSV("data/history.csv"), loadJSON("data/status.json"), loadJSON("data/flights_latest.json").catch(() => ({}))]);
     state.rows = rows;
     state.status = status || {};
+    state.flights = flights || {};
   } catch (error) {
     showError("Data is not available yet. Run the pipeline once, then reload this page.");
     return;
@@ -34,6 +35,7 @@ async function init() {
   state.previousDate = state.dates.at(-2) || null;
   state.current = combineRows(state.latestDate);
   state.previous = combineRows(state.previousDate);
+  setupFlightPanel();
   if (document.body.dataset.page === "today") renderToday();
   if (document.body.dataset.page === "browse") setupBrowse();
   if (document.body.dataset.page === "trends") setupTrends();
@@ -133,6 +135,116 @@ function signalFor(item) {
   return { label: "Clear", className: "" };
 }
 
+function flightsFor(airportId) { return state.flights?.airports?.[airportId]?.flights || []; }
+function flightCountFor(item) { return flightsFor(item.item_id).length || item.aircraft_observed || 0; }
+function flightStatus(flight) { return flight.on_ground ? "On ground" : "Airborne"; }
+function formatFlightEpoch(value) {
+  const seconds = number(value);
+  return seconds === null ? "-" : new Date(seconds * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
+}
+function formatMeters(value) {
+  const meters = number(value);
+  return meters === null ? "-" : `${fmt(meters)} m / ${fmt(meters * 3.28084)} ft`;
+}
+function formatMps(value) {
+  const metersPerSecond = number(value);
+  return metersPerSecond === null ? "-" : `${fmt(metersPerSecond, 1)} m/s / ${fmt(metersPerSecond * 1.94384, 1)} kt`;
+}
+function formatVerticalRate(value) {
+  const metersPerSecond = number(value);
+  return metersPerSecond === null ? "-" : `${fmt(metersPerSecond, 1)} m/s`;
+}
+function formatCoordinate(value) {
+  const coordinate = number(value);
+  return coordinate === null ? "-" : coordinate.toFixed(5);
+}
+function flightField(label, value) { return `<div class="flight-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`; }
+
+function setupFlightPanel() {
+  const overlay = document.querySelector("[data-flight-overlay]");
+  if (!overlay) return;
+  overlay.querySelectorAll("[data-flight-close]").forEach(button => button.addEventListener("click", closeFlightPanel));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !overlay.hidden) closeFlightPanel();
+  });
+  ["[data-airport-table]", "[data-browse-table]"].forEach(selector => {
+    const table = document.querySelector(selector);
+    if (!table) return;
+    table.addEventListener("click", event => {
+      if (event.target.closest("[data-star]")) return;
+      const row = event.target.closest("[data-flight-airport]");
+      if (row) openFlightPanel(row.dataset.flightAirport);
+    });
+    table.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const row = event.target.closest("[data-flight-airport]");
+      if (!row) return;
+      event.preventDefault();
+      openFlightPanel(row.dataset.flightAirport);
+    });
+  });
+}
+
+function openFlightPanel(airportId) {
+  const overlay = document.querySelector("[data-flight-overlay]");
+  if (!overlay) return;
+  state.flightPreviousFocus = document.activeElement;
+  renderFlightPanel(airportId);
+  overlay.hidden = false;
+  document.body.classList.add("panel-open");
+  overlay.querySelector(".panel-close")?.focus();
+}
+
+function closeFlightPanel() {
+  const overlay = document.querySelector("[data-flight-overlay]");
+  if (!overlay || overlay.hidden) return;
+  overlay.hidden = true;
+  document.body.classList.remove("panel-open");
+  if (state.flightPreviousFocus?.focus) state.flightPreviousFocus.focus();
+}
+
+function renderFlightPanel(airportId) {
+  const item = state.current[airportId] || {};
+  const records = flightsFor(airportId);
+  const airport = state.flights?.airports?.[airportId] || {};
+  setText("[data-flight-airport-title]", `${airportId} / ${item.item || airport.airport || "Airport"}`);
+  setText("[data-flight-airport-subtitle]", `${fmt(records.length)} aircraft observed near ${formatDate(state.flights?.date || state.latestDate)} · ${formatTimeFromEpoch(state.flights?.snapshot_time)}`);
+  const list = document.querySelector("[data-flight-list]");
+  if (!list) return;
+  if (!records.length) {
+    list.innerHTML = `<div class="empty-state">No flight-level records are available for this airport in the latest snapshot.</div>`;
+    return;
+  }
+  list.innerHTML = records.map((flight, index) => {
+    const callsign = flight.callsign || "Unknown callsign";
+    const identity = `${flight.icao24 || "ICAO24 unavailable"} · ${flight.origin_country || "Origin country unavailable"}`;
+    const details = [
+      flightField("ICAO24", flight.icao24 || "-"),
+      flightField("Callsign", callsign),
+      flightField("Origin country", flight.origin_country || "-"),
+      flightField("Position", `${formatCoordinate(flight.latitude)}, ${formatCoordinate(flight.longitude)}`),
+      flightField("Barometric altitude", formatMeters(flight.baro_altitude)),
+      flightField("Geometric altitude", formatMeters(flight.geo_altitude)),
+      flightField("Ground speed", formatMps(flight.velocity)),
+      flightField("Heading", number(flight.true_track) === null ? "-" : `${fmt(flight.true_track, 1)}°`),
+      flightField("Vertical rate", formatVerticalRate(flight.vertical_rate)),
+      flightField("Last contact", formatFlightEpoch(flight.last_contact)),
+      flightField("Position time", formatFlightEpoch(flight.time_position)),
+      flightField("Squawk", flight.squawk || "-"),
+      flightField("Category", flight.category ?? "-"),
+      flightField("Position source", flight.position_source ?? "-"),
+      flightField("Sensors", Array.isArray(flight.sensors) ? flight.sensors.join(", ") : flight.sensors ?? "-"),
+      flightField("Special position", flight.spi ? "Yes" : "No")
+    ].join("");
+    return `<details class="flight-card" ${index === 0 ? "open" : ""}><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(identity)}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary><div class="flight-fields">${details}</div></details>`;
+  }).join("");
+}
+
+function formatTimeFromEpoch(value) {
+  const seconds = number(value);
+  return seconds === null ? "time unavailable" : new Date(seconds * 1000).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
+}
+
 function renderToday() {
   const items = Object.values(state.current).sort((a, b) => pressureScore(b) - pressureScore(a) || b.aircraft_observed - a.aircraft_observed);
   const sourceByName = Object.fromEntries((state.status.sources || []).map(source => [source.name, source]));
@@ -157,8 +269,8 @@ function renderToday() {
   const table = document.querySelector("[data-airport-table]");
   if (table) table.innerHTML = items.map(item => {
     const signal = signalFor(item);
-    return `<tr><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td></tr>`;
-  }).join("") || `<tr><td colspan="7" class="empty-state">No airport rows for the latest date.</td></tr>`;
+    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="empty-state">No airport rows for the latest date.</td></tr>`;
   const moves = biggestMoves();
   const moveList = document.querySelector("[data-move-list]");
   if (moveList) moveList.innerHTML = moves.map((move, index) => {
@@ -221,8 +333,8 @@ function renderBrowse() {
   const table = document.querySelector("[data-browse-table]");
   if (table) table.innerHTML = items.map(item => {
     const signalInfo = signalFor(item);
-    return `<tr><td><button class="star-button" data-star="${esc(item.item_id)}" aria-label="${state.shortlist.has(item.item_id) ? "Remove" : "Add"} ${esc(item.item_id)} ${state.shortlist.has(item.item_id) ? "from" : "to"} shortlist" aria-pressed="${state.shortlist.has(item.item_id)}">${state.shortlist.has(item.item_id) ? "★" : "☆"}</button></td><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td class="number">${fmt(item.delay_events)}</td><td><span class="signal-pill ${signalInfo.className}">${signalInfo.label}</span></td></tr>`;
-  }).join("") || `<tr><td colspan="9" class="empty-state">No airports match those filters.</td></tr>`;
+    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><button class="star-button" data-star="${esc(item.item_id)}" aria-label="${state.shortlist.has(item.item_id) ? "Remove" : "Add"} ${esc(item.item_id)} ${state.shortlist.has(item.item_id) ? "from" : "to"} shortlist" aria-pressed="${state.shortlist.has(item.item_id)}">${state.shortlist.has(item.item_id) ? "★" : "☆"}</button></td><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td class="number">${fmt(item.delay_events)}</td><td><span class="signal-pill ${signalInfo.className}">${signalInfo.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
+  }).join("") || `<tr><td colspan="10" class="empty-state">No airports match those filters.</td></tr>`;
 }
 
 function setupTrends() {
