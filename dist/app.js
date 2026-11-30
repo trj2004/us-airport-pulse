@@ -13,7 +13,18 @@ const METRICS = {
 };
 const NUMERIC = Object.keys(METRICS).filter(key => key !== "pressure_score");
 const COLORS = ["#0e8f86", "#d47743", "#6d63c7", "#a36a29", "#2d9d65", "#cc5d78", "#2876a9", "#8a8e35"];
-const state = { rows: [], status: {}, flights: {}, flightDates: [], flightHistory: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all", airport: "all", date: null } };
+const AIRPORT_COORDS = {
+  ATL: [33.6407, -84.4277], DFW: [32.8998, -97.0403], DEN: [39.8561, -104.6737], ORD: [41.9742, -87.9073],
+  LAX: [33.9416, -118.4085], CLT: [35.214, -80.9431], MCO: [28.4312, -81.3081], LAS: [36.084, -115.1537],
+  PHX: [33.4352, -112.0101], MIA: [25.7959, -80.287], SEA: [47.4502, -122.3088], IAH: [29.9902, -95.3368],
+  JFK: [40.6413, -73.7781], EWR: [40.6895, -74.1745], SFO: [37.6213, -122.379], BOS: [42.3656, -71.0096],
+  MSP: [44.8848, -93.2223], DTW: [42.2162, -83.3554], FLL: [26.0742, -80.1506], PHL: [39.8744, -75.2424],
+  HNL: [21.3325, -157.9196], AUS: [30.1975, -97.6664], BWI: [39.1754, -76.6682], DAL: [32.8471, -96.8518],
+  IAD: [38.9531, -77.4565], MDW: [41.7868, -87.7522], PDX: [45.5898, -122.5951], RDU: [35.8801, -78.788],
+  SAN: [32.7338, -117.1933], SLC: [40.7899, -111.9791], TPA: [27.9755, -82.5332], STL: [38.7487, -90.37],
+  BNA: [36.1263, -86.6774], MSY: [29.9934, -90.258], OAK: [37.7213, -122.2208], RSW: [26.5362, -81.7552]
+};
+const state = { rows: [], status: {}, flights: {}, flightDates: [], flightHistory: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all", airport: "all", date: null }, airspaceFrame: null };
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -171,6 +182,13 @@ function formatCoordinate(value) {
 }
 function flightField(label, value) { return `<div class="flight-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`; }
 
+function flightVectorMarkup(flight) {
+  const altitude = number(flight.baro_altitude);
+  const altitudePercent = altitude === null ? 0 : Math.max(5, Math.min(100, altitude / 12000 * 100));
+  const heading = number(flight.true_track) === null ? 0 : number(flight.true_track);
+  return `<div class="flight-vector-strip"><div class="plane-vector" style="--heading:${heading}deg"><span aria-hidden="true">✈</span></div><div class="vector-readout"><span>Heading</span><strong>${heading ? `${fmt(heading, 1)}°` : "—"}</strong></div><div class="vector-meter"><span><b>Altitude</b><strong>${altitude === null ? "Unavailable" : formatMeters(altitude)}</strong></span><i><em style="width:${altitudePercent}%"></em></i></div></div>`;
+}
+
 function setupFlightPanel() {
   const overlay = document.querySelector("[data-flight-overlay]");
   if (!overlay) return;
@@ -253,6 +271,10 @@ function flightMovementMarkup(flight) {
 function flightFieldsMarkup(flight) {
   const airport = flight.airport_name || state.flights?.airports?.[flight.airport_id]?.airport || flight.airport_id || "Tracked airspace";
   return [
+    flightField("Origin airport", "Not provided by this feed"),
+    flightField("Destination airport", "Not provided by this feed"),
+    flightField("Takeoff time", "Not provided by this feed"),
+    flightField("Layovers", "Not determinable from a snapshot"),
     flightField("ICAO24", flight.icao24 || "-"),
     flightField("Callsign", flight.callsign || "Unknown callsign"),
     flightField("Observed near", airport),
@@ -333,13 +355,83 @@ function renderFlightsPage() {
   setText("[data-flight-airports]", `${fmt(airports.size)} airports represented`);
   setText("[data-flight-updated]", `${formatDate(state.flights?.date || state.latestDate)} snapshot · ${formatTimeFromEpoch(state.flights?.snapshot_time)}`);
   populateFlightDateFilter();
+  renderAirspaceVisual(records);
   const board = document.querySelector("[data-flight-board]");
   if (!board) return;
   board.innerHTML = records.map(flight => {
     const callsign = flight.callsign || "Unknown callsign";
     const airportLabel = `${flight.airport_id || "Airport"} / ${flight.airport_name || ""}`;
-    return `<details class="flight-card board-flight-card"><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(airportLabel)} · ${esc(flight.icao24 || "ICAO24 unavailable")} · ${esc(flight.origin_country || "Origin country unavailable")}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary><div class="flight-fields">${flightFieldsMarkup(flight)}</div>${flightMovementMarkup(flight)}</details>`;
+    return `<details class="flight-card board-flight-card"><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(airportLabel)} · ${esc(flight.icao24 || "ICAO24 unavailable")} · ${esc(flight.origin_country || "Origin country unavailable")}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary>${flightVectorMarkup(flight)}<div class="flight-fields">${flightFieldsMarkup(flight)}</div>${flightMovementMarkup(flight)}</details>`;
   }).join("") || `<div class="empty-state">No individual aircraft match these filters. Refresh the snapshot or clear the search.</div>`;
+}
+
+function renderAirspaceVisual(records = allFlights()) {
+  const canvas = document.querySelector("[data-airspace-canvas]");
+  if (!canvas) return;
+  const plotted = records.filter(flight => number(flight.latitude) !== null && number(flight.longitude) !== null).slice(0, 900);
+  setText("[data-airspace-total]", fmt(plotted.length));
+  if (state.airspaceFrame) cancelAnimationFrame(state.airspaceFrame);
+  const bounds = canvas.getBoundingClientRect();
+  const width = Math.max(320, Math.floor(bounds.width || 700));
+  const height = Math.max(220, Math.floor(bounds.height || 360));
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.style.height = `${height}px`;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const project = (lat, lon) => ({ x: (lon + 125) / 59 * width, y: (50 - lat) / 30 * height });
+  const visible = point => point.x >= -12 && point.x <= width + 12 && point.y >= -12 && point.y <= height + 12;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const draw = timestamp => {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#07111f";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "rgba(88,224,212,.13)";
+    ctx.lineWidth = 1;
+    for (let column = 1; column < 8; column += 1) { const x = width * column / 8; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+    for (let row = 1; row < 6; row += 1) { const y = height * row / 6; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+    const sweep = reduceMotion ? 0.35 : (timestamp % 5200) / 5200;
+    const center = { x: width * .56, y: height * .53 };
+    const sweepAngle = sweep * Math.PI * 2;
+    const sweepX = center.x + Math.cos(sweepAngle) * width;
+    const sweepY = center.y + Math.sin(sweepAngle) * height;
+    const sweepGradient = ctx.createLinearGradient(center.x, center.y, sweepX, sweepY);
+    sweepGradient.addColorStop(0, "rgba(88,224,212,.7)");
+    sweepGradient.addColorStop(1, "rgba(88,224,212,0)");
+    ctx.strokeStyle = sweepGradient;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(sweepX, sweepY); ctx.stroke();
+    Object.entries(AIRPORT_COORDS).forEach(([code, coordinates]) => {
+      const point = project(coordinates[0], coordinates[1]);
+      if (!visible(point)) return;
+      ctx.fillStyle = "#58e0d4";
+      ctx.beginPath(); ctx.arc(point.x, point.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(243,245,242,.46)";
+      ctx.font = "9px Inter, sans-serif";
+      ctx.fillText(code, point.x + 5, point.y + 3);
+    });
+    plotted.forEach(flight => {
+      const point = project(number(flight.latitude), number(flight.longitude));
+      if (!visible(point)) return;
+      const heading = ((number(flight.true_track) || 0) - 90) * Math.PI / 180;
+      const color = flight.on_ground ? "#f1a15c" : "#a7f36c";
+      ctx.save();
+      ctx.translate(point.x, point.y);
+      ctx.rotate(heading);
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 9;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(7, 0); ctx.lineTo(-5, -3); ctx.lineTo(-2, 0); ctx.lineTo(-5, 3); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    ctx.fillStyle = "rgba(243,245,242,.42)";
+    ctx.font = "10px Inter, sans-serif";
+    ctx.fillText("NORTH AMERICA / OBSERVED VECTORS", 16, 20);
+    if (!reduceMotion) state.airspaceFrame = requestAnimationFrame(draw);
+  };
+  state.airspaceFrame = requestAnimationFrame(draw);
 }
 
 function showFlightBoardError(message) {
@@ -371,7 +463,7 @@ function renderFlightPanel(airportId) {
     const callsign = flight.callsign || "Unknown callsign";
     const identity = `${flight.icao24 || "ICAO24 unavailable"} · ${flight.origin_country || "Origin country unavailable"}`;
     const details = flightFieldsMarkup(flight);
-    return `<details class="flight-card" ${index === 0 ? "open" : ""}><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(identity)}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary><div class="flight-fields">${details}</div>${flightMovementMarkup(flight)}</details>`;
+    return `<details class="flight-card" ${index === 0 ? "open" : ""}><summary><span class="flight-ident"><strong>${esc(callsign)}</strong><small>${esc(identity)}</small></span><span class="flight-state ${flight.on_ground ? "ground" : "air"}">${flightStatus(flight)}</span></summary>${flightVectorMarkup(flight)}<div class="flight-fields">${details}</div>${flightMovementMarkup(flight)}</details>`;
   }).join("");
 }
 
@@ -553,7 +645,7 @@ function chartContext(canvas, fallbackHeight) {
 
 function showError(message) { document.querySelectorAll(".empty-state").forEach(element => { element.textContent = message; }); }
 
-function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js?version=7").catch(() => {}); }
+function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js?version=8").catch(() => {}); }
 
 function setupInstallPrompt() {
   let deferred;

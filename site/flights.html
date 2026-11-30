@@ -18,7 +18,11 @@
         <label><span>Status</span><select data-flight-status><option value="all">Airborne + on ground</option><option value="air">Airborne only</option><option value="ground">On ground only</option></select></label>
         <button class="button" data-flight-refresh>Refresh latest</button>
       </section>
-      <div class="flight-board-note"><strong>Free public layer:</strong> OpenSky gives us aircraft identity, position, altitude, speed, heading, timestamps, and repeated daily observations. Exact routes, layovers, schedules, gates, airline operations, and passenger counts are not available in this feed, so the site labels them instead of guessing.</div>
+      <div class="flight-board-note"><strong>Why route fields are marked unavailable:</strong> this free OpenSky state-vector layer gives observed aircraft identity, position, altitude, speed, heading, and timestamps—not a commercial itinerary. Origin/destination airports, takeoff time, scheduled time, layovers, gates, airline operations, and passenger counts are not published here, so each card labels that limit instead of guessing.</div>
+      <section class="airspace-visual" aria-label="Observed airspace visualization">
+        <div class="airspace-copy"><div class="eyebrow">Airspace / vector field</div><h2>Watch the network move.</h2><p>The radar plots each aircraft with a public latitude/longitude observation. Lime markers are airborne, orange markers are on the ground, and teal anchors are the airports in this tracker.</p><div class="airspace-legend"><span><i class="air-dot"></i>Airborne</span><span><i class="ground-dot"></i>On ground</span><span><i class="airport-dot"></i>Tracked airport</span></div></div>
+        <div class="airspace-radar"><canvas data-airspace-canvas aria-label="Animated map of observed aircraft"></canvas><div class="airspace-overlay"><strong data-airspace-total>--</strong><span>aircraft plotted</span></div></div>
+      </section>
       <section class="flight-board" data-flight-board><!-- STATIC_FLIGHT_BOARD --></section>
     </main>
     <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>

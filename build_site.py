@@ -44,6 +44,28 @@ def _field(label: str, value: str) -> str:
     return f'<div class="flight-field"><span>{html.escape(label)}</span><strong>{value}</strong></div>'
 
 
+def _flight_vector(flight: dict[str, object]) -> str:
+    altitude = flight.get("baro_altitude")
+    heading = flight.get("true_track")
+    try:
+        altitude_percent = max(5, min(100, float(altitude) / 12000 * 100)) if altitude is not None else 0
+    except (TypeError, ValueError):
+        altitude_percent = 0
+    try:
+        heading_value = float(heading) if heading is not None else 0
+    except (TypeError, ValueError):
+        heading_value = 0
+    heading_text = f"{heading_value:,.1f}°" if heading is not None else "—"
+    altitude_text = "Unavailable" if altitude is None else f"{_number(altitude)} m / {_number(float(altitude) * 3.28084)} ft"
+    return (
+        '<div class="flight-vector-strip">'
+        f'<div class="plane-vector" style="--heading:{heading_value}deg"><span aria-hidden="true">✈</span></div>'
+        f'<div class="vector-readout"><span>Heading</span><strong>{html.escape(heading_text)}</strong></div>'
+        f'<div class="vector-meter"><span><b>Altitude</b><strong>{html.escape(altitude_text)}</strong></span>'
+        f'<i><em style="width:{altitude_percent:.1f}%"></em></i></div></div>'
+    )
+
+
 def _flight_key(flight: dict[str, object]) -> str | None:
     icao24 = str(flight.get("icao24") or "").strip().lower()
     callsign = str(flight.get("callsign") or "").strip().upper()
@@ -97,6 +119,10 @@ def _static_flight_board() -> tuple[str, int, int, str]:
         sensors = flight.get("sensors")
         sensor_text = ", ".join(str(item) for item in sensors) if isinstance(sensors, list) else sensors
         fields = "".join([
+            _field("Origin airport", _text("Not provided by this feed")),
+            _field("Destination airport", _text("Not provided by this feed")),
+            _field("Takeoff time", _text("Not provided by this feed")),
+            _field("Layovers", _text("Not determinable from a snapshot")),
             _field("ICAO24", _text(flight.get("icao24"))),
             _field("Callsign", _text(callsign)),
             _field("Observed near", _text(f"{airport_id} / {airport_name}")),
@@ -118,7 +144,7 @@ def _static_flight_board() -> tuple[str, int, int, str]:
         cards.append(
             f'<details class="flight-card board-flight-card static-flight-card">'
             f'<summary><span class="flight-ident"><strong>{_text(callsign)}</strong><small>{html.escape(identity, quote=True)}</small></span>'
-            f'<span class="flight-state {status_class}">{status}</span></summary><div class="flight-fields">{fields}</div>{_movement_note(flight, history)}</details>'
+            f'<span class="flight-state {status_class}">{status}</span></summary>{_flight_vector(flight)}<div class="flight-fields">{fields}</div>{_movement_note(flight, history)}</details>'
         )
     if not cards:
         cards.append('<div class="empty-state">No individual aircraft were present in the latest snapshot.</div>')
