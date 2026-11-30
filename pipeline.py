@@ -488,13 +488,27 @@ def clear_seed_history_if_needed() -> None:
 
 def issue_body(rows: list[dict[str, Any]], status: dict[str, Any], date: str) -> str:
     moves = biggest_moves(rows, date)
+    dates = sorted({row.get("date") for row in rows if row.get("date")})
+    previous_date = dates[dates.index(date) - 1] if date in dates and dates.index(date) else None
+    current = _combine(rows, date)
+    previous = _combine(rows, previous_date) if previous_date else {}
     lines = [f"# Airport Pulse for {date}", "", f"Tracked airports: **{status['items']}**", f"Successful days: **{status['days_with_success']}**", "", "## Biggest moves", ""]
     if not moves:
         lines.append("No comparison is available yet.")
     else:
         for move in moves:
             direction = "up" if move["pressure_delta"] > 0 else "down" if move["pressure_delta"] < 0 else "activity changed"
-            lines.append(f"- **{move['item_id']} - {move['item']}**: {direction}; pressure change {move['pressure_delta']:+.0f}, aircraft activity change {move['activity_delta']:+.0f}.")
+            old = previous.get(move["item_id"], {})
+            lines.append(
+                f"- **{move['item_id']} - {move['item']}**: {direction}; "
+                f"pressure score {pressure_score(old):.0f} -> {pressure_score(move):.0f}; "
+                f"aircraft observed {_float(old, 'aircraft_observed'):.0f} -> {_float(move, 'aircraft_observed'):.0f}."
+            )
+    appeared = sorted(set(current) - set(previous))
+    disappeared = sorted(set(previous) - set(current))
+    lines += ["", "## Items changed", ""]
+    lines.append(f"Appeared: {', '.join(appeared) if appeared else 'none'}.")
+    lines.append(f"Disappeared: {', '.join(disappeared) if disappeared else 'none'}.")
     lines += ["", "Sources: FAA NAS Status and OpenSky state vectors. Aircraft activity is an observed snapshot, not an airline schedule."]
     return "\n".join(lines) + "\n"
 

@@ -6,7 +6,7 @@
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
   <title>US Airport Pulse | Browse Flights</title>
 </head>
-<body data-page="flights">
+<body data-page="browse">
   <div class="shell">
     <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>US Airport Pulse</strong><small>36 airports / daily</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Today</a><a class="active" href="browse.html">Browse</a><a href="flights.html">Flights</a><a href="trends.html">Trends</a></nav><button class="install-button" data-install hidden>Install app</button></header>
     <main>
@@ -21,6 +21,27 @@
       </section>
       <div class="flight-board-note"><strong>Free public layer:</strong> OpenSky gives us aircraft identity, position, altitude, speed, heading, timestamps, and repeated daily observations. Exact routes, layovers, schedules, gates, airline operations, and passenger counts are not available in this feed, so the site labels them instead of guessing.</div>
       <section class="flight-board" data-flight-board><!-- STATIC_FLIGHT_BOARD --></section>
+      <section class="content-section airport-browse-section">
+        <div class="section-heading"><div><div class="eyebrow">Browse / airport index</div><h2>Compare airport signals.</h2></div><p>The flight board above is for individual aircraft. This table preserves the assignment-required airport view with filters, sorting, and a browser-saved shortlist.</p></div>
+        <section class="control-panel" aria-label="Airport filters">
+          <label class="search-field"><span>Search airports</span><input type="search" placeholder="Try Dallas, JFK, or Pacific" data-search></label>
+          <label><span>Region</span><select data-region><option value="all">All regions</option></select></label>
+          <label><span>Signal</span><select data-signal-filter><option value="all">All signals</option><option value="pressure">Delay pressure</option><option value="activity">Aircraft active</option><option value="clear">Clear</option></select></label>
+          <label><span>Sort by</span><select data-sort><option value="pressure_score">Pressure score</option><option value="arrival_delay_minutes">Arrival delay</option><option value="departure_delay_minutes">Departure delay</option><option value="aircraft_observed">Aircraft observed</option><option value="delay_events">Delay events</option><option value="item">Airport name</option></select></label>
+          <button class="filter-toggle" data-shortlist aria-pressed="false">☆ Shortlist only</button>
+        </section>
+        <section class="browse-meta"><strong data-browse-count>-- airports</strong><span>Sorted by <span data-sort-label>pressure score</span></span><span data-browse-date>Loading snapshot...</span><button class="sort-direction" data-direction aria-label="Toggle sort direction">↓</button></section>
+        <section class="table-shell"><div class="table-scroll"><table class="data-table browse-table"><thead><tr><th>Keep</th><th>Airport</th><th>Region</th><th>Pressure</th><th>Arrivals</th><th>Departures</th><th>Aircraft</th><th>Events</th><th>Status</th><th>Details</th></tr></thead><tbody data-browse-table><tr><td colspan="10" class="empty-state">Loading rows...</td></tr></tbody></table></div></section>
+        <section class="tip-row"><div class="tip-icon">✦</div><p><strong>Your shortlist stays on this device.</strong> Stars are saved in your browser, so you can return to the same airports after a reload or while offline.</p></section>
+      </section>
+      <div class="flight-overlay" data-flight-overlay hidden>
+        <button class="flight-backdrop" data-flight-close aria-label="Close flight details"></button>
+        <aside class="flight-panel" role="dialog" aria-modal="true" aria-labelledby="flight-panel-title">
+          <div class="flight-panel-top"><div><div class="eyebrow">Observed aircraft / OpenSky</div><h2 id="flight-panel-title" data-flight-airport-title>Flight details</h2><p data-flight-airport-subtitle>Loading snapshot...</p></div><button class="panel-close" data-flight-close aria-label="Close flight details">×</button></div>
+          <div class="flight-panel-note">State-vector data is a live observation near the airport. It may not include a route, scheduled flight number, airline, or arrival/departure assignment.</div>
+          <div class="flight-list" data-flight-list><div class="empty-state">Select an airport to view observed aircraft.</div></div>
+        </aside>
+      </div>
     </main>
     <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>
   </div>

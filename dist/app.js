@@ -47,7 +47,7 @@ async function init() {
   state.previous = combineRows(state.previousDate);
   setupFlightPanel();
   if (document.body.dataset.page === "today") renderToday();
-  if (document.body.dataset.page === "browse") setupBrowse();
+  if (document.body.dataset.page === "browse") { setupBrowse(); setupFlightsPage(); }
   if (document.body.dataset.page === "flights") setupFlightsPage();
   if (document.body.dataset.page === "trends") setupTrends();
 }

@@ -2,14 +2,36 @@
 
 [![Tests](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml/badge.svg)](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml)
 
-US Airport Pulse is a daily data tracker for the Financial Data Analytics course project. It follows 21 major U.S. airports, combines FAA delay events with OpenSky aircraft observations, rebuilds a reproducible history, and publishes a small installable dashboard.
+US Airport Pulse is a daily data tracker for the Financial Data Analytics course project. It follows 36 major U.S. airports, combines FAA delay events with OpenSky aircraft observations, rebuilds a reproducible history, and publishes a small installable dashboard.
 
 The site is designed for analysis, not flight planning. FAA rows describe active airport events. OpenSky rows describe aircraft observed near the airport in a snapshot; they are not an airline schedule or a promise that a flight will arrive or depart.
+
+## Repository map
+
+- `pipeline.py` - downloads FAA and OpenSky data, writes compressed raw snapshots, rebuilds history/status/issues, and creates dated flight snapshots.
+- `build_site.py` - copies the fixed data files into `dist/` and renders the static flight-card fallback.
+- `tests/test_pipeline.py` - pytest coverage for source conversion, move scoring, second same-day rebuilds, and dated flight history.
+- `.github/workflows/daily.yml` - scheduled daily collection, tests, build, commit, and issue update.
+- `.github/workflows/test.yml` - tests on pushes and pull requests.
+- `.github/workflows/pages.yml` - publishes `dist/` to GitHub Pages after source/data updates.
+- `.openai/hosting.json` - private hosted-Site identity and static directory.
+- `pyproject.toml` - Python project metadata and runtime/development dependencies.
+- `uv.lock` - locked dependency resolution used by local and GitHub Actions runs.
+- `data/history.csv` - normalized one-row-per-item-per-source-per-day history.
+- `data/status.json` - latest run status and source results.
+- `data/daily_issue.md` - body template/report used for the dated GitHub Issue.
+- `data/raw/<date>/` - compressed source responses used as the reproducible input.
+- `data/flights_latest.json` - latest individual OpenSky aircraft snapshot.
+- `data/flights/<date>.json` - dated individual-aircraft snapshots for Browse/Flights history.
+- `data/flight_dates.json` - dates available to the flight-date selector.
+- `data/flight_history.json` - compact repeated-transponder observations used for movement timelines.
+- `site/` - source HTML, CSS, JavaScript, manifest, icon, and service worker.
+- `dist/` - generated GitHub Pages output, including copied data files.
 
 ## Pages
 
 - `site/index.html` - Today page with source health, counts, current airport pressure, latest activity, and biggest moves.
-- `site/browse.html` - Flight-level browser with individual aircraft cards, callsign/ICAO search, airport/status filters, and expandable details.
+- `site/browse.html` - Flight-level browser with individual aircraft cards plus the assignment-required airport filters, search, numeric sorting, and shortlist table.
 - `site/flights.html` - Direct aircraft board with search, airborne/on-ground filters, and expandable individual flight details.
 - `site/trends.html` - Browser-side calculations from `data/history.csv`, including a metric chart and four written findings with charts.
 - `site/styles.css` - Shared responsive visual system.
@@ -24,9 +46,9 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 | Source | Format | What is kept |
 | --- | --- | --- |
 | FAA NAS Status API (`https://nasstatus.faa.gov/api/airport-events`) | JSON | One normalized row for every tracked airport. Active arrival delays, departure delays, ground stops, ground-delay programs, closures, delay-event count, and arrival rate are retained. |
-| OpenSky REST API (`https://opensky-network.org/api/states/all`) | JSON | One normalized row for every tracked airport, plus the latest nearby state vectors in `data/flights_latest.json` for the clickable flight-detail drawer. |
+| OpenSky REST API (`https://opensky-network.org/api/states/all`) | JSON | One normalized row for every tracked airport, plus nearby state vectors in the latest and dated `data/flights*.json` files for individual flight inspection. |
 
-The FAA response can contain many airport events; the pipeline keeps only the 21 airports in `pipeline.py`. The OpenSky response can contain thousands of aircraft; the pipeline keeps only state vectors close to those 21 airports.
+The FAA response can contain many airport events; the pipeline keeps only the 36 airports in `pipeline.py`. The OpenSky response can contain thousands of aircraft; the pipeline keeps only state vectors close to those 36 airports.
 
 ## History columns
 
@@ -54,7 +76,7 @@ Source-specific values that do not apply are blank. This keeps the common histor
 
 ## Flight details
 
-The Today and Browse tables are keyboard-accessible clickable rows. Each opens the latest OpenSky aircraft observed near that airport. The detail drawer keeps the fields exposed by the state-vector endpoint: ICAO24, callsign, origin country, position, position and contact timestamps, barometric and geometric altitude, ground speed, heading, vertical rate, squawk, category, position source, sensor IDs, and special-position status. Values are kept in `data/flights_latest.json` and copied to `dist/data/flights_latest.json` during the static build.
+The Today and Browse tables are keyboard-accessible clickable rows. Each opens the latest OpenSky aircraft observed near that airport. The detail drawer keeps the fields exposed by the state-vector endpoint: ICAO24, callsign, origin country, position, position and contact timestamps, barometric and geometric altitude, ground speed, heading, vertical rate, squawk, category, position source, sensor IDs, and special-position status. Values are kept in `data/flights_latest.json`, dated snapshots in `data/flights/`, and copied to the matching `dist/data/` paths during the static build. `data/flight_history.json` matches repeated ICAO24/callsign observations across successful dates so the browser can show observed movement without claiming a confirmed commercial route.
 
 OpenSky state vectors do not reliably provide commercial route, schedule, gate, arrival/departure assignment, or airline metadata. The interface labels this clearly so an observed aircraft is not mistaken for a flight schedule.
 

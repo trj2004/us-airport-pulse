@@ -139,3 +139,16 @@ def test_flight_history_writes_dated_snapshots_and_observed_timeline(tmp_path: P
     finally:
         for name, value in originals.items():
             setattr(pipeline, name, value)
+
+
+def test_issue_body_reports_old_new_values_and_appeared_items() -> None:
+    rows = [
+        {"date": "2026-11-26", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "10", "departure_delay_minutes": "5", "ground_stop": "0", "ground_delay": "0", "closure": "0", "delay_events": "1", "aircraft_observed": "12"},
+        {"date": "2026-11-27", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "20", "departure_delay_minutes": "15", "ground_stop": "1", "ground_delay": "0", "closure": "0", "delay_events": "2", "aircraft_observed": "18"},
+        {"date": "2026-11-27", "item_id": "DFW", "item": "Dallas", "region": "South Central", "source": "faa", "arrival_delay_minutes": "0", "departure_delay_minutes": "0", "ground_stop": "0", "ground_delay": "0", "closure": "0", "delay_events": "0", "aircraft_observed": "7"},
+    ]
+    body = pipeline.issue_body(rows, {"items": 2, "days_with_success": 2}, "2026-11-27")
+    assert "pressure score 20 -> 75" in body
+    assert "aircraft observed 12 -> 18" in body
+    assert "Appeared: DFW." in body
+    assert "Disappeared: none." in body
