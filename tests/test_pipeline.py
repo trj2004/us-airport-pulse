@@ -64,6 +64,37 @@ def test_opensky_flight_details_keep_accessible_state_vector_fields() -> None:
     assert dfw["flights"][0]["velocity"] == 230.5
 
 
+def test_weather_normalization_keeps_metar_and_taf_fields() -> None:
+    metar = [{
+        "icaoId": "KDFW",
+        "obsTime": 1795800000,
+        "reportTime": "2026-11-26T12:00:00Z",
+        "temp": 18.5,
+        "wdir": 180,
+        "wspd": 12,
+        "visib": "10+",
+        "fltCat": "VFR",
+        "clouds": [{"cover": "BKN", "base": 4500}],
+        "rawOb": "METAR KDFW 261200Z 18012KT 10SM BKN045 19/10 A2992",
+        "name": "Dallas/Fort Worth Intl",
+    }]
+    taf = [{
+        "icaoId": "KDFW",
+        "issueTime": "2026-11-26T11:30:00Z",
+        "validTimeFrom": 1795793400,
+        "validTimeTo": 1795881600,
+        "rawTAF": "TAF KDFW 261130Z 2612/2718 18012KT P6SM BKN045",
+        "fcsts": [{"wdir": 180, "wspd": 12, "visib": "6+", "clouds": []}],
+        "name": "Dallas/Fort Worth Intl",
+    }]
+    weather = pipeline.normalize_weather(metar, taf, "2026-11-26")
+    dfw = weather["airports"]["DFW"]
+    assert dfw["flight_category"] == "VFR"
+    assert dfw["wind_speed_kt"] == 12
+    assert dfw["ceiling_ft"] == 4500
+    assert dfw["taf_raw"].startswith("TAF KDFW")
+
+
 def test_moverule_uses_pressure_change_then_activity_change() -> None:
     rows = [
         {"date": "2026-11-25", "item_id": "ATL", "item": "Atlanta", "region": "Southeast", "source": "faa", "arrival_delay_minutes": "10", "departure_delay_minutes": "10", "ground_stop": "0", "ground_delay": "0", "closure": "0", "delay_events": "1", "aircraft_observed": "0"},

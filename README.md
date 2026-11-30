@@ -2,13 +2,13 @@
 
 [![Tests](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml/badge.svg)](https://github.com/trj2004/us-airport-pulse/actions/workflows/test.yml)
 
-US Airport Pulse is a daily data tracker for the Financial Data Analytics course project. It follows 36 major U.S. airports, combines FAA delay events with OpenSky aircraft observations, rebuilds a reproducible history, and publishes a small installable dashboard.
+US Airport Pulse is a daily data tracker for the Financial Data Analytics course project. It follows 36 major U.S. airports, combines FAA delay events, OpenSky aircraft observations, and free Aviation Weather Center METAR/TAF conditions, rebuilds a reproducible history, and publishes a small installable dashboard.
 
-The site is designed for analysis, not flight planning. FAA rows describe active airport events. OpenSky rows describe aircraft observed near the airport in a snapshot; they are not an airline schedule or a promise that a flight will arrive or depart.
+The site is designed for analysis, not flight planning. FAA rows describe active airport events. OpenSky rows describe aircraft observed near the airport in a snapshot; they are not an airline schedule or a promise that a flight will arrive or depart. Weather cards show terminal observations and forecasts, not a guarantee of conditions along a route.
 
 ## Repository map
 
-- `pipeline.py` - downloads FAA and OpenSky data, writes compressed raw snapshots, rebuilds history/status/issues, and creates dated flight snapshots.
+- `pipeline.py` - downloads FAA, OpenSky, and Aviation Weather Center data, writes compressed raw snapshots, rebuilds history/status/issues, and creates dated flight/weather snapshots.
 - `build_site.py` - copies the fixed data files into `dist/` and renders the static flight-card fallback.
 - `tests/test_pipeline.py` - pytest coverage for source conversion, move scoring, second same-day rebuilds, and dated flight history.
 - `.github/workflows/daily.yml` - scheduled daily collection, tests, build, commit, and issue update.
@@ -25,6 +25,9 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 - `data/flights/<date>.json` - dated individual-aircraft snapshots for Browse/Flights history.
 - `data/flight_dates.json` - dates available to the flight-date selector.
 - `data/flight_history.json` - compact repeated-transponder observations used for movement timelines.
+- `data/weather_latest.json` - latest normalized METAR observation and TAF forecast for each tracked airport.
+- `data/weather/<date>.json` - dated weather summaries rebuilt from raw METAR/TAF responses.
+- `data/weather_dates.json` - dates available for weather snapshots.
 - `site/` - source HTML, CSS, JavaScript, manifest, icon, and service worker.
 - `dist/` - generated GitHub Pages output, including copied data files.
 
@@ -47,6 +50,7 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 | --- | --- | --- |
 | FAA NAS Status API (`https://nasstatus.faa.gov/api/airport-events`) | JSON | One normalized row for every tracked airport. Active arrival delays, departure delays, ground stops, ground-delay programs, closures, delay-event count, and arrival rate are retained. |
 | OpenSky REST API (`https://opensky-network.org/api/states/all`) | JSON | One normalized row for every tracked airport, plus nearby state vectors in the latest and dated `data/flights*.json` files for individual flight inspection. |
+| Aviation Weather Center Data API (`https://aviationweather.gov/api/site`) | JSON | Current METAR terminal observations and TAF terminal forecasts for the tracked airport weather stations, including flight category, temperature, wind, visibility, ceiling, altimeter, raw reports, and forecast validity. |
 
 The FAA response can contain many airport events; the pipeline keeps only the 36 airports in `pipeline.py`. The OpenSky response can contain thousands of aircraft; the pipeline keeps only state vectors close to those 36 airports.
 
@@ -78,7 +82,7 @@ Source-specific values that do not apply are blank. This keeps the common histor
 
 The Today and Browse tables are keyboard-accessible clickable rows. Each opens the latest OpenSky aircraft observed near that airport. The detail drawer keeps the fields exposed by the state-vector endpoint: ICAO24, callsign, origin country, position, position and contact timestamps, barometric and geometric altitude, ground speed, heading, vertical rate, squawk, category, position source, sensor IDs, and special-position status. The flight cards also expose explicit origin airport, destination airport, takeoff, and layover fields; these say when the free state-vector feed does not provide the value rather than presenting an invented itinerary. Values are kept in `data/flights_latest.json`, dated snapshots in `data/flights/`, and copied to the matching `dist/data/` paths during the static build. `data/flight_history.json` matches repeated ICAO24/callsign observations across successful dates so the browser can show observed movement without claiming a confirmed commercial route.
 
-OpenSky state vectors do not reliably provide commercial route, schedule, gate, arrival/departure assignment, or airline metadata. The interface labels this clearly so an observed aircraft is not mistaken for a flight schedule.
+OpenSky state vectors do not reliably provide commercial route, schedule, gate, arrival/departure assignment, or airline metadata. The interface labels this clearly so an observed aircraft is not mistaken for a flight schedule. The free Aviation Weather Center layer adds aviation-relevant terminal context without pretending it is flight itinerary data.
 
 ## Move rule
 
@@ -116,7 +120,7 @@ The starter data is labeled in `data/status.json` and is replaced by the first l
 ## GitHub Actions
 
 - `test.yml` runs pytest on every push and pull request.
-- `daily.yml` runs once per day, saves each successful raw source as `data/raw/<UTC date>/<source>.json.gz`, rebuilds `data/history.csv`, writes `data/status.json`, updates a dated issue, and commits the data.
+- `daily.yml` runs once per day, saves each successful raw source as `data/raw/<UTC date>/<source>.json.gz`, rebuilds `data/history.csv`, dated flight snapshots, dated METAR/TAF weather summaries, writes `data/status.json`, updates a dated issue, and commits the data.
 - `pages.yml` publishes `dist/` to GitHub Pages after a push to `main`.
 
 Enable GitHub Pages with **Settings > Pages > Source: GitHub Actions** after the first push. The daily workflow needs `contents: write` and `issues: write`, which are declared in the workflow.

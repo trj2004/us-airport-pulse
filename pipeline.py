@@ -25,12 +25,16 @@ FLIGHTS_FILE = DATA_DIR / "flights_latest.json"
 FLIGHTS_DIR = DATA_DIR / "flights"
 FLIGHT_DATES_FILE = DATA_DIR / "flight_dates.json"
 FLIGHT_HISTORY_FILE = DATA_DIR / "flight_history.json"
+WEATHER_FILE = DATA_DIR / "weather_latest.json"
+WEATHER_DIR = DATA_DIR / "weather"
+WEATHER_DATES_FILE = DATA_DIR / "weather_dates.json"
 
 FAA_URL = "https://nasstatus.faa.gov/api/airport-events"
 OPENSKY_URL = (
     "https://opensky-network.org/api/states/all"
     "?lamin=18&lomin=-171&lamax=55&lomax=-60"
 )
+AWC_BASE_URL = "https://aviationweather.gov/api/site"
 
 AIRPORTS = [
     {"id": "ATL", "item": "Hartsfield-Jackson Atlanta", "region": "Southeast", "lat": 33.6407, "lon": -84.4277},
@@ -71,6 +75,7 @@ AIRPORTS = [
     {"id": "RSW", "item": "Southwest Florida", "region": "Southeast", "lat": 26.5362, "lon": -81.7552},
 ]
 AIRPORT_BY_ID = {airport["id"]: airport for airport in AIRPORTS}
+WEATHER_STATION_OVERRIDES = {"HNL": "PHNL"}
 
 FIELDNAMES = [
     "date",
@@ -323,6 +328,114 @@ def build_flight_history() -> dict[str, Any]:
     return history
 
 
+def _weather_station(airport: dict[str, Any]) -> str:
+    return WEATHER_STATION_OVERRIDES.get(airport["id"], f"K{airport['id']}")
+
+
+def _weather_records(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [record for record in payload if isinstance(record, dict)]
+    if isinstance(payload, dict):
+        records = payload.get("data") or payload.get("features") or []
+        return [record for record in records if isinstance(record, dict)]
+    return []
+
+
+def _latest_weather_record(records: list[dict[str, Any]], station: str, time_key: str) -> dict[str, Any] | None:
+    matching = [record for record in records if str(record.get("icaoId") or "").upper() == station]
+    return max(matching, key=lambda record: record.get(time_key) or record.get("obsTime") or "") if matching else None
+
+
+def _weather_summary(metar: dict[str, Any] | None, taf: dict[str, Any] | None, date: str, station: str) -> dict[str, Any]:
+    clouds = metar.get("clouds") if metar else []
+    ceiling = next((cloud.get("base") for cloud in clouds if cloud.get("cover") in {"BKN", "OVC", "VV"}), None) if isinstance(clouds, list) else None
+    forecast = taf.get("fcsts", []) if taf else []
+    first_forecast = forecast[0] if forecast and isinstance(forecast[0], dict) else {}
+    return {
+        "date": date,
+        "station": station,
+        "name": (metar or taf or {}).get("name"),
+        "observed_at": (metar or {}).get("obsTime"),
+        "report_time": (metar or {}).get("reportTime"),
+        "flight_category": (metar or {}).get("fltCat"),
+        "temperature_c": (metar or {}).get("temp"),
+        "dewpoint_c": (metar or {}).get("dewp"),
+        "wind_direction": (metar or {}).get("wdir"),
+        "wind_speed_kt": (metar or {}).get("wspd"),
+        "wind_gust_kt": (metar or {}).get("wgst"),
+        "visibility_sm": (metar or {}).get("visib"),
+        "ceiling_ft": ceiling,
+        "altimeter_hpa": (metar or {}).get("altim"),
+        "raw_metar": (metar or {}).get("rawOb"),
+        "taf_issued_at": (taf or {}).get("issueTime"),
+        "taf_valid_from": (taf or {}).get("validTimeFrom"),
+        "taf_valid_to": (taf or {}).get("validTimeTo"),
+        "taf_raw": (taf or {}).get("rawTAF"),
+        "taf_first": {
+            "wind_direction": first_forecast.get("wdir"),
+            "wind_speed_kt": first_forecast.get("wspd"),
+            "visibility_sm": first_forecast.get("visib"),
+            "clouds": first_forecast.get("clouds", []),
+        } if first_forecast else None,
+    }
+
+
+def normalize_weather(metar_payload: Any, taf_payload: Any, date: str) -> dict[str, Any]:
+    """Normalize current METAR observations and TAF forecasts for tracked airports."""
+    metars = _weather_records(metar_payload)
+    tafs = _weather_records(taf_payload)
+    airports = {}
+    for airport in AIRPORTS:
+        station = _weather_station(airport)
+        airports[airport["id"]] = _weather_summary(
+            _latest_weather_record(metars, station, "obsTime"),
+            _latest_weather_record(tafs, station, "issueTime"),
+            date,
+            station,
+        )
+    return {
+        "date": date,
+        "source": "Aviation Weather Center METAR + TAF",
+        "retrieved_at": utc_now().isoformat().replace("+00:00", "Z"),
+        "airports": airports,
+    }
+
+
+def write_weather_details(metar_payload: Any, taf_payload: Any, date: str, output: Path = WEATHER_FILE) -> dict[str, Any]:
+    details = normalize_weather(metar_payload, taf_payload, date)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+    if output == WEATHER_FILE:
+        WEATHER_DIR.mkdir(parents=True, exist_ok=True)
+        (WEATHER_DIR / f"{date}.json").write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+    return details
+
+
+def build_weather_history() -> dict[str, Any]:
+    """Rebuild dated weather summaries from compressed METAR and TAF raw files."""
+    WEATHER_DIR.mkdir(parents=True, exist_ok=True)
+    snapshots = []
+    for date in _raw_dates():
+        metar_path = RAW_DIR / date / "metar.json.gz"
+        taf_path = RAW_DIR / date / "taf.json.gz"
+        if not metar_path.exists() and not taf_path.exists():
+            continue
+        try:
+            metar = _read_raw(metar_path) if metar_path.exists() else []
+            taf = _read_raw(taf_path) if taf_path.exists() else []
+            details = normalize_weather(metar, taf, date)
+        except (OSError, ValueError, json.JSONDecodeError):
+            continue
+        (WEATHER_DIR / f"{date}.json").write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+        snapshots.append(details)
+    snapshots.sort(key=lambda snapshot: snapshot.get("date", ""))
+    dates = [snapshot["date"] for snapshot in snapshots]
+    if snapshots:
+        WEATHER_FILE.write_text(json.dumps(snapshots[-1], indent=2) + "\n", encoding="utf-8")
+    WEATHER_DATES_FILE.write_text(json.dumps({"dates": dates, "latest_date": dates[-1] if dates else None}, indent=2) + "\n", encoding="utf-8")
+    return snapshots[-1] if snapshots else {"dates": dates, "airports": {}}
+
+
 def fetch_json(url: str) -> tuple[bytes, Any]:
     request = urllib.request.Request(
         url,
@@ -345,14 +458,27 @@ def write_raw(date: str, source: str, body: bytes) -> Path:
 
 
 def fetch_source(source: str, date: str) -> dict[str, Any]:
-    url = FAA_URL if source == "faa" else OPENSKY_URL
+    weather_ids = ",".join(_weather_station(airport) for airport in AIRPORTS)
+    urls = {
+        "faa": FAA_URL,
+        "opensky": OPENSKY_URL,
+        "metar": f"{AWC_BASE_URL}/metar?ids={weather_ids}&format=json&hours=2",
+        "taf": f"{AWC_BASE_URL}/taf?ids={weather_ids}&format=json",
+    }
+    url = urls[source]
     try:
         body, payload = fetch_json(url)
         write_raw(date, source, body)
         if source == "opensky":
             write_flight_details(payload, date)
-        rows = normalize_faa(payload, date) if source == "faa" else normalize_opensky(payload, date)
-        return {"name": source, "format": "json", "ok": True, "count": len(rows), "error": None}
+        if source == "metar":
+            count = len(_weather_records(payload))
+        elif source == "taf":
+            count = len(_weather_records(payload))
+        else:
+            rows = normalize_faa(payload, date) if source == "faa" else normalize_opensky(payload, date)
+            count = len(rows)
+        return {"name": source, "format": "json", "ok": True, "count": count, "error": None}
     except Exception as exc:  # A source failure must not stop the daily run.
         return {"name": source, "format": "json", "ok": False, "count": 0, "error": f"{type(exc).__name__}: {exc}"[:240]}
 
@@ -533,9 +659,10 @@ def run_live(date: str | None = None) -> dict[str, Any]:
     run_time = utc_now()
     run_date = date or utc_date(run_time)
     clear_seed_history_if_needed()
-    results = [fetch_source(source, run_date) for source in ("faa", "opensky")]
+    results = [fetch_source(source, run_date) for source in ("faa", "opensky", "metar", "taf")]
     rows = build_history()
     build_flight_history()
+    build_weather_history()
     status = write_status(rows, results, run_time=run_time, sample_data=False)
     update_github_issue(rows, status, run_date)
     return status

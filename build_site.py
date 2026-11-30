@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pipeline import build_flight_history
+from pipeline import build_flight_history, build_weather_history
 
 
 ROOT = Path(__file__).resolve().parent
@@ -168,18 +168,22 @@ def _inject_static_flights() -> None:
 
 def main() -> None:
     build_flight_history()
+    build_weather_history()
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SOURCE, DIST)
     data = DIST / "data"
     data.mkdir(parents=True, exist_ok=True)
-    for filename in ("history.csv", "status.json", "flights_latest.json", "flight_dates.json", "flight_history.json"):
+    for filename in ("history.csv", "status.json", "flights_latest.json", "flight_dates.json", "flight_history.json", "weather_latest.json", "weather_dates.json"):
         source = ROOT / "data" / filename
         if source.exists():
             shutil.copy2(source, data / filename)
     flight_dir = ROOT / "data" / "flights"
     if flight_dir.exists():
         shutil.copytree(flight_dir, data / "flights")
+    weather_dir = ROOT / "data" / "weather"
+    if weather_dir.exists():
+        shutil.copytree(weather_dir, data / "weather")
     _inject_static_flights()
     print(f"Built {DIST}")
 

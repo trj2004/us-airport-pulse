@@ -24,7 +24,7 @@ const AIRPORT_COORDS = {
   SAN: [32.7338, -117.1933], SLC: [40.7899, -111.9791], TPA: [27.9755, -82.5332], STL: [38.7487, -90.37],
   BNA: [36.1263, -86.6774], MSY: [29.9934, -90.258], OAK: [37.7213, -122.2208], RSW: [26.5362, -81.7552]
 };
-const state = { rows: [], status: {}, flights: {}, flightDates: [], flightHistory: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all", airport: "all", date: null }, airspaceFrame: null };
+const state = { rows: [], status: {}, flights: {}, weather: {}, flightDates: [], flightHistory: {}, dates: [], latestDate: null, previousDate: null, current: {}, previous: {}, shortlist: new Set(), browse: { search: "", region: "all", signal: "all", sort: "pressure_score", direction: "desc", shortlist: false }, metric: "pressure_score", selectedItems: new Set(), flightPreviousFocus: null, flightBoard: { search: "", status: "all", airport: "all", date: null }, airspaceFrame: null };
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -33,16 +33,18 @@ async function init() {
   setupInstallPrompt();
   state.shortlist = new Set(JSON.parse(localStorage.getItem("airport-pulse-shortlist") || "[]"));
   try {
-    const [rows, status, flights, flightDates, flightHistory] = await Promise.all([
+    const [rows, status, flights, weather, flightDates, flightHistory] = await Promise.all([
       loadCSV("data/history.csv"),
       loadJSON("data/status.json"),
       loadJSON("data/flights_latest.json").catch(() => ({})),
+      loadJSON("data/weather_latest.json").catch(() => ({})),
       loadJSON("data/flight_dates.json").catch(() => ({})),
       loadJSON("data/flight_history.json").catch(() => ({}))
     ]);
     state.rows = rows;
     state.status = status || {};
     state.flights = flights || {};
+    state.weather = weather || {};
     state.flightDates = Array.isArray(flightDates?.dates) ? flightDates.dates : [];
     state.flightHistory = flightHistory || {};
   } catch (error) {
@@ -181,6 +183,27 @@ function formatCoordinate(value) {
   return coordinate === null ? "-" : coordinate.toFixed(5);
 }
 function flightField(label, value) { return `<div class="flight-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`; }
+function flightReportField(label, value) { return `<div class="flight-field flight-report-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`; }
+
+function weatherFor(airportId) { return state.weather?.airports?.[airportId] || null; }
+function weatherWind(weather) {
+  if (!weather || weather.wind_speed_kt === null || weather.wind_speed_kt === undefined) return "Wind unavailable";
+  const direction = weather.wind_direction === null || weather.wind_direction === undefined ? "VRB" : `${fmt(weather.wind_direction, 0)}°`;
+  const gust = weather.wind_gust_kt ? ` G${fmt(weather.wind_gust_kt, 0)}` : "";
+  return `${direction} / ${fmt(weather.wind_speed_kt, 0)} kt${gust}`;
+}
+function weatherLabel(weather) {
+  if (!weather || (!weather.flight_category && weather.temperature_c == null)) return "No METAR";
+  const category = weather.flight_category || "N/A";
+  const temperature = weather.temperature_c === null || weather.temperature_c === undefined ? "—" : `${fmt(weather.temperature_c, 0)}°C`;
+  const visibility = weather.visibility_sm ? `${weather.visibility_sm} SM` : "vis —";
+  return `${category} · ${temperature} · ${visibility}`;
+}
+function weatherCell(airportId) {
+  const weather = weatherFor(airportId);
+  const category = weather?.flight_category || "unknown";
+  return `<span class="weather-cell ${esc(category.toLowerCase())}"><strong>${esc(weatherLabel(weather))}</strong><small>${esc(weatherWind(weather))}</small></span>`;
+}
 
 function flightVectorMarkup(flight) {
   const altitude = number(flight.baro_altitude);
@@ -270,6 +293,7 @@ function flightMovementMarkup(flight) {
 
 function flightFieldsMarkup(flight) {
   const airport = flight.airport_name || state.flights?.airports?.[flight.airport_id]?.airport || flight.airport_id || "Tracked airspace";
+  const weather = weatherFor(flight.airport_id);
   return [
     flightField("Origin airport", "Not provided by this feed"),
     flightField("Destination airport", "Not provided by this feed"),
@@ -278,6 +302,9 @@ function flightFieldsMarkup(flight) {
     flightField("ICAO24", flight.icao24 || "-"),
     flightField("Callsign", flight.callsign || "Unknown callsign"),
     flightField("Observed near", airport),
+    flightField("Airport weather", weatherLabel(weather)),
+    flightReportField("Latest METAR", weather?.raw_metar || "No METAR report"),
+    flightReportField("Terminal forecast (TAF)", weather?.taf_raw || "No TAF report"),
     flightField("Origin country", flight.origin_country || "-"),
     flightField("Position", `${formatCoordinate(flight.latitude)}, ${formatCoordinate(flight.longitude)}`),
     flightField("Barometric altitude", formatMeters(flight.baro_altitude)),
@@ -491,13 +518,18 @@ function renderToday() {
     const result = sourceByName[name];
     setText(`[data-source-${name}]`, result ? `${result.ok ? "OK" : "Failed"} / ${result.count || 0} rows` : "No result");
     const dot = document.querySelector(`[data-source-dot-${name}]`);
-    if (dot) dot.className = `source-status ${result?.ok ? "good" : "warn"}`;
+      if (dot) dot.className = `source-status ${result?.ok ? "good" : "warn"}`;
   });
+  const weatherOk = sourceByName.metar?.ok && sourceByName.taf?.ok;
+  const weatherCount = sourceByName.metar?.count || 0;
+  setText("[data-source-weather]", sourceByName.metar ? `${weatherOk ? "OK" : "Partial"} / ${weatherCount} METAR reports` : "No result");
+  const weatherDot = document.querySelector("[data-source-dot-weather]");
+  if (weatherDot) weatherDot.className = `source-status ${weatherOk ? "good" : "warn"}`;
   const table = document.querySelector("[data-airport-table]");
   if (table) table.innerHTML = items.map(item => {
     const signal = signalFor(item);
-    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
-  }).join("") || `<tr><td colspan="8" class="empty-state">No airport rows for the latest date.</td></tr>`;
+    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td>${weatherCell(item.item_id)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="empty-state">No airport rows for the latest date.</td></tr>`;
   const moves = biggestMoves();
   const moveList = document.querySelector("[data-move-list]");
   if (moveList) moveList.innerHTML = moves.map((move, index) => {
@@ -560,8 +592,8 @@ function renderBrowse() {
   const table = document.querySelector("[data-browse-table]");
   if (table) table.innerHTML = items.map(item => {
     const signalInfo = signalFor(item);
-    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><button class="star-button" data-star="${esc(item.item_id)}" aria-label="${state.shortlist.has(item.item_id) ? "Remove" : "Add"} ${esc(item.item_id)} ${state.shortlist.has(item.item_id) ? "from" : "to"} shortlist" aria-pressed="${state.shortlist.has(item.item_id)}">${state.shortlist.has(item.item_id) ? "★" : "☆"}</button></td><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td class="number">${fmt(item.delay_events)}</td><td><span class="signal-pill ${signalInfo.className}">${signalInfo.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
-  }).join("") || `<tr><td colspan="10" class="empty-state">No airports match those filters.</td></tr>`;
+    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><button class="star-button" data-star="${esc(item.item_id)}" aria-label="${state.shortlist.has(item.item_id) ? "Remove" : "Add"} ${esc(item.item_id)} ${state.shortlist.has(item.item_id) ? "from" : "to"} shortlist" aria-pressed="${state.shortlist.has(item.item_id)}">${state.shortlist.has(item.item_id) ? "★" : "☆"}</button></td><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td class="number">${fmt(item.delay_events)}</td><td>${weatherCell(item.item_id)}</td><td><span class="signal-pill ${signalInfo.className}">${signalInfo.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
+  }).join("") || `<tr><td colspan="11" class="empty-state">No airports match those filters.</td></tr>`;
 }
 
 function setupTrends() {
