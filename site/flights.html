@@ -8,16 +8,17 @@
 </head>
 <body data-page="flights">
   <div class="shell">
-    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>US Airport Pulse</strong><small>21 airports / daily</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Today</a><a href="browse.html">Browse</a><a class="active" href="flights.html">Flights</a><a href="trends.html">Trends</a></nav><button class="install-button" data-install hidden>Install app</button></header>
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>US Airport Pulse</strong><small>36 airports / daily</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Today</a><a href="browse.html">Browse</a><a class="active" href="flights.html">Flights</a><a href="trends.html">Trends</a></nav><button class="install-button" data-install hidden>Install app</button></header>
     <main>
-      <section class="page-intro"><div class="eyebrow">Flights / observed right now</div><h1>Open the airspace.</h1><p>Every card below is an individual aircraft observed near one of the tracked airports. Open a card for its full available state-vector details.</p></section>
+      <section class="page-intro"><div class="eyebrow">Flights / observed airspace</div><h1>Open the airspace.</h1><p>Every card below is an individual aircraft observed near one of the tracked airports. Pick another daily snapshot to compare what the same public transponder was observed doing over time.</p></section>
       <section class="flight-board-controls" aria-label="Flight filters">
         <div class="flight-board-summary"><strong data-flight-total>-- flights</strong><span data-flight-airports>Loading airports...</span><span data-flight-updated>Loading snapshot...</span></div>
         <label><span>Search flights</span><input type="search" placeholder="Callsign, ICAO24, airport, country" data-flight-search></label>
+        <label><span>Flight date</span><select data-flight-date><option>Loading dates...</option></select></label>
         <label><span>Status</span><select data-flight-status><option value="all">Airborne + on ground</option><option value="air">Airborne only</option><option value="ground">On ground only</option></select></label>
-        <button class="button" data-flight-refresh>Refresh snapshot</button>
+        <button class="button" data-flight-refresh>Refresh latest</button>
       </section>
-      <div class="flight-board-note">OpenSky state vectors may not include commercial route, schedule, gate, airline, or arrival/departure assignment. This board shows observed aircraft, not a flight schedule.</div>
+      <div class="flight-board-note"><strong>Free public layer:</strong> OpenSky gives us aircraft identity, position, altitude, speed, heading, timestamps, and repeated daily observations. Exact routes, layovers, schedules, gates, airline operations, and passenger counts are not available in this feed, so the site labels them instead of guessing.</div>
       <section class="flight-board" data-flight-board><!-- STATIC_FLIGHT_BOARD --></section>
     </main>
     <footer class="footer"><span>US Airport Pulse</span><span>Informational analysis only. Not for flight planning.</span><span>Sources: FAA NAS Status + OpenSky</span></footer>

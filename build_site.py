@@ -6,6 +6,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pipeline import build_flight_history
+
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "site"
@@ -42,11 +44,44 @@ def _field(label: str, value: str) -> str:
     return f'<div class="flight-field"><span>{html.escape(label)}</span><strong>{value}</strong></div>'
 
 
+def _flight_key(flight: dict[str, object]) -> str | None:
+    icao24 = str(flight.get("icao24") or "").strip().lower()
+    callsign = str(flight.get("callsign") or "").strip().upper()
+    if icao24:
+        return f"icao24:{icao24}"
+    if callsign:
+        return f"callsign:{callsign}"
+    return None
+
+
+def _movement_note(flight: dict[str, object], history: dict[str, object]) -> str:
+    key = _flight_key(flight)
+    record = (history.get("aircraft") or {}).get(key, {}) if key else {}
+    observations = record.get("observations", []) if isinstance(record, dict) else []
+    if len(observations) < 2:
+        copy = "Only one daily snapshot has matched this aircraft so far."
+    else:
+        timeline = []
+        for observation in observations[-5:]:
+            airports = ", ".join(observation.get("airports", []))
+            timeline.append(f"{observation.get('date', '-')} · {airports or 'near tracked airspace'}")
+        copy = "Observed near: " + " → ".join(timeline)
+    return (
+        '<div class="flight-card-intel">'
+        '<strong>Observed movement</strong>'
+        f'<span>{html.escape(copy, quote=True)}</span>'
+        '<small>Movement is inferred from repeated snapshots of the same transponder. It is not a confirmed route, itinerary, or layover.</small>'
+        '</div>'
+    )
+
+
 def _static_flight_board() -> tuple[str, int, int, str]:
     source = ROOT / "data" / "flights_latest.json"
     if not source.exists():
         return '<div class="empty-state">No flight snapshot is available yet.</div>', 0, 0, "-"
     payload = json.loads(source.read_text(encoding="utf-8"))
+    history_path = ROOT / "data" / "flight_history.json"
+    history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
     records: list[tuple[str, str, dict[str, object]]] = []
     for airport_id, airport in sorted((payload.get("airports") or {}).items()):
         for flight in airport.get("flights", []):
@@ -64,6 +99,7 @@ def _static_flight_board() -> tuple[str, int, int, str]:
         fields = "".join([
             _field("ICAO24", _text(flight.get("icao24"))),
             _field("Callsign", _text(callsign)),
+            _field("Observed near", _text(f"{airport_id} / {airport_name}")),
             _field("Origin country", _text(flight.get("origin_country"))),
             _field("Position", f"{_number(flight.get('latitude'), 5)}, {_number(flight.get('longitude'), 5)}"),
             _field("Barometric altitude", f"{_number(flight.get('baro_altitude'))} m / {_number(float(flight['baro_altitude']) * 3.28084) if flight.get('baro_altitude') is not None else '-'} ft"),
@@ -82,7 +118,7 @@ def _static_flight_board() -> tuple[str, int, int, str]:
         cards.append(
             f'<details class="flight-card board-flight-card static-flight-card">'
             f'<summary><span class="flight-ident"><strong>{_text(callsign)}</strong><small>{html.escape(identity, quote=True)}</small></span>'
-            f'<span class="flight-state {status_class}">{status}</span></summary><div class="flight-fields">{fields}</div></details>'
+            f'<span class="flight-state {status_class}">{status}</span></summary><div class="flight-fields">{fields}</div>{_movement_note(flight, history)}</details>'
         )
     if not cards:
         cards.append('<div class="empty-state">No individual aircraft were present in the latest snapshot.</div>')
@@ -105,15 +141,19 @@ def _inject_static_flights() -> None:
 
 
 def main() -> None:
+    build_flight_history()
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SOURCE, DIST)
     data = DIST / "data"
     data.mkdir(parents=True, exist_ok=True)
-    for filename in ("history.csv", "status.json", "flights_latest.json"):
+    for filename in ("history.csv", "status.json", "flights_latest.json", "flight_dates.json", "flight_history.json"):
         source = ROOT / "data" / filename
         if source.exists():
             shutil.copy2(source, data / filename)
+    flight_dir = ROOT / "data" / "flights"
+    if flight_dir.exists():
+        shutil.copytree(flight_dir, data / "flights")
     _inject_static_flights()
     print(f"Built {DIST}")
 

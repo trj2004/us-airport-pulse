@@ -22,6 +22,9 @@ HISTORY_FILE = DATA_DIR / "history.csv"
 STATUS_FILE = DATA_DIR / "status.json"
 ISSUE_FILE = DATA_DIR / "daily_issue.md"
 FLIGHTS_FILE = DATA_DIR / "flights_latest.json"
+FLIGHTS_DIR = DATA_DIR / "flights"
+FLIGHT_DATES_FILE = DATA_DIR / "flight_dates.json"
+FLIGHT_HISTORY_FILE = DATA_DIR / "flight_history.json"
 
 FAA_URL = "https://nasstatus.faa.gov/api/airport-events"
 OPENSKY_URL = (
@@ -51,6 +54,21 @@ AIRPORTS = [
     {"id": "FLL", "item": "Fort Lauderdale", "region": "Southeast", "lat": 26.0742, "lon": -80.1506},
     {"id": "PHL", "item": "Philadelphia International", "region": "Northeast", "lat": 39.8744, "lon": -75.2424},
     {"id": "HNL", "item": "Daniel K. Inouye Honolulu", "region": "Pacific", "lat": 21.3325, "lon": -157.9196},
+    {"id": "AUS", "item": "Austin-Bergstrom", "region": "South Central", "lat": 30.1975, "lon": -97.6664},
+    {"id": "BWI", "item": "Baltimore/Washington", "region": "Northeast", "lat": 39.1754, "lon": -76.6682},
+    {"id": "DAL", "item": "Dallas Love Field", "region": "South Central", "lat": 32.8471, "lon": -96.8518},
+    {"id": "IAD", "item": "Washington Dulles", "region": "Northeast", "lat": 38.9531, "lon": -77.4565},
+    {"id": "MDW", "item": "Chicago Midway", "region": "Midwest", "lat": 41.7868, "lon": -87.7522},
+    {"id": "PDX", "item": "Portland International", "region": "Northwest", "lat": 45.5898, "lon": -122.5951},
+    {"id": "RDU", "item": "Raleigh-Durham", "region": "Southeast", "lat": 35.8801, "lon": -78.7880},
+    {"id": "SAN", "item": "San Diego International", "region": "West", "lat": 32.7338, "lon": -117.1933},
+    {"id": "SLC", "item": "Salt Lake City", "region": "Mountain", "lat": 40.7899, "lon": -111.9791},
+    {"id": "TPA", "item": "Tampa International", "region": "Southeast", "lat": 27.9755, "lon": -82.5332},
+    {"id": "STL", "item": "St. Louis Lambert", "region": "Midwest", "lat": 38.7487, "lon": -90.3700},
+    {"id": "BNA", "item": "Nashville International", "region": "Southeast", "lat": 36.1263, "lon": -86.6774},
+    {"id": "MSY", "item": "Louis Armstrong New Orleans", "region": "South Central", "lat": 29.9934, "lon": -90.2580},
+    {"id": "OAK", "item": "Oakland International", "region": "West", "lat": 37.7213, "lon": -122.2208},
+    {"id": "RSW", "item": "Southwest Florida", "region": "Southeast", "lat": 26.5362, "lon": -81.7552},
 ]
 AIRPORT_BY_ID = {airport["id"]: airport for airport in AIRPORTS}
 
@@ -229,11 +247,80 @@ def normalize_flight_details(payload: Any, date: str) -> dict[str, Any]:
     }
 
 
+def _flight_key(flight: dict[str, Any]) -> str | None:
+    icao24 = str(flight.get("icao24") or "").strip().lower()
+    callsign = str(flight.get("callsign") or "").strip().upper()
+    if icao24:
+        return f"icao24:{icao24}"
+    if callsign:
+        return f"callsign:{callsign}"
+    return None
+
+
 def write_flight_details(payload: Any, date: str, output: Path = FLIGHTS_FILE) -> dict[str, Any]:
     details = normalize_flight_details(payload, date)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+    if output == FLIGHTS_FILE:
+        FLIGHTS_DIR.mkdir(parents=True, exist_ok=True)
+        (FLIGHTS_DIR / f"{date}.json").write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
     return details
+
+
+def build_flight_history() -> dict[str, Any]:
+    """Rebuild dated flight snapshots and a compact observed-aircraft timeline."""
+    FLIGHTS_DIR.mkdir(parents=True, exist_ok=True)
+    snapshots: list[dict[str, Any]] = []
+    for date in _raw_dates():
+        source = RAW_DIR / date / "opensky.json.gz"
+        if not source.exists():
+            continue
+        try:
+            details = normalize_flight_details(_read_raw(source), date)
+        except (OSError, ValueError, json.JSONDecodeError):
+            continue
+        (FLIGHTS_DIR / f"{date}.json").write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+        snapshots.append(details)
+
+    snapshots.sort(key=lambda snapshot: snapshot.get("date", ""))
+    if snapshots:
+        FLIGHTS_FILE.write_text(json.dumps(snapshots[-1], indent=2) + "\n", encoding="utf-8")
+    dates = [snapshot["date"] for snapshot in snapshots]
+    FLIGHT_DATES_FILE.write_text(json.dumps({"dates": dates, "latest_date": dates[-1] if dates else None}, indent=2) + "\n", encoding="utf-8")
+
+    aircraft: dict[str, dict[str, Any]] = {}
+    for snapshot in snapshots:
+        date = snapshot.get("date")
+        for airport_id, airport in (snapshot.get("airports") or {}).items():
+            for flight in airport.get("flights", []):
+                key = _flight_key(flight)
+                if not key:
+                    continue
+                record = aircraft.setdefault(key, {
+                    "icao24": flight.get("icao24"),
+                    "callsign": flight.get("callsign"),
+                    "origin_country": flight.get("origin_country"),
+                    "observations": [],
+                })
+                observations = record["observations"]
+                existing = next((item for item in observations if item["date"] == date), None)
+                if existing:
+                    if airport_id not in existing["airports"]:
+                        existing["airports"].append(airport_id)
+                else:
+                    observations.append({
+                        "date": date,
+                        "airports": [airport_id],
+                        "on_ground": flight.get("on_ground"),
+                        "latitude": flight.get("latitude"),
+                        "longitude": flight.get("longitude"),
+                        "last_contact": flight.get("last_contact"),
+                    })
+    for record in aircraft.values():
+        record["observations"].sort(key=lambda item: item["date"] or "")
+    history = {"source": "OpenSky state vectors", "dates": dates, "aircraft": aircraft}
+    FLIGHT_HISTORY_FILE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+    return history
 
 
 def fetch_json(url: str) -> tuple[bytes, Any]:
@@ -434,6 +521,7 @@ def run_live(date: str | None = None) -> dict[str, Any]:
     clear_seed_history_if_needed()
     results = [fetch_source(source, run_date) for source in ("faa", "opensky")]
     rows = build_history()
+    build_flight_history()
     status = write_status(rows, results, run_time=run_time, sample_data=False)
     update_github_issue(rows, status, run_date)
     return status
@@ -485,6 +573,7 @@ def seed_demo(days: int = 7, end_date: str | None = None) -> dict[str, Any]:
         write_raw(date, "opensky", json.dumps(_demo_opensky(days - 1 - offset)).encode())
     write_flight_details(_demo_opensky(days - 1), final.isoformat())
     rows = build_history()
+    build_flight_history()
     status = write_status(
         rows,
         [

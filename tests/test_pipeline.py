@@ -103,3 +103,39 @@ def test_history_rebuild_replaces_a_same_day_source_without_duplicates(tmp_path:
         assert atl["arrival_delay_minutes"] == "44"
     finally:
         pipeline.RAW_DIR = original_raw
+
+
+def test_flight_history_writes_dated_snapshots_and_observed_timeline(tmp_path: Path) -> None:
+    raw_root = tmp_path / "raw"
+    flights_root = tmp_path / "flights"
+    dates = ["2026-11-26", "2026-11-27"]
+    for index, date in enumerate(dates):
+        airport = pipeline.AIRPORT_BY_ID["HNL" if index else "ATL"]
+        payload = {
+            "time": 1795800000 + index,
+            "states": [[
+                "ABC123", "DAL123 ", "United States", None, 0,
+                airport["lon"], airport["lat"], 9144, False, 230.5, 180.0,
+                -1.2, None, 9200, "1234", False, 0, 3,
+            ]],
+        }
+        path = raw_root / date / "opensky.json.gz"
+        path.parent.mkdir(parents=True)
+        with gzip.open(path, "wb") as stream:
+            stream.write(json.dumps(payload).encode())
+    originals = {name: getattr(pipeline, name) for name in ("RAW_DIR", "FLIGHTS_DIR", "FLIGHTS_FILE", "FLIGHT_DATES_FILE", "FLIGHT_HISTORY_FILE")}
+    try:
+        pipeline.RAW_DIR = raw_root
+        pipeline.FLIGHTS_DIR = flights_root
+        pipeline.FLIGHTS_FILE = tmp_path / "flights_latest.json"
+        pipeline.FLIGHT_DATES_FILE = tmp_path / "flight_dates.json"
+        pipeline.FLIGHT_HISTORY_FILE = tmp_path / "flight_history.json"
+        history = pipeline.build_flight_history()
+        assert (flights_root / "2026-11-26.json").exists()
+        assert (flights_root / "2026-11-27.json").exists()
+        assert history["dates"] == dates
+        record = history["aircraft"]["icao24:abc123"]
+        assert [observation["airports"] for observation in record["observations"]] == [["ATL"], ["HNL"]]
+    finally:
+        for name, value in originals.items():
+            setattr(pipeline, name, value)
