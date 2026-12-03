@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-02
+# Airport Pulse for 2026-12-03
 
 Tracked airports: **36**
-Successful days: **6**
+Successful days: **7**
 
 ## Biggest moves
 
-- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 24 -> 108.
-- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 29 -> 111.
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 78 -> 8.
-- **ATL - Hartsfield-Jackson Atlanta**: activity changed; pressure score 0 -> 0; aircraft observed 17 -> 74.
-- **SAN - San Diego International**: down; pressure score 55 -> 0; aircraft observed 28 -> 0.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 8 -> 204.
+- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 37 -> 136.
+- **FLL - Fort Lauderdale**: activity changed; pressure score 0 -> 0; aircraft observed 59 -> 133.
+- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 44 -> 113.
+- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 10 -> 75.
 
 ## Items changed
 
