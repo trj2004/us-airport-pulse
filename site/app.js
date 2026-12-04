@@ -204,6 +204,14 @@ function weatherCell(airportId) {
   const category = weather?.flight_category || "unknown";
   return `<span class="weather-cell ${esc(category.toLowerCase())}"><strong>${esc(weatherLabel(weather))}</strong><small>${esc(weatherWind(weather))}</small></span>`;
 }
+function changeCell(item) {
+  const previous = state.previous[item.item_id];
+  if (!previous) return `<span class="change-cell neutral"><strong>First snapshot</strong><small>No prior day</small></span>`;
+  const pressureDelta = pressureScore(item) - pressureScore(previous);
+  const activityDelta = (item.aircraft_observed || 0) - (previous.aircraft_observed || 0);
+  const trend = pressureDelta > 0 ? "up" : pressureDelta < 0 ? "down" : "neutral";
+  return `<span class="change-cell ${trend}"><strong>${esc(fmtSigned(pressureDelta))} pressure</strong><small>${esc(fmtSigned(activityDelta))} aircraft</small></span>`;
+}
 
 function flightVectorMarkup(flight) {
   const altitude = number(flight.baro_altitude);
@@ -528,7 +536,7 @@ function renderToday() {
   const table = document.querySelector("[data-airport-table]");
   if (table) table.innerHTML = items.map(item => {
     const signal = signalFor(item);
-    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td>${weatherCell(item.item_id)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
+    return `<tr class="interactive-row" data-flight-airport="${esc(item.item_id)}" tabindex="0"><td><span class="airport-code">${esc(item.item_id)}</span><span class="airport-name">${esc(item.item)}</span></td><td class="muted">${esc(item.region)}</td><td class="number"><strong>${fmt(pressureScore(item))}</strong></td><td>${changeCell(item)}</td><td class="number">${fmtMinutes(item.arrival_delay_minutes)}</td><td class="number">${fmtMinutes(item.departure_delay_minutes)}</td><td class="number">${fmt(item.aircraft_observed)}</td><td>${weatherCell(item.item_id)}</td><td><span class="signal-pill ${signal.className}"><span class="status-dot"></span>${signal.label}</span></td><td><button class="table-action" data-flight-button>View ${fmt(flightCountFor(item))}</button></td></tr>`;
   }).join("") || `<tr><td colspan="9" class="empty-state">No airport rows for the latest date.</td></tr>`;
   const moves = biggestMoves();
   const moveList = document.querySelector("[data-move-list]");
@@ -677,7 +685,7 @@ function chartContext(canvas, fallbackHeight) {
 
 function showError(message) { document.querySelectorAll(".empty-state").forEach(element => { element.textContent = message; }); }
 
-function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js?version=8").catch(() => {}); }
+function registerServiceWorker() { if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js?version=9").catch(() => {}); }
 
 function setupInstallPrompt() {
   let deferred;

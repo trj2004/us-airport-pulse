@@ -28,6 +28,7 @@ The site is designed for analysis, not flight planning. FAA rows describe active
 - `data/weather_latest.json` - latest normalized METAR observation and TAF forecast for each tracked airport.
 - `data/weather/<date>.json` - dated weather summaries rebuilt from raw METAR/TAF responses.
 - `data/weather_dates.json` - dates available for weather snapshots.
+- `submission.txt` - four-line course submission hand-in with the student, repository, and live-site details.
 - `site/` - source HTML, CSS, JavaScript, manifest, icon, and service worker.
 - `dist/` - generated GitHub Pages output, including copied data files.
 

@@ -83,3 +83,4 @@ h3 { font-size: 22px; line-height: 1.05; letter-spacing: -.045em; }
 @media (max-width: 760px) { .airspace-visual { grid-template-columns: 1fr; }.airspace-copy { padding: 5px 2px 8px; }.airspace-copy p { max-width: none; }.airspace-radar { min-height: 260px; } }
 @media (max-width: 520px) { .flight-vector-strip { grid-template-columns: 44px 1fr; }.vector-meter { grid-column: span 2; } }
 .flight-report-field { grid-column: 1 / -1; }.flight-report-field strong { overflow: visible; line-height: 1.45; white-space: normal; word-break: break-word; }
+.change-cell { display: grid; gap: 3px; min-width: 108px; }.change-cell strong, .change-cell small { display: block; }.change-cell strong { font-size: 11px; }.change-cell small { color: var(--muted); font-size: 10px; }.change-cell.up strong { color: #b45441; }.change-cell.down strong { color: #22816f; }.change-cell.neutral strong { color: #667272; }
