@@ -1,0 +1,1250 @@
+{
+  "date": "2026-12-06",
+  "source": "Aviation Weather Center METAR + TAF",
+  "retrieved_at": "2026-12-06T21:58:07.057806Z",
+  "airports": {
+    "ATL": {
+      "date": "2026-12-06",
+      "station": "KATL",
+      "name": "Atlanta/Hartsfield-Jackson Intl, GA, US",
+      "observed_at": 1796593920,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 20.6,
+      "dewpoint_c": 20,
+      "wind_direction": 180,
+      "wind_speed_kt": 10,
+      "wind_gust_kt": null,
+      "visibility_sm": 4,
+      "ceiling_ft": 700,
+      "altimeter_hpa": 1010.2,
+      "raw_metar": "METAR KATL 062152Z 18010KT 4SM -RA BR BKN007 OVC015 21/20 A2983 RMK AO2 SLP098 CIG 006V010 CB DSNT SW NW-NE MOV NE P0021 T02060200 $",
+      "taf_issued_at": "2026-12-06T21:51:00.000Z",
+      "taf_valid_from": 1796594400,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KATL 062151Z 0622/0724 19010G22KT 4SM -SHRA SCT008 BKN012 TEMPO 0622/0702 2SM TSRA OVC008CB FM070600 24012KT P6SM VCSH OVC020 FM071300 31012G20KT P6SM SCT250",
+      "taf_first": {
+        "wind_direction": 190,
+        "wind_speed_kt": 10,
+        "visibility_sm": 4,
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 800,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 1200,
+            "type": null
+          }
+        ]
+      }
+    },
+    "DFW": {
+      "date": "2026-12-06",
+      "station": "KDFW",
+      "name": "Dallas-Ft Worth Intl, TX, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 15.6,
+      "dewpoint_c": 5.6,
+      "wind_direction": 330,
+      "wind_speed_kt": 22,
+      "wind_gust_kt": 33,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1014.6,
+      "raw_metar": "METAR KDFW 062153Z 33022G33KT 10SM SCT037 16/06 A2996 RMK AO2 PK WND 32033/2147 SLP141 T01560056",
+      "taf_issued_at": "2026-12-06T20:43:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KDFW 062043Z 0621/0724 30023G33KT P6SM SCT040 FM062300 32020G30KT P6SM BKN035 FM070100 33017G27KT P6SM BKN025 FM070700 34015G25KT P6SM BKN035 FM071000 35015KT P6SM SCT035 BKN060",
+      "taf_first": {
+        "wind_direction": 300,
+        "wind_speed_kt": 23,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 4000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "DEN": {
+      "date": "2026-12-06",
+      "station": "KDEN",
+      "name": "Denver Intl, CO, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": -2.8,
+      "dewpoint_c": -6.7,
+      "wind_direction": 160,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 22000,
+      "altimeter_hpa": 1023.8,
+      "raw_metar": "METAR KDEN 062153Z 16005KT 10SM FEW040 FEW100 BKN220 M03/M07 A3023 RMK AO2 SLP258 T10281067 $",
+      "taf_issued_at": "2026-12-06T20:58:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KDEN 062058Z 0621/0724 16006KT P6SM FEW050 BKN220 FM070100 21008KT P6SM FEW050 SCT220 FM070700 21012KT P6SM FEW220 FM071800 VRB05KT P6SM FEW220 FM072200 06005KT P6SM FEW220",
+      "taf_first": {
+        "wind_direction": 160,
+        "wind_speed_kt": 6,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 5000,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 22000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "ORD": {
+      "date": "2026-12-06",
+      "station": "KORD",
+      "name": "Chicago/O'Hare Intl, IL, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 8.3,
+      "dewpoint_c": 6.7,
+      "wind_direction": 310,
+      "wind_speed_kt": 10,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 1200,
+      "altimeter_hpa": 997.7,
+      "raw_metar": "METAR KORD 062151Z 31010KT 10SM -RA FEW008 OVC012 08/07 A2946 RMK AO2 RAE06B50 SLP977 P0001 T00830067 $",
+      "taf_issued_at": "2026-12-06T21:00:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KORD 062100Z 0621/0724 33015G24KT 3SM -RA BR OVC007 FM062300 33020G31KT 5SM -RA BR OVC008 FM070400 33015G25KT P6SM SCT015 BKN020 FM071400 30011G17KT P6SM SCT025 FM072000 27009KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 330,
+        "wind_speed_kt": 15,
+        "visibility_sm": 3,
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 700,
+            "type": null
+          }
+        ]
+      }
+    },
+    "LAX": {
+      "date": "2026-12-06",
+      "station": "KLAX",
+      "name": "Los Angeles Intl, CA, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 19.4,
+      "dewpoint_c": 1.1,
+      "wind_direction": 0,
+      "wind_speed_kt": 0,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1018,
+      "raw_metar": "METAR KLAX 062153Z 00000KT 10SM FEW036 FEW085 19/01 A3006 RMK AO2 SLP177 T01940011",
+      "taf_issued_at": "2026-12-06T20:59:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KLAX 062059Z 0621/0724 VRB03KT P6SM FEW050 FM062200 26008KT P6SM SKC FM070200 VRB03KT P6SM SKC FM070900 05005KT P6SM FEW060 FEW120 FM072100 26009KT P6SM FEW250",
+      "taf_first": {
+        "wind_direction": "VRB",
+        "wind_speed_kt": 3,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 5000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "CLT": {
+      "date": "2026-12-06",
+      "station": "KCLT",
+      "name": "Charlotte/Douglas Intl, NC, US",
+      "observed_at": 1796593920,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 18.3,
+      "dewpoint_c": 17.2,
+      "wind_direction": 130,
+      "wind_speed_kt": 8,
+      "wind_gust_kt": null,
+      "visibility_sm": 2,
+      "ceiling_ft": 1100,
+      "altimeter_hpa": 1012.3,
+      "raw_metar": "METAR KCLT 062152Z 13008KT 2SM BR BKN011 OVC019 18/17 A2989 RMK AO2 SFC VIS 4 RAE17B35E49 SLP132 P0001 T01830172 $",
+      "taf_issued_at": "2026-12-06T20:11:00.000Z",
+      "taf_valid_from": 1796587200,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KCLT 062011Z 0620/0724 16008KT P6SM SCT025 BKN050 TEMPO 0620/0624 5SM -SHRA BKN025 FM070000 17011G21KT 5SM -SHRA BR OVC009 TEMPO 0701/0705 2SM TSRA BR OVC003CB FM070700 22014G24KT P6SM BKN005 FM071500 31010G18KT P6SM SCT040",
+      "taf_first": {
+        "wind_direction": 160,
+        "wind_speed_kt": 8,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 2500,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 5000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "MCO": {
+      "date": "2026-12-06",
+      "station": "KMCO",
+      "name": "Orlando Intl, FL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 28,
+      "dewpoint_c": 21,
+      "wind_direction": 200,
+      "wind_speed_kt": 6,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1015.7,
+      "raw_metar": "METAR KMCO 062153Z 20006KT 10SM FEW040 FEW250 28/21 A2999",
+      "taf_issued_at": "2026-12-06T20:50:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KMCO 062050Z 0621/0724 19008KT P6SM FEW040 FM070800 VRB03KT 3SM BR SCT006 TEMPO 0709/0713 1SM BR BKN006 FM071400 22009KT P6SM FEW015 SCT040",
+      "taf_first": {
+        "wind_direction": 190,
+        "wind_speed_kt": 8,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 4000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "LAS": {
+      "date": "2026-12-06",
+      "station": "KLAS",
+      "name": "Las Vegas/Reid Intl, NV, US",
+      "observed_at": 1796590560,
+      "report_time": "2026-12-06T21:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 12.8,
+      "dewpoint_c": -3.3,
+      "wind_direction": 60,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1021.8,
+      "raw_metar": "METAR KLAS 062056Z 06005KT 10SM FEW090 FEW150 13/M03 A3017 RMK AO2 SLP215 T01281033 56021",
+      "taf_issued_at": "2026-12-06T20:47:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KLAS 062047Z 0621/0724 03007KT P6SM FEW100 SCT200 FM070300 31006KT P6SM FEW200 FM071700 01011G19KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 30,
+        "wind_speed_kt": 7,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 10000,
+            "type": null
+          },
+          {
+            "cover": "SCT",
+            "base": 20000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "PHX": {
+      "date": "2026-12-06",
+      "station": "KPHX",
+      "name": "Phoenix/Sky Harbor Intl, AZ, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 17.8,
+      "dewpoint_c": 0.6,
+      "wind_direction": 90,
+      "wind_speed_kt": 7,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1017.4,
+      "raw_metar": "METAR KPHX 062151Z 09007KT 10SM FEW100 18/01 A3004 RMK AO2 SLP166 T01780006",
+      "taf_issued_at": "2026-12-06T21:05:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KPHX 062105Z 0621/0724 07006KT P6SM SKC FM070000 VRB04KT P6SM SKC FM070300 25005KT P6SM SKC FM070900 VRB04KT P6SM SKC FM071200 09007KT P6SM SKC TEMPO 0717/0720 11010G18KT",
+      "taf_first": {
+        "wind_direction": 70,
+        "wind_speed_kt": 6,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SKC",
+            "base": null,
+            "type": null
+          }
+        ]
+      }
+    },
+    "MIA": {
+      "date": "2026-12-06",
+      "station": "KMIA",
+      "name": "Miami Intl, FL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 27.2,
+      "dewpoint_c": 22.2,
+      "wind_direction": 120,
+      "wind_speed_kt": 7,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1016,
+      "raw_metar": "METAR KMIA 062153Z 12007KT 10SM SCT025 27/22 A3000 RMK AO2 SLP159 T02720222 $",
+      "taf_issued_at": "2026-12-06T21:02:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KMIA 062102Z 0621/0724 12011KT P6SM SCT025 FM070000 VRB04KT P6SM FEW020 SCT050 FM071400 14009KT P6SM SCT025 SCT050",
+      "taf_first": {
+        "wind_direction": 120,
+        "wind_speed_kt": 11,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "SEA": {
+      "date": "2026-12-06",
+      "station": "KSEA",
+      "name": "Seattle-Tacoma Intl, WA, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 6.7,
+      "dewpoint_c": 5,
+      "wind_direction": 270,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1025.5,
+      "raw_metar": "METAR KSEA 062153Z 27005KT 10SM FEW003 FEW110 SCT220 07/05 A3028 RMK AO2 SLP261 T00670050 $",
+      "taf_issued_at": "2026-12-06T21:14:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KSEA 062114Z 0621/0724 19003KT P6SM SCT110 BKN200 FM070200 19006KT P6SM BKN050 OVC120 FM070600 19007KT P6SM BKN025 OVC050 FM070900 20007KT P6SM OVC015",
+      "taf_first": {
+        "wind_direction": 190,
+        "wind_speed_kt": 3,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 11000,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 20000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "IAH": {
+      "date": "2026-12-06",
+      "station": "KIAH",
+      "name": "Houston/Bush Intl, TX, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 22.8,
+      "dewpoint_c": 6.7,
+      "wind_direction": 310,
+      "wind_speed_kt": 9,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1011.6,
+      "raw_metar": "METAR KIAH 062153Z 31009KT 10SM FEW100 23/07 A2987 RMK AO2 SLP113 T02280067",
+      "taf_issued_at": "2026-12-06T20:57:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KIAH 062057Z 0621/0724 31011KT P6SM SCT080 SCT250 FM070300 34010G18KT P6SM FEW250 FM071100 35012G20KT P6SM SCT025 BKN050 FM071500 36010KT P6SM SCT070 SCT250",
+      "taf_first": {
+        "wind_direction": 310,
+        "wind_speed_kt": 11,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 8000,
+            "type": null
+          },
+          {
+            "cover": "SCT",
+            "base": 25000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "JFK": {
+      "date": "2026-12-06",
+      "station": "KJFK",
+      "name": "New York/JF Kennedy Intl, NY, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 9.4,
+      "dewpoint_c": 5,
+      "wind_direction": 90,
+      "wind_speed_kt": 12,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 2300,
+      "altimeter_hpa": 1022.4,
+      "raw_metar": "METAR KJFK 062151Z 09012KT 10SM OVC023 09/05 A3019 RMK AO2 SLP222 T00940050 $",
+      "taf_issued_at": "2026-12-06T20:38:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KJFK 062038Z 0621/0724 10013KT P6SM OVC025 FM062300 11014G21KT P6SM SCT015 OVC025 FM070300 14015G25KT 5SM -RA BR SCT009 OVC012 FM070600 15018G32KT 3SM RA BR SCT006 OVC010 WS020/16050KT FM070800 17018G35KT 2SM RA BR SCT003 OVC006 WS020/19055KT FM071000 20016G28KT 6SM BR SCT005 BKN010 BKN035 FM071400 25019G35KT P6SM BKN040 FM071700 29022G38KT P6SM FEW040",
+      "taf_first": {
+        "wind_direction": 100,
+        "wind_speed_kt": 13,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "EWR": {
+      "date": "2026-12-06",
+      "station": "KEWR",
+      "name": "Newark Intl, NJ, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 9.4,
+      "dewpoint_c": 5,
+      "wind_direction": 90,
+      "wind_speed_kt": 7,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 1800,
+      "altimeter_hpa": 1022.1,
+      "raw_metar": "METAR KEWR 062151Z 09007KT 10SM FEW010 BKN018 OVC031 09/05 A3018 RMK AO2 SLP218 T00940050 $",
+      "taf_issued_at": "2026-12-06T20:38:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KEWR 062038Z 0621/0724 09010KT P6SM OVC025 FM062200 10011G19KT P6SM SCT015 OVC025 FM070300 14014G22KT 5SM -RA BR SCT009 OVC012 FM070600 15015G26KT 3SM RA BR BKN006 OVC010 WS020/17050KT FM070800 17016G28KT 2SM RA BR SCT003 OVC006 WS020/17050KT FM071000 21014G25KT 6SM BR SCT005 BKN010 BKN035 FM071400 25017G32KT P6SM BKN040 FM071700 29022G38KT P6SM FEW040",
+      "taf_first": {
+        "wind_direction": 90,
+        "wind_speed_kt": 10,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "SFO": {
+      "date": "2026-12-06",
+      "station": "KSFO",
+      "name": "San Francisco Intl, CA, US",
+      "observed_at": 1796590560,
+      "report_time": "2026-12-06T21:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 12.8,
+      "dewpoint_c": 7.8,
+      "wind_direction": 10,
+      "wind_speed_kt": 8,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1021.1,
+      "raw_metar": "METAR KSFO 062056Z 01008KT 10SM FEW024 13/08 A3015 RMK AO2 SLP208 T01280078 58011",
+      "taf_issued_at": "2026-12-06T20:51:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KSFO 062051Z 0621/0724 02006KT P6SM FEW025 FM070000 35010KT P6SM FEW250 FM070700 03005KT P6SM FEW250 FM071600 08003KT P6SM FEW250",
+      "taf_first": {
+        "wind_direction": 20,
+        "wind_speed_kt": 6,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "BOS": {
+      "date": "2026-12-06",
+      "station": "KBOS",
+      "name": "Boston/Logan Intl, MA, US",
+      "observed_at": 1796594040,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 5.6,
+      "dewpoint_c": 0.6,
+      "wind_direction": 140,
+      "wind_speed_kt": 10,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 2500,
+      "altimeter_hpa": 1025.5,
+      "raw_metar": "METAR KBOS 062154Z 14010KT 10SM OVC025 06/01 A3028 RMK AO2 SLP252 T00560006 $",
+      "taf_issued_at": "2026-12-06T20:52:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KBOS 062052Z 0621/0724 09010KT P6SM OVC025 FM070000 14010KT P6SM BKN025 OVC040 FM070400 14013KT P6SM OVC015 FM070600 13013G24KT 5SM -RA BR BKN009 OVC015 WS020/17040KT FM071200 16018G32KT 4SM RA BR SCT005 OVC006 WS020/17050KT FM071600 20015G36KT 5SM -RA OVC025",
+      "taf_first": {
+        "wind_direction": 90,
+        "wind_speed_kt": 10,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "MSP": {
+      "date": "2026-12-06",
+      "station": "KMSP",
+      "name": "Minneapolis-St Paul Intl, MN, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 3.9,
+      "dewpoint_c": -3.9,
+      "wind_direction": 320,
+      "wind_speed_kt": 18,
+      "wind_gust_kt": 27,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1010.6,
+      "raw_metar": "METAR KMSP 062153Z 32018G27KT 10SM FEW035 04/M04 A2984 RMK AO2 PK WND 33028/2125 SLP112 T00391039 $",
+      "taf_issued_at": "2026-12-06T20:55:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KMSP 062055Z 0621/0724 32016G28KT P6SM SCT035 FM070000 32014G21KT P6SM SCT250 FM070800 31010KT P6SM SKC FM071600 24009KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 320,
+        "wind_speed_kt": 16,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 3500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "DTW": {
+      "date": "2026-12-06",
+      "station": "KDTW",
+      "name": "Detroit/Metro Wayne Cnty, MI, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 13.3,
+      "dewpoint_c": 12.8,
+      "wind_direction": 160,
+      "wind_speed_kt": 12,
+      "wind_gust_kt": 21,
+      "visibility_sm": 2,
+      "ceiling_ft": 500,
+      "altimeter_hpa": 995.3,
+      "raw_metar": "METAR KDTW 062153Z 16012G21KT 2SM BR BKN005 OVC015 13/13 A2939 RMK AO2 SFC VIS 5 RAB05E26 SLP951 P0000 T01330128 $",
+      "taf_issued_at": "2026-12-06T20:03:00.000Z",
+      "taf_valid_from": 1796587200,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KDTW 062003Z 0620/0724 15014G25KT 2SM -RA BR OVC008 FM062100 18015G26KT 5SM -SHRA BR SCT008 OVC012 TEMPO 0623/0701 1 1/2SM SHRA BR OVC008 FM070200 25014G25KT P6SM OVC012 FM070500 29016G28KT P6SM OVC015 FM071200 30017G30KT P6SM BKN035 FM071600 30015G25KT P6SM SCT040",
+      "taf_first": {
+        "wind_direction": 150,
+        "wind_speed_kt": 14,
+        "visibility_sm": 2,
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 800,
+            "type": null
+          }
+        ]
+      }
+    },
+    "FLL": {
+      "date": "2026-12-06",
+      "station": "KFLL",
+      "name": "Ft Lauderdale-Hollywood Intl, FL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 27.2,
+      "dewpoint_c": 21.7,
+      "wind_direction": 130,
+      "wind_speed_kt": 7,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1016,
+      "raw_metar": "METAR KFLL 062153Z 13007KT 10SM FEW024 27/22 A3000 RMK AO2 SLP157 T02720217 $",
+      "taf_issued_at": "2026-12-06T21:02:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KFLL 062102Z 0621/0724 13012KT P6SM SCT025 FM070000 13007KT P6SM FEW020 SCT050 FM070600 VRB04KT P6SM FEW020 SCT050 FM071400 16010KT P6SM SCT025 SCT050",
+      "taf_first": {
+        "wind_direction": 130,
+        "wind_speed_kt": 12,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 2500,
+            "type": null
+          }
+        ]
+      }
+    },
+    "PHL": {
+      "date": "2026-12-06",
+      "station": "KPHL",
+      "name": "Philadelphia Intl, PA, US",
+      "observed_at": 1796594040,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 10.6,
+      "dewpoint_c": 8.3,
+      "wind_direction": 80,
+      "wind_speed_kt": 9,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 1200,
+      "altimeter_hpa": 1020.1,
+      "raw_metar": "METAR KPHL 062154Z 08009KT 10SM OVC012 11/08 A3012 RMK AO2 SLP199 T01060083 $",
+      "taf_issued_at": "2026-12-06T20:55:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KPHL 062055Z 0621/0724 08010KT P6SM OVC018 FM062300 10010KT P6SM OVC008 FM070200 13012G22KT 2SM -RA BR OVC004 WS020/16040KT FM070600 18013G20KT 1SM RA BR OVC004 WS020/19050KT FM071000 22014G23KT 4SM -RA BR OVC006 FM071200 24014G23KT P6SM BKN015 FM071500 27020G30KT P6SM SCT040",
+      "taf_first": {
+        "wind_direction": 80,
+        "wind_speed_kt": 10,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 1800,
+            "type": null
+          }
+        ]
+      }
+    },
+    "HNL": {
+      "date": "2026-12-06",
+      "station": "PHNL",
+      "name": "Honolulu Intl, HI, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 26.7,
+      "dewpoint_c": 20.6,
+      "wind_direction": 90,
+      "wind_speed_kt": 11,
+      "wind_gust_kt": 21,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1020.1,
+      "raw_metar": "METAR PHNL 062153Z 09011G21KT 10SM FEW027 FEW034 SCT044 27/21 A3012 RMK AO2 RAB45E50 SLP199 SHRA N-NE P0000 T02670206 $",
+      "taf_issued_at": "2026-12-06T20:57:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF PHNL 062057Z 0621/0724 06017G25KT P6SM VCSH SCT050 FM070500 06014KT P6SM VCSH BKN040 FM072000 06013G23KT P6SM VCSH BKN040",
+      "taf_first": {
+        "wind_direction": 60,
+        "wind_speed_kt": 17,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 5000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "AUS": {
+      "date": "2026-12-06",
+      "station": "KAUS",
+      "name": "Austin/Bergstrom Intl, TX, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 22.2,
+      "dewpoint_c": 3.3,
+      "wind_direction": 300,
+      "wind_speed_kt": 9,
+      "wind_gust_kt": 20,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1014.3,
+      "raw_metar": "METAR KAUS 062153Z 30009G20KT 10SM FEW200 22/03 A2995 RMK AO2 SLP133 T02220033",
+      "taf_issued_at": "2026-12-06T21:01:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KAUS 062101Z 0621/0724 33015G25KT P6SM FEW050 FM071000 36013KT P6SM SCT025",
+      "taf_first": {
+        "wind_direction": 330,
+        "wind_speed_kt": 15,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 5000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "BWI": {
+      "date": "2026-12-06",
+      "station": "KBWI",
+      "name": "Baltimore-Washington Intl, MD, US",
+      "observed_at": 1796594040,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 10,
+      "dewpoint_c": 8.3,
+      "wind_direction": 60,
+      "wind_speed_kt": 7,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 900,
+      "altimeter_hpa": 1017.4,
+      "raw_metar": "METAR KBWI 062154Z 06007KT 10SM OVC009 10/08 A3004 RMK AO2 RAB05E15 SLP171 P0000 T01000083 $",
+      "taf_issued_at": "2026-12-06T21:02:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KBWI 062102Z 0621/0724 07004KT P6SM OVC014 FM070000 11009KT 5SM -RA OVC010 FM070200 13009KT 3SM SHRA OVC005 WS020/17045KT FM070700 18010KT 2SM SHRA OVC004 WS020/22040KT FM071000 21009KT 5SM BR BKN007 WS020/22040KT FM071200 23011KT P6SM SCT040 FM071500 30021G37KT P6SM FEW040 FM072100 30015G24KT P6SM FEW040",
+      "taf_first": {
+        "wind_direction": 70,
+        "wind_speed_kt": 4,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 1400,
+            "type": null
+          }
+        ]
+      }
+    },
+    "DAL": {
+      "date": "2026-12-06",
+      "station": "KDAL",
+      "name": "Dallas/Love Fld, TX, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 16.1,
+      "dewpoint_c": 6.1,
+      "wind_direction": 310,
+      "wind_speed_kt": 23,
+      "wind_gust_kt": 32,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1015.3,
+      "raw_metar": "METAR KDAL 062153Z 31023G32KT 10SM SCT042 16/06 A2998 RMK AO2 PK WND 30032/2146 SLP147 T01610061",
+      "taf_issued_at": "2026-12-06T20:43:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796666400,
+      "taf_raw": "TAF KDAL 062043Z 0621/0718 30020G30KT P6SM SCT040 FM062300 32020G30KT P6SM BKN035 FM070100 33017G27KT P6SM BKN025 FM070700 34015G25KT P6SM BKN035 FM071000 35015KT P6SM SCT035 BKN060",
+      "taf_first": {
+        "wind_direction": 300,
+        "wind_speed_kt": 20,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 4000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "IAD": {
+      "date": "2026-12-06",
+      "station": "KIAD",
+      "name": "Washington/Dulles Intl, VA, US",
+      "observed_at": 1796593920,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 11.1,
+      "dewpoint_c": 8.9,
+      "wind_direction": "VRB",
+      "wind_speed_kt": 3,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 1200,
+      "altimeter_hpa": 1017,
+      "raw_metar": "METAR KIAD 062152Z VRB03KT 10SM OVC012 11/09 A3003 RMK AO2 SLP167 T01110089 $",
+      "taf_issued_at": "2026-12-06T21:02:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KIAD 062102Z 0621/0724 11007KT P6SM OVC012 FM062200 12007KT P6SM -RA OVC011 FM070100 14011KT 4SM -SHRA OVC006 WS020/16040KT FM070600 18010KT 2SM SHRA BR OVC004 WS020/20040KT FM071000 21010KT 6SM BR BKN007 WS020/23040KT FM071200 23011KT P6SM SCT040 FM071500 30021G37KT P6SM SCT040 FM072100 30015G24KT P6SM FEW040",
+      "taf_first": {
+        "wind_direction": 110,
+        "wind_speed_kt": 7,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 1200,
+            "type": null
+          }
+        ]
+      }
+    },
+    "MDW": {
+      "date": "2026-12-06",
+      "station": "KMDW",
+      "name": "Chicago/Midway Intl, IL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 8.9,
+      "dewpoint_c": 7.8,
+      "wind_direction": 310,
+      "wind_speed_kt": 12,
+      "wind_gust_kt": null,
+      "visibility_sm": 4,
+      "ceiling_ft": 1000,
+      "altimeter_hpa": 997.7,
+      "raw_metar": "METAR KMDW 062153Z 31012KT 4SM -RA BR BKN010 OVC013 09/08 A2946 RMK AO2 DZE08RAB08 SLP978 P0000 T00890078",
+      "taf_issued_at": "2026-12-06T21:00:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KMDW 062100Z 0621/0724 33015G24KT 3SM -RA BR OVC007 FM062300 33020G31KT 5SM -RA BR OVC008 FM070400 33015G25KT P6SM SCT015 BKN020 FM071400 30011G17KT P6SM SCT025 FM072000 27009KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 330,
+        "wind_speed_kt": 15,
+        "visibility_sm": 3,
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 700,
+            "type": null
+          }
+        ]
+      }
+    },
+    "PDX": {
+      "date": "2026-12-06",
+      "station": "KPDX",
+      "name": "Portland Intl, OR, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 10,
+      "dewpoint_c": 2.2,
+      "wind_direction": 140,
+      "wind_speed_kt": 8,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 23000,
+      "altimeter_hpa": 1025.8,
+      "raw_metar": "METAR KPDX 062153Z 14008KT 10SM FEW050 SCT180 BKN230 10/02 A3029 RMK AO2 SLP255 T01000022 $",
+      "taf_issued_at": "2026-12-06T21:10:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796666400,
+      "taf_raw": "TAF KPDX 062110Z 0621/0718 12004KT P6SM SCT250 FM071000 VRB03KT P6SM SCT030 OVC050 FM071700 15003KT P6SM BKN025 OVC035",
+      "taf_first": {
+        "wind_direction": 120,
+        "wind_speed_kt": 4,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 25000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "RDU": {
+      "date": "2026-12-06",
+      "station": "KRDU",
+      "name": "Raleigh-Durham Intl, NC, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "MVFR",
+      "temperature_c": 19.4,
+      "dewpoint_c": 16.7,
+      "wind_direction": 130,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 2000,
+      "altimeter_hpa": 1014.6,
+      "raw_metar": "METAR KRDU 062151Z 13005KT 10SM BKN020 BKN080 OVC090 19/17 A2996 RMK AO2 SLP142 T01940167 $",
+      "taf_issued_at": "2026-12-06T17:59:00.000Z",
+      "taf_valid_from": 1796580000,
+      "taf_valid_to": 1796666400,
+      "taf_raw": "TAF KRDU 061759Z 0618/0718 16007KT P6SM SCT015 BKN070 OVC250 TEMPO 0618/0622 BKN015 FM062200 16009KT P6SM OVC050 FM070200 19012G22KT 3SM -SHRA BR BKN004 OVC007 FM070800 22012G20KT P6SM OVC015 FM071500 29012G22KT P6SM SCT050",
+      "taf_first": {
+        "wind_direction": 160,
+        "wind_speed_kt": 7,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 1500,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 7000,
+            "type": null
+          },
+          {
+            "cover": "OVC",
+            "base": 25000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "SAN": {
+      "date": "2026-12-06",
+      "station": "KSAN",
+      "name": "San Diego Intl Arpt, CA, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 20,
+      "dewpoint_c": 3.9,
+      "wind_direction": 310,
+      "wind_speed_kt": 6,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1018.4,
+      "raw_metar": "METAR KSAN 062151Z 31006KT 10SM FEW030 20/04 A3007 RMK AO2 SLP181 T02000039 $",
+      "taf_issued_at": "2026-12-06T20:32:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KSAN 062032Z 0621/0724 23005KT P6SM SKC FM071100 VRB03KT P6SM VCSH BKN050 FM071600 VRB05KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 230,
+        "wind_speed_kt": 5,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SKC",
+            "base": null,
+            "type": null
+          }
+        ]
+      }
+    },
+    "SLC": {
+      "date": "2026-12-06",
+      "station": "KSLC",
+      "name": "Salt Lake City Intl, UT, US",
+      "observed_at": 1796594040,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 3.9,
+      "dewpoint_c": -2.2,
+      "wind_direction": 10,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1025.5,
+      "raw_metar": "METAR KSLC 062154Z 01005KT 10SM FEW020 SCT210 04/M02 A3028 RMK AO2 SLP263 T00391022",
+      "taf_issued_at": "2026-12-06T21:00:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KSLC 062100Z 0621/0724 01003KT P6SM FEW050 FM062200 30004KT P6SM SKC FM070300 16004KT P6SM SKC FM071500 35005KT P6SM SKC",
+      "taf_first": {
+        "wind_direction": 10,
+        "wind_speed_kt": 3,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 5000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "TPA": {
+      "date": "2026-12-06",
+      "station": "KTPA",
+      "name": "Tampa Intl Arpt, FL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 26.7,
+      "dewpoint_c": 21.1,
+      "wind_direction": "VRB",
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1015.7,
+      "raw_metar": "METAR KTPA 062153Z VRB05KT 10SM FEW040 27/21 A2999 RMK AO2 SLP155 T02670211",
+      "taf_issued_at": "2026-12-06T21:07:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KTPA 062107Z 0621/0724 20007KT P6SM SCT040 SCT250 FM070600 VRB03KT 6SM BR SCT007 FM070900 VRB03KT 3SM BR BKN007 TEMPO 0709/0713 1SM BR BKN003 FM071400 18006KT P6SM SCT007 BKN030 FM071800 20008KT P6SM SCT010 BKN030",
+      "taf_first": {
+        "wind_direction": 200,
+        "wind_speed_kt": 7,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 4000,
+            "type": null
+          },
+          {
+            "cover": "SCT",
+            "base": 25000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "STL": {
+      "date": "2026-12-06",
+      "station": "KSTL",
+      "name": "St Louis/Lambert Intl, MO, US",
+      "observed_at": 1796593860,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 11.1,
+      "dewpoint_c": 10,
+      "wind_direction": 340,
+      "wind_speed_kt": 17,
+      "wind_gust_kt": 24,
+      "visibility_sm": 4,
+      "ceiling_ft": 800,
+      "altimeter_hpa": 1002.5,
+      "raw_metar": "METAR KSTL 062151Z COR 34017G24KT 4SM BR BKN008 BKN015 OVC023 11/10 A2960 RMK A02 RAE2055B20E32 SLP022 P0001 T01110100 $",
+      "taf_issued_at": "2026-12-06T20:21:00.000Z",
+      "taf_valid_from": 1796587200,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KSTL 062021Z 0620/0724 31012G20KT P6SM OVC022 FM062100 33014G22KT 6SM BR OVC012 TEMPO 0621/0701 3SM -RA BR OVC007 FM070200 32015G25KT P6SM OVC013 FM070500 32014G22KT P6SM SCT025 BKN045 FM071000 32008KT P6SM SCT050",
+      "taf_first": {
+        "wind_direction": 310,
+        "wind_speed_kt": 12,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "OVC",
+            "base": 2200,
+            "type": null
+          }
+        ]
+      }
+    },
+    "BNA": {
+      "date": "2026-12-06",
+      "station": "KBNA",
+      "name": "Nashville Intl, TN, US",
+      "observed_at": 1796590380,
+      "report_time": "2026-12-06T21:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 17.2,
+      "dewpoint_c": 15.6,
+      "wind_direction": 160,
+      "wind_speed_kt": 6,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": 11000,
+      "altimeter_hpa": 1005.2,
+      "raw_metar": "METAR KBNA 062053Z 16006KT 10SM SCT041 BKN110 17/16 A2968 RMK A02 RAE16B32E43 SLP064 P0001 60007 T01720156 53001",
+      "taf_issued_at": "2026-12-06T20:59:00.000Z",
+      "taf_valid_from": 1796590800,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KBNA 062059Z 0621/0724 18010G18KT 6SM -SHRA SCT040 BKN110 TEMPO 0621/0623 5SM -SHRA SCT009 BKN030 OVC090 FM070000 21013G24KT P6SM SCT060 FM070600 31011G19KT P6SM OVC020 FM071600 35010G16KT P6SM FEW020",
+      "taf_first": {
+        "wind_direction": 180,
+        "wind_speed_kt": 10,
+        "visibility_sm": 6,
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 4000,
+            "type": null
+          },
+          {
+            "cover": "BKN",
+            "base": 11000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "MSY": {
+      "date": "2026-12-06",
+      "station": "KMSY",
+      "name": "New Orleans/Armstrong Intl, LA, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "IFR",
+      "temperature_c": 22.8,
+      "dewpoint_c": 21.1,
+      "wind_direction": 230,
+      "wind_speed_kt": 16,
+      "wind_gust_kt": 28,
+      "visibility_sm": 2,
+      "ceiling_ft": 1800,
+      "altimeter_hpa": 1010.6,
+      "raw_metar": "METAR KMSY 062153Z 23016G28KT 2SM +TSRA BR FEW013 BKN018CB OVC034 23/21 A2984 RMK AO2 PK WND 22028/2148 RAB34 TSE32B40 SLP108 OCNL LTGIC W TS W MOV NE P0023 T02280211 $",
+      "taf_issued_at": "2026-12-06T17:37:00.000Z",
+      "taf_valid_from": 1796580000,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KMSY 061737Z 0618/0724 19014G22KT P6SM BKN015 OVC030 PROB30 0618/0622 4SM -TSRA BKN010CB FM062200 22012G21KT P6SM BKN022 BKN060 PROB30 0622/0702 4SM TSRA OVC015CB FM070200 23006KT P6SM SCT018 BKN100 FM070800 34010G19KT P6SM OVC100",
+      "taf_first": {
+        "wind_direction": 190,
+        "wind_speed_kt": 14,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "BKN",
+            "base": 1500,
+            "type": null
+          },
+          {
+            "cover": "OVC",
+            "base": 3000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "OAK": {
+      "date": "2026-12-06",
+      "station": "KOAK",
+      "name": "Oakland Intl, CA, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 13.9,
+      "dewpoint_c": 6.1,
+      "wind_direction": 30,
+      "wind_speed_kt": 5,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1021.1,
+      "raw_metar": "METAR KOAK 062153Z 03005KT 10SM FEW015 FEW200 14/06 A3015 RMK AO2 SLP209 T01390061",
+      "taf_issued_at": "2026-12-06T17:36:00.000Z",
+      "taf_valid_from": 1796580000,
+      "taf_valid_to": 1796688000,
+      "taf_raw": "TAF KOAK 061736Z 0618/0724 05004KT P6SM FEW150 FM062000 35007KT P6SM SCT250 FM070300 04003KT P6SM FEW250",
+      "taf_first": {
+        "wind_direction": 50,
+        "wind_speed_kt": 4,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 15000,
+            "type": null
+          }
+        ]
+      }
+    },
+    "RSW": {
+      "date": "2026-12-06",
+      "station": "KRSW",
+      "name": "Ft Myers/SW Florida Intl, FL, US",
+      "observed_at": 1796593980,
+      "report_time": "2026-12-06T22:00:00.000Z",
+      "flight_category": "VFR",
+      "temperature_c": 27.8,
+      "dewpoint_c": 21.1,
+      "wind_direction": 270,
+      "wind_speed_kt": 6,
+      "wind_gust_kt": null,
+      "visibility_sm": "10+",
+      "ceiling_ft": null,
+      "altimeter_hpa": 1015.3,
+      "raw_metar": "METAR KRSW 062153Z 27006KT 10SM CLR 28/21 A2998 RMK AO2 SLP148 T02780211",
+      "taf_issued_at": "2026-12-06T17:20:00.000Z",
+      "taf_valid_from": 1796580000,
+      "taf_valid_to": 1796666400,
+      "taf_raw": "TAF KRSW 061720Z 0618/0718 12008KT P6SM FEW030 FM062100 20010KT P6SM FEW040 SCT250 FM070100 VRB03KT P6SM FEW050 SCT250 FM070700 VRB03KT 5SM BR SCT003 FM071100 VRB03KT 3SM BR BKN010 FM071400 18005KT P6SM SCT007 BKN030",
+      "taf_first": {
+        "wind_direction": 120,
+        "wind_speed_kt": 8,
+        "visibility_sm": "6+",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 3000,
+            "type": null
+          }
+        ]
+      }
+    }
+  }
+}
