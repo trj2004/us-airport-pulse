@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-06
+# Airport Pulse for 2026-12-08
 
 Tracked airports: **36**
-Successful days: **10**
+Successful days: **11**
 
 ## Biggest moves
 
-- **ATL - Hartsfield-Jackson Atlanta**: up; pressure score 0 -> 70; aircraft observed 95 -> 99.
-- **PDX - Portland International**: activity changed; pressure score 0 -> 0; aircraft observed 45 -> 87.
-- **SAN - San Diego International**: up; pressure score 0 -> 40; aircraft observed 82 -> 80.
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 134 -> 95.
-- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 73 -> 111.
+- **FLL - Fort Lauderdale**: activity changed; pressure score 0 -> 0; aircraft observed 120 -> 34.
+- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 130 -> 47.
+- **ATL - Hartsfield-Jackson Atlanta**: down; pressure score 70 -> 0; aircraft observed 99 -> 32.
+- **PDX - Portland International**: activity changed; pressure score 0 -> 0; aircraft observed 87 -> 17.
+- **MIA - Miami International**: activity changed; pressure score 0 -> 0; aircraft observed 104 -> 35.
 
 ## Items changed
 

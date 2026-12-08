@@ -719,3 +719,75 @@ date,item_id,item,source,region,arrival_delay_minutes,departure_delay_minutes,gr
 2026-12-06,STL,St. Louis Lambert,opensky,Midwest,,,,,,,19,2,17,
 2026-12-06,TPA,Tampa International,faa,Southeast,0,0,0,0,0,0,,,,0
 2026-12-06,TPA,Tampa International,opensky,Southeast,,,,,,,75,12,63,
+2026-12-08,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,32,10,22,
+2026-12-08,AUS,Austin-Bergstrom,faa,South Central,0,0,0,0,0,0,,,,0
+2026-12-08,AUS,Austin-Bergstrom,opensky,South Central,,,,,,,28,4,24,
+2026-12-08,BNA,Nashville International,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,BNA,Nashville International,opensky,Southeast,,,,,,,23,6,17,
+2026-12-08,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,BOS,Boston Logan,opensky,Northeast,,,,,,,26,14,12,
+2026-12-08,BWI,Baltimore/Washington,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,BWI,Baltimore/Washington,opensky,Northeast,,,,,,,30,6,24,
+2026-12-08,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,22,1,21,
+2026-12-08,DAL,Dallas Love Field,faa,South Central,0,0,0,0,0,0,,,,0
+2026-12-08,DAL,Dallas Love Field,opensky,South Central,,,,,,,113,53,60,
+2026-12-08,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,0
+2026-12-08,DEN,Denver International,opensky,Mountain,,,,,,,64,44,20,
+2026-12-08,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,0
+2026-12-08,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,111,53,58,
+2026-12-08,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,0
+2026-12-08,DTW,Detroit Metro,opensky,Midwest,,,,,,,24,8,16,
+2026-12-08,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,EWR,Newark Liberty,opensky,Northeast,,,,,,,72,13,59,
+2026-12-08,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,34,4,30,
+2026-12-08,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,0
+2026-12-08,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,6,1,5,
+2026-12-08,IAD,Washington Dulles,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,IAD,Washington Dulles,opensky,Northeast,,,,,,,37,14,23,
+2026-12-08,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,0
+2026-12-08,IAH,George Bush Houston,opensky,South Central,,,,,,,22,0,22,
+2026-12-08,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,JFK,John F. Kennedy,opensky,Northeast,,,,,,,70,13,57,
+2026-12-08,LAS,Harry Reid International,faa,West,0,0,0,0,0,0,,,,44
+2026-12-08,LAS,Harry Reid International,opensky,West,,,,,,,42,23,19,
+2026-12-08,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,68
+2026-12-08,LAX,Los Angeles International,opensky,West,,,,,,,60,9,51,
+2026-12-08,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,MCO,Orlando International,opensky,Southeast,,,,,,,47,12,35,
+2026-12-08,MDW,Chicago Midway,faa,Midwest,0,0,0,0,0,0,,,,0
+2026-12-08,MDW,Chicago Midway,opensky,Midwest,,,,,,,54,19,35,
+2026-12-08,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,MIA,Miami International,opensky,Southeast,,,,,,,35,4,31,
+2026-12-08,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,0
+2026-12-08,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,28,14,14,
+2026-12-08,MSY,Louis Armstrong New Orleans,faa,South Central,0,0,0,0,0,0,,,,0
+2026-12-08,MSY,Louis Armstrong New Orleans,opensky,South Central,,,,,,,11,4,7,
+2026-12-08,OAK,Oakland International,faa,West,0,0,0,0,0,0,,,,0
+2026-12-08,OAK,Oakland International,opensky,West,,,,,,,58,31,27,
+2026-12-08,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,0
+2026-12-08,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,55,19,36,
+2026-12-08,PDX,Portland International,faa,Northwest,0,0,0,0,0,0,,,,0
+2026-12-08,PDX,Portland International,opensky,Northwest,,,,,,,17,4,13,
+2026-12-08,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,0
+2026-12-08,PHL,Philadelphia International,opensky,Northeast,,,,,,,36,4,32,
+2026-12-08,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,0
+2026-12-08,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,74,23,51,
+2026-12-08,RDU,Raleigh-Durham,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,RDU,Raleigh-Durham,opensky,Southeast,,,,,,,19,1,18,
+2026-12-08,RSW,Southwest Florida,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,RSW,Southwest Florida,opensky,Southeast,,,,,,,6,0,6,
+2026-12-08,SAN,San Diego International,faa,West,0,0,0,0,0,0,,,,24
+2026-12-08,SAN,San Diego International,opensky,West,,,,,,,48,20,28,
+2026-12-08,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,0,,,,0
+2026-12-08,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,38,18,20,
+2026-12-08,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,0
+2026-12-08,SFO,San Francisco International,opensky,West,,,,,,,54,30,24,
+2026-12-08,SLC,Salt Lake City,faa,Mountain,0,0,0,0,0,0,,,,0
+2026-12-08,SLC,Salt Lake City,opensky,Mountain,,,,,,,19,12,7,
+2026-12-08,STL,St. Louis Lambert,faa,Midwest,0,0,0,0,0,0,,,,0
+2026-12-08,STL,St. Louis Lambert,opensky,Midwest,,,,,,,12,3,9,
+2026-12-08,TPA,Tampa International,faa,Southeast,0,0,0,0,0,0,,,,0
+2026-12-08,TPA,Tampa International,opensky,Southeast,,,,,,,20,3,17,
