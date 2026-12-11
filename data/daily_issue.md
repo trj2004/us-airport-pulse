@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-10
+# Airport Pulse for 2026-12-11
 
 Tracked airports: **36**
-Successful days: **13**
+Successful days: **14**
 
 ## Biggest moves
 
-- **DEN - Denver International**: activity changed; pressure score 0 -> 0; aircraft observed 136 -> 26.
-- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 116 -> 23.
-- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 136 -> 48.
-- **DFW - Dallas Fort Worth**: activity changed; pressure score 0 -> 0; aircraft observed 134 -> 49.
-- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 90 -> 9.
+- **DFW - Dallas Fort Worth**: activity changed; pressure score 0 -> 0; aircraft observed 49 -> 16.
+- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 48 -> 16.
+- **ORD - Chicago O'Hare**: activity changed; pressure score 0 -> 0; aircraft observed 32 -> 5.
+- **MDW - Chicago Midway**: activity changed; pressure score 0 -> 0; aircraft observed 29 -> 5.
+- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 56 -> 33.
 
 ## Items changed
 
