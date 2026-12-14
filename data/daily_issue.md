@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-13
+# Airport Pulse for 2026-12-14
 
 Tracked airports: **36**
-Successful days: **16**
+Successful days: **17**
 
 ## Biggest moves
 
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 47 -> 26.
-- **SAN - San Diego International**: activity changed; pressure score 0 -> 0; aircraft observed 33 -> 13.
-- **SFO - San Francisco International**: activity changed; pressure score 0 -> 0; aircraft observed 46 -> 27.
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 25 -> 13.
-- **ORD - Chicago O'Hare**: activity changed; pressure score 0 -> 0; aircraft observed 11 -> 22.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 13 -> 64.
+- **DFW - Dallas Fort Worth**: activity changed; pressure score 0 -> 0; aircraft observed 15 -> 60.
+- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 26 -> 70.
+- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 15 -> 58.
+- **SFO - San Francisco International**: activity changed; pressure score 0 -> 0; aircraft observed 27 -> 69.
 
 ## Items changed
 
