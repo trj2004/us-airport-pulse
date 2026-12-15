@@ -17,7 +17,8 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "aircraft": {
     "icao24:a09281": {
@@ -705,6 +706,16 @@
           "latitude": 44.8667,
           "longitude": -93.2302,
           "last_contact": 1796594277
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6399,
+          "longitude": -84.4204,
+          "last_contact": 1797334408
         }
       ]
     },
@@ -1149,6 +1160,16 @@
           "latitude": 39.6778,
           "longitude": -75.2725,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3661,
+          "longitude": -71.0137,
+          "last_contact": 1797334242
         }
       ]
     },
@@ -1317,6 +1338,16 @@
           "latitude": 33.6352,
           "longitude": -84.4419,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6475,
+          "longitude": -84.443,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -1683,6 +1714,16 @@
           "latitude": 32.9729,
           "longitude": -97.0094,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.9458,
+          "longitude": -79.0472,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -1738,6 +1779,16 @@
           "latitude": 33.6496,
           "longitude": -84.3454,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6203,
+          "longitude": -84.4353,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -2219,6 +2270,16 @@
           "latitude": 33.6452,
           "longitude": -84.4426,
           "last_contact": 1795819572
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.9314,
+          "longitude": -75.6588,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -2480,6 +2541,16 @@
           "latitude": 33.6336,
           "longitude": -84.444,
           "last_contact": 1795988968
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9309,
+          "longitude": -95.3052,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -3099,6 +3170,17 @@
           "latitude": 41.6329,
           "longitude": -87.907,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9837,
+          "longitude": -87.8949,
+          "last_contact": 1797334249
         }
       ]
     },
@@ -3735,6 +3817,16 @@
           "latitude": 25.8001,
           "longitude": -80.2899,
           "last_contact": 1797224762
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.4023,
+          "longitude": -80.715,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -4009,6 +4101,16 @@
           "latitude": 25.7501,
           "longitude": -80.6869,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.7023,
+          "longitude": -82.9371,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -5531,6 +5633,16 @@
           "latitude": 41.7561,
           "longitude": -88.1527,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2289,
+          "longitude": -83.3468,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -5667,6 +5779,16 @@
           "latitude": 44.884,
           "longitude": -93.2151,
           "last_contact": 1796594252
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": true,
+          "latitude": 38.7438,
+          "longitude": -90.3671,
+          "last_contact": 1797334388
         }
       ]
     },
@@ -6182,6 +6304,17 @@
           "latitude": 41.8033,
           "longitude": -87.9421,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.9659,
+          "longitude": -87.6205,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -8542,6 +8675,16 @@
           "latitude": 39.8839,
           "longitude": -104.6848,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.9859,
+          "longitude": -78.5498,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -8596,6 +8739,16 @@
           "latitude": 40.0297,
           "longitude": -75.1813,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9934,
+          "longitude": -95.3721,
+          "last_contact": 1797334398
         }
       ]
     },
@@ -8840,6 +8993,17 @@
           "latitude": 42.3612,
           "longitude": -71.0212,
           "last_contact": 1796701037
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.8106,
+          "longitude": -77.1514,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -9775,6 +9939,17 @@
           "latitude": 32.9036,
           "longitude": -97.0342,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.9149,
+          "longitude": -97.0505,
+          "last_contact": 1797334398
         }
       ]
     },
@@ -11518,6 +11693,16 @@
           "latitude": 32.7328,
           "longitude": -117.2025,
           "last_contact": 1796017289
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSY"
+          ],
+          "on_ground": false,
+          "latitude": 30.1258,
+          "longitude": -90.4009,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -11930,6 +12115,17 @@
           "latitude": 44.8782,
           "longitude": -93.2031,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7709,
+          "longitude": -73.8626,
+          "last_contact": 1797334394
         }
       ]
     },
@@ -12552,6 +12748,16 @@
           "latitude": 33.9422,
           "longitude": -118.0493,
           "last_contact": 1795819641
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.9448,
+          "longitude": -77.4422,
+          "last_contact": 1797334342
         }
       ]
     },
@@ -14113,6 +14319,16 @@
           "latitude": 33.9642,
           "longitude": -118.2825,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.5797,
+          "longitude": -84.1272,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -15982,6 +16198,16 @@
           "latitude": 40.0388,
           "longitude": -104.6579,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": true,
+          "latitude": 33.4376,
+          "longitude": -112.0023,
+          "last_contact": 1797334398
         }
       ]
     },
@@ -17285,6 +17511,16 @@
           "latitude": 38.4843,
           "longitude": -78.1324,
           "last_contact": 1796594277
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": true,
+          "latitude": 39.8778,
+          "longitude": -75.2341,
+          "last_contact": 1797334258
         }
       ]
     },
@@ -18931,6 +19167,17 @@
           "latitude": 33.6439,
           "longitude": -84.4242,
           "last_contact": 1796507814
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8466,
+          "longitude": -77.0421,
+          "last_contact": 1797334380
         }
       ]
     },
@@ -19746,6 +19993,16 @@
           "latitude": 32.6962,
           "longitude": -117.0373,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 28.2456,
+          "longitude": -82.737,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -19987,6 +20244,16 @@
           "latitude": 36.0807,
           "longitude": -115.1408,
           "last_contact": 1795819470
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": false,
+          "latitude": 44.7989,
+          "longitude": -93.6817,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -22319,6 +22586,17 @@
           "latitude": 35.1119,
           "longitude": -80.9577,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.7386,
+          "longitude": -77.2415,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -23246,6 +23524,16 @@
           "latitude": 35.3864,
           "longitude": -80.9814,
           "last_contact": 1795902475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4477,
+          "longitude": -81.3191,
+          "last_contact": 1797334400
         }
       ]
     },
@@ -23450,6 +23738,17 @@
           "latitude": 39.4408,
           "longitude": -76.4155,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7743,
+          "longitude": -73.8729,
+          "last_contact": 1797334394
         }
       ]
     },
@@ -23744,6 +24043,16 @@
           "latitude": 42.0913,
           "longitude": -87.5199,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 30.3178,
+          "longitude": -97.2681,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -23781,6 +24090,17 @@
           "latitude": 30.1981,
           "longitude": -97.6599,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.4752,
+          "longitude": -97.5131,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -28241,6 +28561,17 @@
           "latitude": 47.4054,
           "longitude": -122.1845,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9353,
+          "longitude": -74.2142,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -30703,6 +31034,16 @@
           "latitude": 28.4175,
           "longitude": -82.1418,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK"
+          ],
+          "on_ground": false,
+          "latitude": 40.849,
+          "longitude": -73.0763,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -30770,6 +31111,17 @@
           "latitude": 41.9867,
           "longitude": -87.1927,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9742,
+          "longitude": -87.8943,
+          "last_contact": 1797334122
         }
       ]
     },
@@ -32364,6 +32716,17 @@
           "latitude": 42.4227,
           "longitude": -83.4295,
           "last_contact": 1796421826
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.648,
+          "longitude": -74.515,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -33024,6 +33387,16 @@
           "latitude": 40.6923,
           "longitude": -74.5856,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.9442,
+          "longitude": -77.4386,
+          "last_contact": 1797334388
         }
       ]
     },
@@ -33430,6 +33803,16 @@
           "latitude": 37.4927,
           "longitude": -121.9476,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.9709,
+          "longitude": -78.1198,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -33919,6 +34302,17 @@
           "latitude": 36.2873,
           "longitude": -114.4843,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.685,
+          "longitude": -74.1778,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -35223,6 +35617,17 @@
           "latitude": 36.0829,
           "longitude": -115.1349,
           "last_contact": 1796100471
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9742,
+          "longitude": -87.8816,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -35821,6 +36226,16 @@
           "latitude": 32.7314,
           "longitude": -117.1906,
           "last_contact": 1796594272
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6375,
+          "longitude": -84.434,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -36883,6 +37298,16 @@
           "latitude": 47.4627,
           "longitude": -122.3062,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": true,
+          "latitude": 30.2026,
+          "longitude": -97.6622,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -37035,6 +37460,16 @@
           "latitude": 47.4417,
           "longitude": -122.3032,
           "last_contact": 1797140364
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SEA"
+          ],
+          "on_ground": true,
+          "latitude": 47.4371,
+          "longitude": -122.2989,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -37656,6 +38091,17 @@
           "latitude": 41.041,
           "longitude": -111.7728,
           "last_contact": 1796973093
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.6466,
+          "longitude": -73.7538,
+          "last_contact": 1797334324
         }
       ]
     },
@@ -37684,6 +38130,16 @@
           "latitude": 40.9,
           "longitude": -74.4395,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.1119,
+          "longitude": -71.4691,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -40641,6 +41097,16 @@
           "latitude": 40.9317,
           "longitude": -112.0118,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4254,
+          "longitude": -81.2999,
+          "last_contact": 1797334193
         }
       ]
     },
@@ -43223,6 +43689,16 @@
           "latitude": 30.217,
           "longitude": -97.6726,
           "last_contact": 1795819638
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.5345,
+          "longitude": -70.9226,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -44233,6 +44709,17 @@
           "latitude": 41.9572,
           "longitude": -87.9321,
           "last_contact": 1795988920
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.9969,
+          "longitude": -77.1345,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -45321,6 +45808,16 @@
           "latitude": 44.8653,
           "longitude": -93.2303,
           "last_contact": 1797224973
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8833,
+          "longitude": -93.2053,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -45438,6 +45935,17 @@
           "latitude": 42.2473,
           "longitude": -70.7671,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7767,
+          "longitude": -73.8764,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -46089,6 +46597,16 @@
           "latitude": 30.2174,
           "longitude": -97.9718,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8776,
+          "longitude": -93.2266,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -46946,6 +47464,17 @@
           "latitude": 38.9348,
           "longitude": -77.4554,
           "last_contact": 1795819638
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9311,
+          "longitude": -74.3606,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -47294,6 +47823,16 @@
           "latitude": 38.9422,
           "longitude": -77.4573,
           "last_contact": 1795819641
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9224,
+          "longitude": -94.9398,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -47735,6 +48274,17 @@
           "latitude": 41.9666,
           "longitude": -87.1569,
           "last_contact": 1795819642
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8975,
+          "longitude": -97.0352,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -48076,6 +48626,16 @@
           "latitude": 45.5897,
           "longitude": -122.5994,
           "last_contact": 1795819638
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": true,
+          "latitude": 39.8744,
+          "longitude": -75.2432,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -48959,6 +49519,16 @@
           "latitude": 40.9528,
           "longitude": -73.3016,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK"
+          ],
+          "on_ground": false,
+          "latitude": 41.1183,
+          "longitude": -73.2695,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -50522,6 +51092,16 @@
           "latitude": 38.7562,
           "longitude": -90.3753,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": false,
+          "latitude": 39.5675,
+          "longitude": -76.2151,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -53697,6 +54277,16 @@
           "latitude": 29.5103,
           "longitude": -95.2415,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6402,
+          "longitude": -84.4321,
+          "last_contact": 1797334401
         }
       ]
     },
@@ -53806,6 +54396,16 @@
           "latitude": 44.8649,
           "longitude": -93.2287,
           "last_contact": 1796017289
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8827,
+          "longitude": -93.2038,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -54330,6 +54930,16 @@
           "latitude": 47.4417,
           "longitude": -122.3113,
           "last_contact": 1797140377
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 28.5204,
+          "longitude": -82.8225,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -56701,6 +57311,16 @@
           "latitude": 33.7486,
           "longitude": -84.4119,
           "last_contact": 1795902474
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4291,
+          "longitude": -81.3288,
+          "last_contact": 1797334357
         }
       ]
     },
@@ -57106,6 +57726,17 @@
           "latitude": 33.6318,
           "longitude": -84.4409,
           "last_contact": 1796777475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.682,
+          "longitude": -74.1868,
+          "last_contact": 1797334399
         }
       ]
     },
@@ -59207,6 +59838,16 @@
           "latitude": 40.171,
           "longitude": -74.5401,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.2864,
+          "longitude": -75.1597,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -62965,6 +63606,17 @@
           "latitude": 39.8513,
           "longitude": -104.687,
           "last_contact": 1795902475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9449,
+          "longitude": -73.8903,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -63150,6 +63802,16 @@
           "latitude": 40.3941,
           "longitude": -104.9857,
           "last_contact": 1795902475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": true,
+          "latitude": 39.5774,
+          "longitude": -104.8512,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -63473,6 +64135,16 @@
           "latitude": 37.3892,
           "longitude": -122.3371,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.3418,
+          "longitude": -75.3725,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -63908,6 +64580,17 @@
           "latitude": 39.8582,
           "longitude": -104.6831,
           "last_contact": 1795902474
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 42.1105,
+          "longitude": -87.425,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -66013,6 +66696,17 @@
           "latitude": 41.972,
           "longitude": -87.8884,
           "last_contact": 1796214710
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 42.0803,
+          "longitude": -87.7021,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -66158,6 +66852,17 @@
           "latitude": 41.8867,
           "longitude": -87.9771,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.9326,
+          "longitude": -87.5182,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -67420,6 +68125,17 @@
           "latitude": 47.5852,
           "longitude": -122.3168,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9125,
+          "longitude": -74.1678,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -67965,6 +68681,17 @@
           "latitude": 40.6507,
           "longitude": -73.7775,
           "last_contact": 1796421578
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.6474,
+          "longitude": -73.7741,
+          "last_contact": 1797334221
         }
       ]
     },
@@ -69973,6 +70700,16 @@
           "latitude": 27.9762,
           "longitude": -82.5395,
           "last_contact": 1796700969
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.4357,
+          "longitude": -81.3222,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -69990,6 +70727,16 @@
           "latitude": 35.0876,
           "longitude": -80.4602,
           "last_contact": 1795902475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.0183,
+          "longitude": -80.75,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -70198,6 +70945,16 @@
           "latitude": 32.3982,
           "longitude": -96.4642,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.8517,
+          "longitude": -78.8143,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -71211,6 +71968,16 @@
           "latitude": 32.6359,
           "longitude": -117.056,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": true,
+          "latitude": 33.4382,
+          "longitude": -111.997,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -73311,6 +74078,16 @@
           "latitude": 28.8562,
           "longitude": -81.2355,
           "last_contact": 1796421826
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.5836,
+          "longitude": -81.5737,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -74100,6 +74877,16 @@
           "latitude": 28.303,
           "longitude": -81.3093,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.884,
+          "longitude": -84.8023,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -75207,6 +75994,16 @@
           "latitude": 28.7774,
           "longitude": -81.2022,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4284,
+          "longitude": -81.3147,
+          "last_contact": 1797334382
         }
       ]
     },
@@ -77084,6 +77881,16 @@
           "latitude": 33.6686,
           "longitude": -112.084,
           "last_contact": 1795902474
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": false,
+          "latitude": 33.6215,
+          "longitude": -112.0622,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -79842,6 +80649,16 @@
           "latitude": 41.9818,
           "longitude": -87.9265,
           "last_contact": 1796777306
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8848,
+          "longitude": -93.2151,
+          "last_contact": 1797334344
         }
       ]
     },
@@ -80120,6 +80937,17 @@
           "latitude": 25.987,
           "longitude": -79.7846,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.2188,
+          "longitude": -80.0854,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -80551,6 +81379,17 @@
           "latitude": 32.8475,
           "longitude": -96.8516,
           "last_contact": 1796507692
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.85,
+          "longitude": -77.039,
+          "last_contact": 1797334144
         }
       ]
     },
@@ -81245,6 +82084,16 @@
           "latitude": 41.8845,
           "longitude": -87.9433,
           "last_contact": 1797224975
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": true,
+          "latitude": 30.2017,
+          "longitude": -97.6699,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -81484,6 +82333,17 @@
           "latitude": 32.8837,
           "longitude": -97.049,
           "last_contact": 1796777203
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7006,
+          "longitude": -74.1647,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -83966,6 +84826,16 @@
           "latitude": 38.5308,
           "longitude": -90.9393,
           "last_contact": 1796701188
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD"
+          ],
+          "on_ground": false,
+          "latitude": 41.5485,
+          "longitude": -88.6383,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -84795,6 +85665,16 @@
           "latitude": 40.6425,
           "longitude": -73.7566,
           "last_contact": 1796700947
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4264,
+          "longitude": -81.2989,
+          "last_contact": 1797334365
         }
       ]
     },
@@ -86383,6 +87263,16 @@
           "latitude": 41.1122,
           "longitude": -74.4234,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.3005,
+          "longitude": -77.4693,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -86692,6 +87582,16 @@
           "latitude": 38.9898,
           "longitude": -77.3872,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2295,
+          "longitude": -83.3455,
+          "last_contact": 1797334408
         }
       ]
     },
@@ -87220,6 +88120,17 @@
           "latitude": 21.304,
           "longitude": -157.9412,
           "last_contact": 1796973091
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.167,
+          "longitude": -73.7223,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -87789,6 +88700,17 @@
           "latitude": 27.5363,
           "longitude": -83.2621,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO",
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 27.8999,
+          "longitude": -81.9404,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -90185,6 +91107,17 @@
           "latitude": 39.9015,
           "longitude": -104.6868,
           "last_contact": 1796017290
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8524,
+          "longitude": -77.0402,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -91373,6 +92306,16 @@
           "latitude": 39.924,
           "longitude": -74.951,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.8866,
+          "longitude": -74.6254,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -91800,6 +92743,17 @@
           "latitude": 42.3683,
           "longitude": -71.0148,
           "last_contact": 1797059297
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7619,
+          "longitude": -74.0507,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -92084,6 +93038,17 @@
           "latitude": 44.883,
           "longitude": -93.2139,
           "last_contact": 1796777475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8908,
+          "longitude": -97.035,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -92131,6 +93096,16 @@
           "latitude": 33.6449,
           "longitude": -84.4408,
           "last_contact": 1796777475
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": true,
+          "latitude": 38.7371,
+          "longitude": -90.3493,
+          "last_contact": 1797334378
         }
       ]
     },
@@ -92555,6 +93530,16 @@
           "latitude": 33.881,
           "longitude": -84.3032,
           "last_contact": 1796214763
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.4679,
+          "longitude": -76.7251,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -92947,6 +93932,16 @@
           "latitude": 42.1026,
           "longitude": -83.8547,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": true,
+          "latitude": 39.8544,
+          "longitude": -104.6707,
+          "last_contact": 1797334400
         }
       ]
     },
@@ -93528,6 +94523,16 @@
           "latitude": 44.9427,
           "longitude": -93.0541,
           "last_contact": 1796879227
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": false,
+          "latitude": 44.7211,
+          "longitude": -93.0201,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -94612,6 +95617,16 @@
           "latitude": 35.2794,
           "longitude": -80.9913,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.339,
+          "longitude": -75.3504,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -94676,6 +95691,17 @@
           "latitude": 32.7324,
           "longitude": -117.2034,
           "last_contact": 1797140370
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9833,
+          "longitude": -87.8903,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -99704,6 +100730,16 @@
           "latitude": 40.3419,
           "longitude": -73.2745,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4123,
+          "longitude": -81.3156,
+          "last_contact": 1797334408
         }
       ]
     },
@@ -101028,6 +102064,17 @@
           "latitude": 37.7036,
           "longitude": -122.214,
           "last_contact": 1797059304
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9727,
+          "longitude": -87.8902,
+          "last_contact": 1797334180
         }
       ]
     },
@@ -102010,6 +103057,16 @@
           "latitude": 26.4983,
           "longitude": -79.4426,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.5514,
+          "longitude": -80.5858,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -102961,6 +104018,17 @@
           "latitude": 28.431,
           "longitude": -82.2467,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8571,
+          "longitude": -77.0397,
+          "last_contact": 1797334260
         }
       ]
     },
@@ -103607,6 +104675,17 @@
           "latitude": 33.9439,
           "longitude": -118.4689,
           "last_contact": 1796316117
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8483,
+          "longitude": -96.8531,
+          "last_contact": 1797334362
         }
       ]
     },
@@ -103842,6 +104921,17 @@
           "latitude": 39.524,
           "longitude": -75.7906,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.775,
+          "longitude": -73.8721,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -104950,6 +106040,16 @@
           "latitude": 44.8841,
           "longitude": -93.2068,
           "last_contact": 1797140379
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8843,
+          "longitude": -93.2079,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -105236,6 +106336,16 @@
           "latitude": 38.8526,
           "longitude": -77.0407,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": true,
+          "latitude": 38.7442,
+          "longitude": -90.3671,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -105433,6 +106543,16 @@
           "latitude": 40.874,
           "longitude": -73.1368,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4141,
+          "longitude": -81.3145,
+          "last_contact": 1797334346
         }
       ]
     },
@@ -105545,6 +106665,17 @@
           "latitude": 27.9829,
           "longitude": -82.5284,
           "last_contact": 1796507815
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.1221,
+          "longitude": -73.9616,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -106515,6 +107646,16 @@
           "latitude": 33.4408,
           "longitude": -112.015,
           "last_contact": 1795989053
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9934,
+          "longitude": -95.3711,
+          "last_contact": 1797334211
         }
       ]
     },
@@ -106855,6 +107996,16 @@
           "latitude": 39.1335,
           "longitude": -90.2431,
           "last_contact": 1795902474
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2245,
+          "longitude": -83.3511,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -110287,6 +111438,16 @@
           "latitude": 36.514,
           "longitude": -86.592,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.798,
+          "longitude": -74.7402,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -110961,6 +112122,16 @@
           "latitude": 33.6316,
           "longitude": -84.6239,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.2405,
+          "longitude": -84.9412,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -111035,6 +112206,16 @@
           "latitude": 33.5388,
           "longitude": -84.5928,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6378,
+          "longitude": -84.4289,
+          "last_contact": 1797334299
         }
       ]
     },
@@ -111358,6 +112539,16 @@
           "latitude": 33.6479,
           "longitude": -84.4258,
           "last_contact": 1795989056
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8698,
+          "longitude": -93.2297,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -112007,6 +113198,17 @@
           "latitude": 32.6921,
           "longitude": -96.4905,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.8234,
+          "longitude": -96.7617,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -113471,6 +114673,17 @@
           "latitude": 32.9024,
           "longitude": -97.028,
           "last_contact": 1795989021
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9674,
+          "longitude": -87.9109,
+          "last_contact": 1797334401
         }
       ]
     },
@@ -113569,6 +114782,17 @@
           "latitude": 32.9726,
           "longitude": -96.9933,
           "last_contact": 1796879227
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.8051,
+          "longitude": -97.0264,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -116392,6 +117616,17 @@
           "latitude": 36.1305,
           "longitude": -86.6787,
           "last_contact": 1796594274
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.7898,
+          "longitude": -87.5082,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -117594,6 +118829,17 @@
           "latitude": 41.9809,
           "longitude": -87.9264,
           "last_contact": 1795988802
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.6824,
+          "longitude": -74.1831,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -117766,6 +119012,17 @@
           "latitude": 40.9036,
           "longitude": -74.0011,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7765,
+          "longitude": -73.8746,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -120856,6 +122113,16 @@
           "latitude": 33.4424,
           "longitude": -118.158,
           "last_contact": 1795989056
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3643,
+          "longitude": -71.0129,
+          "last_contact": 1797334405
         }
       ]
     },
@@ -122363,6 +123630,16 @@
           "latitude": 35.1926,
           "longitude": -80.9647,
           "last_contact": 1796214604
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 34.7144,
+          "longitude": -80.445,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -122400,6 +123677,16 @@
           "latitude": 35.1497,
           "longitude": -81.2847,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 34.6652,
+          "longitude": -81.3778,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -122559,6 +123846,16 @@
           "latitude": 39.8752,
           "longitude": -75.2362,
           "last_contact": 1796594248
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 36.2022,
+          "longitude": -78.1007,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -124061,6 +125358,16 @@
           "latitude": 28.4456,
           "longitude": -81.2826,
           "last_contact": 1796507817
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4343,
+          "longitude": -81.3154,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -125271,6 +126578,17 @@
           "latitude": 35.8827,
           "longitude": -115.2644,
           "last_contact": 1795989055
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.084,
+          "longitude": -77.3214,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -127761,6 +129079,16 @@
           "latitude": 29.6863,
           "longitude": -98.3237,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2255,
+          "longitude": -83.3492,
+          "last_contact": 1797334407
         }
       ]
     },
@@ -134204,6 +135532,16 @@
           "latitude": 35.432,
           "longitude": -81.2304,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.2289,
+          "longitude": -80.4903,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -134655,6 +135993,17 @@
           "latitude": 26.1561,
           "longitude": -79.5586,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.4051,
+          "longitude": -96.5273,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -136062,6 +137411,17 @@
           "latitude": 42.2265,
           "longitude": -83.3486,
           "last_contact": 1797224972
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.1287,
+          "longitude": -74.1849,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -138269,6 +139629,16 @@
           "latitude": 33.5559,
           "longitude": -118.5668,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.4654,
+          "longitude": -79.5145,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -138733,6 +140103,17 @@
           "latitude": 41.9736,
           "longitude": -87.8872,
           "last_contact": 1796214777
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7712,
+          "longitude": -73.8623,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -139677,6 +141058,17 @@
           "latitude": 38.8481,
           "longitude": -77.0388,
           "last_contact": 1796214778
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7757,
+          "longitude": -73.8703,
+          "last_contact": 1797334255
         }
       ]
     },
@@ -142443,6 +143835,17 @@
           "latitude": 25.7779,
           "longitude": -80.4755,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7755,
+          "longitude": -73.8745,
+          "last_contact": 1797334405
         }
       ]
     },
@@ -142944,6 +144347,17 @@
           "latitude": 32.7314,
           "longitude": -117.1906,
           "last_contact": 1796879219
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.1304,
+          "longitude": -80.2613,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -143721,6 +145135,17 @@
           "latitude": 33.7404,
           "longitude": -118.0585,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.4911,
+          "longitude": -88.1781,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -145863,6 +147288,17 @@
           "latitude": 42.3643,
           "longitude": -71.0054,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.3232,
+          "longitude": -74.3425,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -148686,6 +150122,16 @@
           "latitude": 40.9401,
           "longitude": -74.4019,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.0777,
+          "longitude": -83.7257,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -149359,6 +150805,17 @@
           "latitude": 39.8627,
           "longitude": -104.6763,
           "last_contact": 1796214780
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9728,
+          "longitude": -87.9008,
+          "last_contact": 1797334397
         }
       ]
     },
@@ -149731,6 +151188,16 @@
           "latitude": 33.4372,
           "longitude": -112.0015,
           "last_contact": 1796421821
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.643,
+          "longitude": -84.442,
+          "last_contact": 1797334406
         }
       ]
     },
@@ -150002,6 +151469,17 @@
           "latitude": 32.8977,
           "longitude": -97.0456,
           "last_contact": 1797224927
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8978,
+          "longitude": -97.0262,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -151800,6 +153278,16 @@
           "latitude": 44.883,
           "longitude": -93.2139,
           "last_contact": 1797224963
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8784,
+          "longitude": -93.2036,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -153161,6 +154649,16 @@
           "latitude": 33.3073,
           "longitude": -111.6601,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": true,
+          "latitude": 33.3067,
+          "longitude": -111.6683,
+          "last_contact": 1797334405
         }
       ]
     },
@@ -154176,6 +155674,16 @@
           "latitude": 42.4775,
           "longitude": -71.1119,
           "last_contact": 1796214780
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.3409,
+          "longitude": -77.9608,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -156786,6 +158294,16 @@
           "latitude": 35.5833,
           "longitude": -86.3632,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.4332,
+          "longitude": -74.5425,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -157433,6 +158951,16 @@
           "latitude": 33.9579,
           "longitude": -118.0948,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": false,
+          "latitude": 33.8937,
+          "longitude": -118.2134,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -161086,6 +162614,16 @@
           "latitude": 44.8641,
           "longitude": -93.227,
           "last_contact": 1796973090
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8831,
+          "longitude": -93.2151,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -161188,6 +162726,16 @@
           "latitude": 39.8796,
           "longitude": -75.2347,
           "last_contact": 1796777462
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.5891,
+          "longitude": -75.6372,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -161442,6 +162990,16 @@
           "latitude": 32.8942,
           "longitude": -97.0355,
           "last_contact": 1796777308
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": true,
+          "latitude": 38.7428,
+          "longitude": -90.3633,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -161523,6 +163081,16 @@
           "latitude": 30.019,
           "longitude": -95.4452,
           "last_contact": 1797058999
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.7661,
+          "longitude": -95.3572,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -162286,6 +163854,16 @@
           "latitude": 35.9435,
           "longitude": -114.6889,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6398,
+          "longitude": -84.4321,
+          "last_contact": 1797334363
         }
       ]
     },
@@ -163547,6 +165125,16 @@
           "latitude": 37.618,
           "longitude": -122.3932,
           "last_contact": 1796017020
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.8786,
+          "longitude": -94.7765,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -164118,6 +165706,16 @@
           "latitude": 40.3552,
           "longitude": -74.1811,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3728,
+          "longitude": -71.0221,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -164366,6 +165964,16 @@
           "latitude": 32.892,
           "longitude": -97.0356,
           "last_contact": 1796507576
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.884,
+          "longitude": -93.2151,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -165218,6 +166826,16 @@
           "latitude": 30.1457,
           "longitude": -97.6776,
           "last_contact": 1796017290
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.6914,
+          "longitude": -77.9566,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -167205,6 +168823,16 @@
           "latitude": 39.8648,
           "longitude": -104.6829,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.9784,
+          "longitude": -77.6721,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -167754,6 +169382,17 @@
           "latitude": 39.7292,
           "longitude": -105.3106,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.6988,
+          "longitude": -74.1817,
+          "last_contact": 1797334244
         }
       ]
     },
@@ -168115,6 +169754,16 @@
           "latitude": 28.474,
           "longitude": -81.323,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.362,
+          "longitude": -71.0218,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -168267,6 +169916,16 @@
           "latitude": 47.461,
           "longitude": -122.3062,
           "last_contact": 1796316112
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": false,
+          "latitude": 44.8927,
+          "longitude": -93.2834,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -169272,6 +170931,16 @@
           "latitude": 39.8628,
           "longitude": -104.6752,
           "last_contact": 1796316084
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.5269,
+          "longitude": -74.8153,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -169669,6 +171338,17 @@
           "latitude": 39.8691,
           "longitude": -104.6553,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8572,
+          "longitude": -77.0397,
+          "last_contact": 1797334163
         }
       ]
     },
@@ -170109,6 +171789,17 @@
           "latitude": 42.0747,
           "longitude": -87.5988,
           "last_contact": 1796100479
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.9659,
+          "longitude": -87.7689,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -170570,6 +172261,16 @@
           "latitude": 41.2585,
           "longitude": -87.8755,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 41.951,
+          "longitude": -71.6212,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -171013,6 +172714,16 @@
           "latitude": 34.3199,
           "longitude": -117.8392,
           "last_contact": 1796100478
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": true,
+          "latitude": 39.861,
+          "longitude": -104.6604,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -171611,6 +173322,17 @@
           "latitude": 39.8714,
           "longitude": -104.6622,
           "last_contact": 1796594261
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.704,
+          "longitude": -88.3243,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -172100,6 +173822,16 @@
           "latitude": 36.0136,
           "longitude": -115.3002,
           "last_contact": 1796100479
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.836,
+          "longitude": -79.0885,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -172567,6 +174299,17 @@
           "latitude": 32.4889,
           "longitude": -97.3899,
           "last_contact": 1797224975
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.8845,
+          "longitude": -88.0172,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -174785,6 +176528,16 @@
           "latitude": 47.4637,
           "longitude": -122.3064,
           "last_contact": 1797059304
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3581,
+          "longitude": -71.0156,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -175345,6 +177098,17 @@
           "latitude": 25.788,
           "longitude": -80.7082,
           "last_contact": 1796214780
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.8945,
+          "longitude": -74.4764,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -176908,6 +178672,17 @@
           "latitude": 28.7238,
           "longitude": -81.2409,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.3688,
+          "longitude": -76.8578,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -176936,6 +178711,17 @@
           "latitude": 26.0769,
           "longitude": -80.1648,
           "last_contact": 1796777455
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.793,
+          "longitude": -77.2539,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -178335,6 +180121,16 @@
           "latitude": 30.2009,
           "longitude": -97.6709,
           "last_contact": 1796594221
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.8391,
+          "longitude": -78.9469,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -179034,6 +180830,16 @@
           "latitude": 40.786,
           "longitude": -111.9861,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8815,
+          "longitude": -93.2122,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -179190,6 +180996,17 @@
           "latitude": 40.7897,
           "longitude": -111.9847,
           "last_contact": 1797224975
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7258,
+          "longitude": -74.3102,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -179363,6 +181180,16 @@
           "latitude": 45.1357,
           "longitude": -122.7442,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3634,
+          "longitude": -71.0212,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -180205,6 +182032,16 @@
           "latitude": 35.719,
           "longitude": -86.8636,
           "last_contact": 1796100478
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.4448,
+          "longitude": -80.9858,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -181010,6 +182847,16 @@
           "latitude": 33.6428,
           "longitude": -84.4346,
           "last_contact": 1796214771
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.6495,
+          "longitude": -84.361,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -181315,6 +183162,16 @@
           "latitude": 33.6376,
           "longitude": -84.4231,
           "last_contact": 1796214780
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2181,
+          "longitude": -83.3616,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -181669,6 +183526,16 @@
           "latitude": 28.8638,
           "longitude": -81.294,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.671,
+          "longitude": -84.1132,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -183466,6 +185333,16 @@
           "latitude": 34.0547,
           "longitude": -117.7472,
           "last_contact": 1796214779
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.4687,
+          "longitude": -82.7962,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -183587,6 +185464,16 @@
           "latitude": 39.8613,
           "longitude": -104.6684,
           "last_contact": 1797059095
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.4511,
+          "longitude": -78.0142,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -184237,6 +186124,16 @@
           "latitude": 39.8546,
           "longitude": -104.6681,
           "last_contact": 1797224961
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.638,
+          "longitude": -84.4339,
+          "last_contact": 1797334311
         }
       ]
     },
@@ -187711,6 +189608,17 @@
           "latitude": 41.0385,
           "longitude": -73.6773,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.2618,
+          "longitude": -74.4,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -187810,6 +189718,16 @@
           "latitude": 37.6187,
           "longitude": -122.0906,
           "last_contact": 1796214780
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": false,
+          "latitude": 39.5725,
+          "longitude": -105.108,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -188415,6 +190333,16 @@
           "latitude": 42.3589,
           "longitude": -71.0215,
           "last_contact": 1796214778
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.7345,
+          "longitude": -81.3357,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -189087,6 +191015,16 @@
           "latitude": 33.6422,
           "longitude": -84.4353,
           "last_contact": 1796421826
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6484,
+          "longitude": -84.4349,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -191408,6 +193346,17 @@
           "latitude": 38.6365,
           "longitude": -76.0767,
           "last_contact": 1796214779
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.8557,
+          "longitude": -74.0099,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -191833,6 +193782,17 @@
           "latitude": 36.2884,
           "longitude": -86.5494,
           "last_contact": 1796879227
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9046,
+          "longitude": -73.8778,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -191980,6 +193940,17 @@
           "latitude": 39.5184,
           "longitude": -75.7969,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 42.0489,
+          "longitude": -87.8346,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -195305,6 +197276,16 @@
           "latitude": 32.4138,
           "longitude": -97.2107,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 27.4947,
+          "longitude": -81.8374,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -197038,6 +199019,17 @@
           "latitude": 41.6949,
           "longitude": -88.5067,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8563,
+          "longitude": -77.0417,
+          "last_contact": 1797334406
         }
       ]
     },
@@ -197213,6 +199205,16 @@
           "latitude": 41.7539,
           "longitude": -87.8878,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2086,
+          "longitude": -83.3638,
+          "last_contact": 1797334389
         }
       ]
     },
@@ -197259,6 +199261,16 @@
           "latitude": 40.6412,
           "longitude": -74.1991,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.521,
+          "longitude": -83.9709,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -197941,6 +199953,17 @@
           "latitude": 41.9868,
           "longitude": -87.9015,
           "last_contact": 1796316020
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.8838,
+          "longitude": -77.0484,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -199549,6 +201572,16 @@
           "latitude": 35.0833,
           "longitude": -80.569,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.0386,
+          "longitude": -81.4296,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -203251,6 +205284,17 @@
           "latitude": 25.7868,
           "longitude": -80.298,
           "last_contact": 1796507561
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9743,
+          "longitude": -87.9029,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -206936,6 +208980,17 @@
           "latitude": 25.5839,
           "longitude": -80.029,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": true,
+          "latitude": 25.8051,
+          "longitude": -80.2755,
+          "last_contact": 1797334398
         }
       ]
     },
@@ -207319,6 +209374,17 @@
           "latitude": 47.463,
           "longitude": -122.3062,
           "last_contact": 1796316114
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.6829,
+          "longitude": -74.1772,
+          "last_contact": 1797334382
         }
       ]
     },
@@ -208865,6 +210931,16 @@
           "latitude": 38.8514,
           "longitude": -77.0395,
           "last_contact": 1796594226
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.3988,
+          "longitude": -70.9887,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -212078,6 +214154,16 @@
           "latitude": 41.9717,
           "longitude": -87.8828,
           "last_contact": 1796777456
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.8216,
+          "longitude": -84.2871,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -215864,6 +217950,17 @@
           "latitude": 38.94,
           "longitude": -77.4562,
           "last_contact": 1796701188
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": true,
+          "latitude": 38.8569,
+          "longitude": -77.0405,
+          "last_contact": 1797334288
         }
       ]
     },
@@ -216096,6 +218193,16 @@
           "latitude": 30.2017,
           "longitude": -97.6719,
           "last_contact": 1796315956
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2273,
+          "longitude": -83.3488,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -217001,6 +219108,16 @@
           "latitude": 39.1915,
           "longitude": -76.1823,
           "last_contact": 1796316118
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.8126,
+          "longitude": -84.4726,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -217135,6 +219252,16 @@
           "latitude": 35.8726,
           "longitude": -78.7912,
           "last_contact": 1796701179
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.9128,
+          "longitude": -82.0208,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -221101,6 +223228,16 @@
           "latitude": 28.4343,
           "longitude": -81.3154,
           "last_contact": 1797140383
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4338,
+          "longitude": -81.3161,
+          "last_contact": 1797334409
         }
       ]
     },
@@ -221556,6 +223693,17 @@
           "latitude": 42.3715,
           "longitude": -71.0101,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.884,
+          "longitude": -87.5456,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -221584,6 +223732,17 @@
           "latitude": 41.9741,
           "longitude": -87.8954,
           "last_contact": 1796700963
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 42.2879,
+          "longitude": -87.4349,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -221967,6 +224126,16 @@
           "latitude": 36.1277,
           "longitude": -86.021,
           "last_contact": 1796421826
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BNA"
+          ],
+          "on_ground": false,
+          "latitude": 35.579,
+          "longitude": -87.1399,
+          "last_contact": 1797334245
         }
       ]
     },
@@ -223569,6 +225738,17 @@
           "latitude": 41.0555,
           "longitude": -111.4587,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7685,
+          "longitude": -73.4395,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -223792,6 +225972,16 @@
           "latitude": 33.8551,
           "longitude": -84.1957,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BNA"
+          ],
+          "on_ground": false,
+          "latitude": 35.9974,
+          "longitude": -86.2072,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -226459,6 +228649,17 @@
           "latitude": 32.5953,
           "longitude": -97.1434,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.6668,
+          "longitude": -97.5199,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -227141,6 +229342,16 @@
           "latitude": 32.7299,
           "longitude": -117.1787,
           "last_contact": 1796507815
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 30.0189,
+          "longitude": -97.0467,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -228968,6 +231179,16 @@
           "latitude": 41.9829,
           "longitude": -87.9102,
           "last_contact": 1796421772
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.4849,
+          "longitude": -78.1318,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -229015,6 +231236,16 @@
           "latitude": 41.8872,
           "longitude": -87.3635,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.8916,
+          "longitude": -75.7685,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -230044,6 +232275,16 @@
           "latitude": 32.907,
           "longitude": -97.0331,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4275,
+          "longitude": -81.3025,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -230743,6 +232984,16 @@
           "latitude": 28.4252,
           "longitude": -81.297,
           "last_contact": 1796421820
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4101,
+          "longitude": -81.317,
+          "last_contact": 1797334395
         }
       ]
     },
@@ -233458,6 +235709,16 @@
           "latitude": 33.1989,
           "longitude": -112.6151,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9777,
+          "longitude": -95.129,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -239251,6 +241512,16 @@
           "latitude": 37.4024,
           "longitude": -122.5398,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 36.0804,
+          "longitude": -78.5977,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -241665,6 +243936,17 @@
           "latitude": 47.4371,
           "longitude": -122.2989,
           "last_contact": 1797140383
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9735,
+          "longitude": -87.8822,
+          "last_contact": 1797334376
         }
       ]
     },
@@ -242870,6 +245152,16 @@
           "latitude": 40.7445,
           "longitude": -73.7994,
           "last_contact": 1796701188
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.608,
+          "longitude": -71,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -242897,6 +245189,16 @@
           "latitude": 42.3582,
           "longitude": -71.0159,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3614,
+          "longitude": -71.0235,
+          "last_contact": 1797334407
         }
       ]
     },
@@ -244482,6 +246784,17 @@
           "latitude": 36.0785,
           "longitude": -115.1425,
           "last_contact": 1797059304
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.1277,
+          "longitude": -74.4793,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -244887,6 +247200,16 @@
           "latitude": 21.2804,
           "longitude": -157.9748,
           "last_contact": 1796879226
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": true,
+          "latitude": 27.9841,
+          "longitude": -82.5322,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -248618,6 +250941,16 @@
           "latitude": 38.7177,
           "longitude": -89.6987,
           "last_contact": 1796421827
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "OAK"
+          ],
+          "on_ground": false,
+          "latitude": 37.4185,
+          "longitude": -121.5898,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -251873,6 +254206,17 @@
           "latitude": 36.0776,
           "longitude": -115.1437,
           "last_contact": 1797059302
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.9043,
+          "longitude": -97.0351,
+          "last_contact": 1797334388
         }
       ]
     },
@@ -252083,6 +254427,17 @@
           "latitude": 33.4366,
           "longitude": -111.996,
           "last_contact": 1797224752
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 33.1492,
+          "longitude": -96.6627,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -252101,6 +254456,16 @@
           "latitude": 32.9739,
           "longitude": -97.3031,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": true,
+          "latitude": 30.2017,
+          "longitude": -97.6694,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -253463,6 +255828,16 @@
           "latitude": 34.1372,
           "longitude": -118.35,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": false,
+          "latitude": 34.0609,
+          "longitude": -118.2744,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -255984,6 +258359,16 @@
           "latitude": 28.8477,
           "longitude": -81.9995,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.0005,
+          "longitude": -77.5317,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -256207,6 +258592,16 @@
           "latitude": 39.8614,
           "longitude": -104.6821,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": true,
+          "latitude": 38.7399,
+          "longitude": -90.3578,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -257367,6 +259762,17 @@
           "latitude": 37.6103,
           "longitude": -122.3866,
           "last_contact": 1797224966
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9722,
+          "longitude": -87.9017,
+          "last_contact": 1797334329
         }
       ]
     },
@@ -258592,6 +260998,17 @@
           "latitude": 42.36,
           "longitude": -71.0179,
           "last_contact": 1797059301
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.9595,
+          "longitude": -77.0406,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -261924,6 +264341,16 @@
           "latitude": 36.161,
           "longitude": -86.6695,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": false,
+          "latitude": 33.431,
+          "longitude": -112.1886,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -262587,6 +265014,16 @@
           "latitude": 41.0521,
           "longitude": -74.7843,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.6272,
+          "longitude": -80.4296,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -263310,6 +265747,16 @@
           "latitude": 37.3698,
           "longitude": -122.3297,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW"
+          ],
+          "on_ground": false,
+          "latitude": 32.3816,
+          "longitude": -97.6533,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -264141,6 +266588,17 @@
           "latitude": 37.6203,
           "longitude": -122.3852,
           "last_contact": 1796507814
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.325,
+          "longitude": -74.1693,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -264369,6 +266827,16 @@
           "latitude": 42.3721,
           "longitude": -71.0243,
           "last_contact": 1796507817
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.6494,
+          "longitude": -84.2964,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -264567,6 +267035,16 @@
           "latitude": 37.6194,
           "longitude": -122.3821,
           "last_contact": 1796973092
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.207,
+          "longitude": -74.8568,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -264884,6 +267362,17 @@
           "latitude": 42.2517,
           "longitude": -83.3098,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.7209,
+          "longitude": -73.6957,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -265482,6 +267971,16 @@
           "latitude": 39.8885,
           "longitude": -75.1565,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 34.8983,
+          "longitude": -81.5564,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -266577,6 +269076,16 @@
           "latitude": 30.2168,
           "longitude": -97.6732,
           "last_contact": 1796701182
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 30.6606,
+          "longitude": -97.5594,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -267541,6 +270050,16 @@
           "latitude": 41.9868,
           "longitude": -87.9083,
           "last_contact": 1796777470
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2061,
+          "longitude": -83.3668,
+          "last_contact": 1797334394
         }
       ]
     },
@@ -269337,6 +271856,16 @@
           "latitude": 40.9991,
           "longitude": -111.8071,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.3232,
+          "longitude": -70.8694,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -269725,6 +272254,17 @@
           "latitude": 27.6893,
           "longitude": -82.8435,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.0932,
+          "longitude": -79.6596,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -270266,6 +272806,16 @@
           "latitude": 38.7908,
           "longitude": -90.4725,
           "last_contact": 1796507818
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.8407,
+          "longitude": -79.212,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -272111,6 +274661,16 @@
           "latitude": 33.6307,
           "longitude": -84.4398,
           "last_contact": 1796594277
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BNA"
+          ],
+          "on_ground": false,
+          "latitude": 36.1797,
+          "longitude": -86.6021,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -272579,6 +275139,16 @@
           "latitude": 40.6898,
           "longitude": -73.6855,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.7735,
+          "longitude": -83.8151,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -274203,6 +276773,17 @@
           "latitude": 39.9771,
           "longitude": -104.1074,
           "last_contact": 1796594277
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.8135,
+          "longitude": -77.0312,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -274883,6 +277464,17 @@
           "latitude": 41.9724,
           "longitude": -87.8962,
           "last_contact": 1796594113
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": true,
+          "latitude": 37.6246,
+          "longitude": -122.3845,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -274994,6 +277586,16 @@
           "latitude": 41.9657,
           "longitude": -87.8865,
           "last_contact": 1796594208
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.8513,
+          "longitude": -75.3429,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -275527,6 +278129,16 @@
           "latitude": 32.3906,
           "longitude": -97.6192,
           "last_contact": 1796879228
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.9176,
+          "longitude": -75.0093,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -275693,6 +278305,16 @@
           "latitude": 47.4387,
           "longitude": -122.2996,
           "last_contact": 1797059303
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 28.1686,
+          "longitude": -82.7204,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -278003,6 +280625,16 @@
           "latitude": 33.4329,
           "longitude": -112.0101,
           "last_contact": 1797059294
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": false,
+          "latitude": 33.5918,
+          "longitude": -111.5004,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -279534,6 +282166,16 @@
           "latitude": 47.4466,
           "longitude": -122.299,
           "last_contact": 1796973093
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.3861,
+          "longitude": -80.5423,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -280306,6 +282948,16 @@
           "latitude": 25.8989,
           "longitude": -80.4863,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": false,
+          "latitude": 39.5875,
+          "longitude": -76.1964,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -281926,6 +284578,17 @@
           "latitude": 30.0072,
           "longitude": -95.3107,
           "last_contact": 1796594130
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.4259,
+          "longitude": -87.2656,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -283213,6 +285876,16 @@
           "latitude": 40.3342,
           "longitude": -74.6555,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.2794,
+          "longitude": -81.005,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -285027,6 +287700,17 @@
           "latitude": 41.9321,
           "longitude": -82.9257,
           "last_contact": 1796594278
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.8133,
+          "longitude": -80.0548,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -285116,6 +287800,17 @@
           "latitude": 40.2622,
           "longitude": -74.8804,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.6482,
+          "longitude": -73.7525,
+          "last_contact": 1797334215
         }
       ]
     },
@@ -285154,6 +287849,17 @@
           "latitude": 38.9916,
           "longitude": -76.0264,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7814,
+          "longitude": -73.8786,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -286612,6 +289318,16 @@
           "latitude": 40.0149,
           "longitude": -74.8622,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": true,
+          "latitude": 42.2197,
+          "longitude": -83.3471,
+          "last_contact": 1797334392
         }
       ]
     },
@@ -286773,6 +289489,16 @@
           "latitude": 38.8463,
           "longitude": -77.0397,
           "last_contact": 1796594276
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": false,
+          "latitude": 34.3421,
+          "longitude": -118.4156,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -291939,6 +294665,17 @@
           "latitude": 32.9143,
           "longitude": -97.0188,
           "last_contact": 1796701179
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": true,
+          "latitude": 37.7174,
+          "longitude": -122.2169,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -292822,6 +295559,17 @@
           "latitude": 42.3344,
           "longitude": -88.3866,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.7888,
+          "longitude": -87.5935,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -293753,6 +296501,16 @@
           "latitude": 28.4306,
           "longitude": -81.3242,
           "last_contact": 1796701188
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4342,
+          "longitude": -81.3158,
+          "last_contact": 1797334406
         }
       ]
     },
@@ -293815,6 +296573,16 @@
           "latitude": 27.9825,
           "longitude": -82.5329,
           "last_contact": 1797059300
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 28.4391,
+          "longitude": -82.7897,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -294110,6 +296878,17 @@
           "latitude": 36.0775,
           "longitude": -115.1435,
           "last_contact": 1796701187
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.2133,
+          "longitude": -80.6769,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -294137,6 +296916,16 @@
           "latitude": 29.9935,
           "longitude": -95.2623,
           "last_contact": 1797140385
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 36.1339,
+          "longitude": -78.4334,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -294371,6 +297160,16 @@
           "latitude": 33.4369,
           "longitude": -112.0015,
           "last_contact": 1796701158
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.36,
+          "longitude": -71.0179,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -295334,6 +298133,16 @@
           "latitude": 30.4578,
           "longitude": -95.1572,
           "last_contact": 1797140384
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 30.1704,
+          "longitude": -95.4513,
+          "last_contact": 1797334167
         }
       ]
     },
@@ -296479,6 +299288,17 @@
           "latitude": 42.3608,
           "longitude": -71.0219,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.0631,
+          "longitude": -76.8051,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -296614,6 +299434,16 @@
           "latitude": 44.8824,
           "longitude": -93.2034,
           "last_contact": 1797224973
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.8796,
+          "longitude": -93.208,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -297434,6 +300264,16 @@
           "latitude": 35.8634,
           "longitude": -78.1727,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK"
+          ],
+          "on_ground": false,
+          "latitude": 40.2268,
+          "longitude": -73.0884,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -297605,6 +300445,16 @@
           "latitude": 38.9598,
           "longitude": -77.4539,
           "last_contact": 1796701181
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.9448,
+          "longitude": -78.6702,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -297690,6 +300540,16 @@
           "latitude": 38.9825,
           "longitude": -77.4542,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.9354,
+          "longitude": -75.6658,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -298684,6 +301544,16 @@
           "latitude": 40.7832,
           "longitude": -111.9789,
           "last_contact": 1796701187
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SLC"
+          ],
+          "on_ground": true,
+          "latitude": 40.786,
+          "longitude": -111.9861,
+          "last_contact": 1797334405
         }
       ]
     },
@@ -298711,6 +301581,17 @@
           "latitude": 33.9445,
           "longitude": -118.4542,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 42.2901,
+          "longitude": -88.2969,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -299011,6 +301892,17 @@
           "latitude": 35.768,
           "longitude": -87.0714,
           "last_contact": 1796701189
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.2529,
+          "longitude": -79.9674,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -299533,6 +302425,16 @@
           "latitude": 33.2343,
           "longitude": -84.2256,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSY"
+          ],
+          "on_ground": false,
+          "latitude": 30.0029,
+          "longitude": -90.3176,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -301135,6 +304037,17 @@
           "latitude": 38.731,
           "longitude": -90.3242,
           "last_contact": 1796973093
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 33.1059,
+          "longitude": -97.264,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -301699,6 +304612,17 @@
           "latitude": 39.8635,
           "longitude": -104.6764,
           "last_contact": 1796777170
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.0175,
+          "longitude": -74.4152,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -302422,6 +305346,16 @@
           "latitude": 47.4466,
           "longitude": -122.2991,
           "last_contact": 1797224973
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.9338,
+          "longitude": -81.3196,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -303902,6 +306836,16 @@
           "latitude": 39.901,
           "longitude": -75.0973,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": true,
+          "latitude": 39.8782,
+          "longitude": -75.2368,
+          "last_contact": 1797334391
         }
       ]
     },
@@ -305367,6 +308311,16 @@
           "latitude": 33.4014,
           "longitude": -111.7645,
           "last_contact": 1796777477
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 30.6871,
+          "longitude": -97.1595,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -305951,6 +308905,16 @@
           "latitude": 25.8055,
           "longitude": -80.2703,
           "last_contact": 1796777465
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": false,
+          "latitude": 33.9743,
+          "longitude": -117.669,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -308901,6 +311865,17 @@
           "latitude": 42.4481,
           "longitude": -71.0403,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 41.1316,
+          "longitude": -74.2892,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -309008,6 +311983,16 @@
           "latitude": 42.3652,
           "longitude": -71.0231,
           "last_contact": 1796777326
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.5086,
+          "longitude": -75.2694,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -310510,6 +313495,17 @@
           "latitude": 30.2007,
           "longitude": -97.6669,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.2886,
+          "longitude": -77.2332,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -312599,6 +315595,17 @@
           "latitude": 27.8022,
           "longitude": -82.5474,
           "last_contact": 1796777476
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.6894,
+          "longitude": -74.1721,
+          "last_contact": 1797334383
         }
       ]
     },
@@ -313758,6 +316765,16 @@
           "latitude": 33.6535,
           "longitude": -84.4156,
           "last_contact": 1796879055
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.3916,
+          "longitude": -81.1625,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -313794,6 +316811,17 @@
           "latitude": 32.8428,
           "longitude": -97.0263,
           "last_contact": 1796879227
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.9108,
+          "longitude": -97.0527,
+          "last_contact": 1797334411
         }
       ]
     },
@@ -314361,6 +317389,16 @@
           "latitude": 41.9646,
           "longitude": -87.9266,
           "last_contact": 1796879221
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42,
+          "longitude": -83.6119,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -314774,6 +317812,16 @@
           "latitude": 33.128,
           "longitude": -117.2819,
           "last_contact": 1797059301
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": false,
+          "latitude": 33.6889,
+          "longitude": -117.9429,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -316308,6 +319356,17 @@
           "latitude": 37.6306,
           "longitude": -122.3947,
           "last_contact": 1796879226
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR",
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.3483,
+          "longitude": -74.7048,
+          "last_contact": 1797334412
         }
       ]
     },
@@ -316464,6 +319523,17 @@
           "latitude": 41.7983,
           "longitude": -82.6576,
           "last_contact": 1796879227
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.3417,
+          "longitude": -79.8825,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -317444,6 +320514,16 @@
           "latitude": 32.8961,
           "longitude": -97.0261,
           "last_contact": 1797140382
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6307,
+          "longitude": -84.4331,
+          "last_contact": 1797334410
         }
       ]
     },
@@ -319347,6 +322427,16 @@
           "latitude": 30.3566,
           "longitude": -97.0208,
           "last_contact": 1796973093
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.2195,
+          "longitude": -83.555,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -320360,6 +323450,16 @@
           "latitude": 29.7817,
           "longitude": -95.647,
           "last_contact": 1797059305
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.7411,
+          "longitude": -95.5704,
+          "last_contact": 1797334163
         }
       ]
     },
@@ -322526,6 +325626,17 @@
           "latitude": 37.6116,
           "longitude": -122.3907,
           "last_contact": 1797140322
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.5696,
+          "longitude": -73.8202,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -323443,6 +326554,16 @@
           "latitude": 32.8533,
           "longitude": -97.0263,
           "last_contact": 1797224975
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.1896,
+          "longitude": -81.5053,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -325703,6 +328824,17 @@
           "latitude": 32.7325,
           "longitude": -117.1902,
           "last_contact": 1797224975
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.5637,
+          "longitude": -87.9687,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -325720,6 +328852,17 @@
           "latitude": 33.0807,
           "longitude": -116.6954,
           "last_contact": 1797224976
+        },
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": false,
+          "latitude": 37.5756,
+          "longitude": -121.9414,
+          "last_contact": 1797334413
         }
       ]
     },
@@ -325975,6 +329118,1896 @@
           "latitude": 26.8307,
           "longitude": -81.4854,
           "last_contact": 1797224975
+        }
+      ]
+    },
+    "icao24:a4b1da": {
+      "icao24": "a4b1da",
+      "callsign": "N401RL",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.7497,
+          "longitude": -84.6584,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:c07fb9": {
+      "icao24": "c07fb9",
+      "callsign": "WJA1992",
+      "origin_country": "Canada",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6365,
+          "longitude": -84.4259,
+          "last_contact": 1797334400
+        }
+      ]
+    },
+    "icao24:ac5bf6": {
+      "icao24": "ac5bf6",
+      "callsign": "DAL722",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6431,
+          "longitude": -84.4372,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a91a0e": {
+      "icao24": "a91a0e",
+      "callsign": "N686FR",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 34.1156,
+          "longitude": -83.9581,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ad77d3": {
+      "icao24": "ad77d3",
+      "callsign": "N967TC",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.5153,
+          "longitude": -84.7283,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a8b5b2": {
+      "icao24": "a8b5b2",
+      "callsign": null,
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.6255,
+          "longitude": -83.7732,
+          "last_contact": 1797334356
+        }
+      ]
+    },
+    "icao24:a2c209": {
+      "icao24": "a2c209",
+      "callsign": "N277RW",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 33.8322,
+          "longitude": -84.4019,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:aba5ec": {
+      "icao24": "aba5ec",
+      "callsign": "N85KM",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": false,
+          "latitude": 34.1744,
+          "longitude": -84.6731,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a40694": {
+      "icao24": "a40694",
+      "callsign": "DAL1552",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ATL"
+          ],
+          "on_ground": true,
+          "latitude": 33.6418,
+          "longitude": -84.4354,
+          "last_contact": 1797334148
+        }
+      ]
+    },
+    "icao24:a4d5f0": {
+      "icao24": "a4d5f0",
+      "callsign": "UPS9893",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW"
+          ],
+          "on_ground": false,
+          "latitude": 33.3879,
+          "longitude": -97.609,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a693aa": {
+      "icao24": "a693aa",
+      "callsign": "SCX3047",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 33.2722,
+          "longitude": -97.2158,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a4f5a7": {
+      "icao24": "a4f5a7",
+      "callsign": "ATN3405",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.954,
+          "longitude": -97.2244,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:89911b": {
+      "icao24": "89911b",
+      "callsign": "CAL5266",
+      "origin_country": "Taiwan",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.9005,
+          "longitude": -97.0602,
+          "last_contact": 1797334280
+        }
+      ]
+    },
+    "icao24:a9f6d4": {
+      "icao24": "a9f6d4",
+      "callsign": "BVN8298",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.9074,
+          "longitude": -97.5779,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:acdc64": {
+      "icao24": "acdc64",
+      "callsign": "BVN8281",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.6283,
+          "longitude": -97.3558,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a1226e": {
+      "icao24": "a1226e",
+      "callsign": "AAL2550",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8813,
+          "longitude": -97.0301,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a4281d": {
+      "icao24": "a4281d",
+      "callsign": "UPS754",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.9152,
+          "longitude": -97.0614,
+          "last_contact": 1797334172
+        }
+      ]
+    },
+    "icao24:a9089d": {
+      "icao24": "a9089d",
+      "callsign": "TRF581",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": false,
+          "latitude": 32.986,
+          "longitude": -96.5597,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3f8a1": {
+      "icao24": "a3f8a1",
+      "callsign": "DAL2183",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DFW",
+            "DAL"
+          ],
+          "on_ground": true,
+          "latitude": 32.8938,
+          "longitude": -97.0339,
+          "last_contact": 1797334407
+        }
+      ]
+    },
+    "icao24:a34358": {
+      "icao24": "a34358",
+      "callsign": "UAL1244",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": false,
+          "latitude": 40.1407,
+          "longitude": -104.9251,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a29980": {
+      "icao24": "a29980",
+      "callsign": "FDX1705",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DEN"
+          ],
+          "on_ground": false,
+          "latitude": 39.8747,
+          "longitude": -105.1556,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a23195": {
+      "icao24": "a23195",
+      "callsign": "N240SF",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.8965,
+          "longitude": -87.6217,
+          "last_contact": 1797334232
+        }
+      ]
+    },
+    "icao24:aa1635": {
+      "icao24": "aa1635",
+      "callsign": "RPA3478",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.9658,
+          "longitude": -87.8522,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a28336": {
+      "icao24": "a28336",
+      "callsign": "FDX1157",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.9643,
+          "longitude": -87.9268,
+          "last_contact": 1797334153
+        }
+      ]
+    },
+    "icao24:a9f302": {
+      "icao24": "a9f302",
+      "callsign": "SKW4982",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": true,
+          "latitude": 41.969,
+          "longitude": -87.9209,
+          "last_contact": 1797334355
+        }
+      ]
+    },
+    "icao24:a30121": {
+      "icao24": "a30121",
+      "callsign": "FDX1437",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "ORD",
+            "MDW"
+          ],
+          "on_ground": false,
+          "latitude": 41.7468,
+          "longitude": -88.3198,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:0d0f5a": {
+      "icao24": "0d0f5a",
+      "callsign": "WIN967",
+      "origin_country": "Mexico",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "LAX"
+          ],
+          "on_ground": true,
+          "latitude": 33.9374,
+          "longitude": -118.4129,
+          "last_contact": 1797334268
+        }
+      ]
+    },
+    "icao24:ac72af": {
+      "icao24": "ac72af",
+      "callsign": "AAL3070",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.6186,
+          "longitude": -80.9734,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a8842c": {
+      "icao24": "a8842c",
+      "callsign": "JIA5348",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "CLT"
+          ],
+          "on_ground": false,
+          "latitude": 35.2257,
+          "longitude": -80.9363,
+          "last_contact": 1797334397
+        }
+      ]
+    },
+    "icao24:a366a1": {
+      "icao24": "a366a1",
+      "callsign": "JTL318",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.6839,
+          "longitude": -81.1196,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a8c796": {
+      "icao24": "a8c796",
+      "callsign": "JBU729",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": false,
+          "latitude": 28.5007,
+          "longitude": -81.425,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3a093": {
+      "icao24": "a3a093",
+      "callsign": "JBU8692",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.44,
+          "longitude": -81.2912,
+          "last_contact": 1797334391
+        }
+      ]
+    },
+    "icao24:a9374a": {
+      "icao24": "a9374a",
+      "callsign": "EJA693",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MCO"
+          ],
+          "on_ground": true,
+          "latitude": 28.4358,
+          "longitude": -81.3293,
+          "last_contact": 1797334288
+        }
+      ]
+    },
+    "icao24:a5955b": {
+      "icao24": "a5955b",
+      "callsign": "UPS2261",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": false,
+          "latitude": 33.45,
+          "longitude": -111.7757,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a667e8": {
+      "icao24": "a667e8",
+      "callsign": "SCX3004",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHX"
+          ],
+          "on_ground": true,
+          "latitude": 33.4322,
+          "longitude": -112.0246,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a736c1": {
+      "icao24": "a736c1",
+      "callsign": "LCO3603",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.8023,
+          "longitude": -80.2615,
+          "last_contact": 1797334310
+        }
+      ]
+    },
+    "icao24:e8032d": {
+      "icao24": "e8032d",
+      "callsign": "SKX5594",
+      "origin_country": "Chile",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.7066,
+          "longitude": -80.2367,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3f7b8": {
+      "icao24": "a3f7b8",
+      "callsign": "DAL1249",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.0662,
+          "longitude": -80.2701,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:adf64c": {
+      "icao24": "adf64c",
+      "callsign": "CSB599",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.8627,
+          "longitude": -80.3387,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a348a1": {
+      "icao24": "a348a1",
+      "callsign": "UPS400",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.8044,
+          "longitude": -80.2661,
+          "last_contact": 1797334171
+        }
+      ]
+    },
+    "icao24:ac803c": {
+      "icao24": "ac803c",
+      "callsign": "N904YP",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MIA",
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.5867,
+          "longitude": -80.5384,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:c047c9": {
+      "icao24": "c047c9",
+      "callsign": "BOE123",
+      "origin_country": "Canada",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SEA"
+          ],
+          "on_ground": false,
+          "latitude": 47.4871,
+          "longitude": -122.2166,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a4e4cc": {
+      "icao24": "a4e4cc",
+      "callsign": "UPS990",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SEA"
+          ],
+          "on_ground": true,
+          "latitude": 47.5338,
+          "longitude": -122.3012,
+          "last_contact": 1797334269
+        }
+      ]
+    },
+    "icao24:acab35": {
+      "icao24": "acab35",
+      "callsign": "N915WC",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.4751,
+          "longitude": -95.0955,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a12622": {
+      "icao24": "a12622",
+      "callsign": "UPS778",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 29.9776,
+          "longitude": -95.2806,
+          "last_contact": 1797334406
+        }
+      ]
+    },
+    "icao24:a3f48a": {
+      "icao24": "a3f48a",
+      "callsign": "DZR354",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 30.4111,
+          "longitude": -95.4576,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a12a81": {
+      "icao24": "a12a81",
+      "callsign": "UAL662",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 30.0121,
+          "longitude": -95.753,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ad6b39": {
+      "icao24": "ad6b39",
+      "callsign": "VTS2837",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 30.4485,
+          "longitude": -95.2635,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a09ab9": {
+      "icao24": "a09ab9",
+      "callsign": "UPS766",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAH"
+          ],
+          "on_ground": false,
+          "latitude": 30.1294,
+          "longitude": -95.7917,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a857c2": {
+      "icao24": "a857c2",
+      "callsign": "PDT5871",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK"
+          ],
+          "on_ground": false,
+          "latitude": 40.5214,
+          "longitude": -73.0975,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:abdcfd": {
+      "icao24": "abdcfd",
+      "callsign": "ASH6159",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.8124,
+          "longitude": -74.3326,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:aa7f02": {
+      "icao24": "aa7f02",
+      "callsign": null,
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.6986,
+          "longitude": -74.1761,
+          "last_contact": 1797334408
+        }
+      ]
+    },
+    "icao24:a3d568": {
+      "icao24": "a3d568",
+      "callsign": "UPS1076",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7034,
+          "longitude": -74.1725,
+          "last_contact": 1797334149
+        }
+      ]
+    },
+    "icao24:ab1122": {
+      "icao24": "ab1122",
+      "callsign": "DAL2694",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.7696,
+          "longitude": -73.8603,
+          "last_contact": 1797334322
+        }
+      ]
+    },
+    "icao24:a4d58f": {
+      "icao24": "a4d58f",
+      "callsign": "EJA410",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": true,
+          "latitude": 40.8461,
+          "longitude": -74.0684,
+          "last_contact": 1797334398
+        }
+      ]
+    },
+    "icao24:600b26": {
+      "icao24": "600b26",
+      "callsign": "AZG1612",
+      "origin_country": "Azerbaijan",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.5705,
+          "longitude": -73.8521,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:aa8f1b": {
+      "icao24": "aa8f1b",
+      "callsign": "N78KN",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.9909,
+          "longitude": -74.0681,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3cff5": {
+      "icao24": "a3cff5",
+      "callsign": "AVA043",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.4708,
+          "longitude": -73.6108,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a55024": {
+      "icao24": "a55024",
+      "callsign": "UPS9729",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.8707,
+          "longitude": -74.0879,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a11d47": {
+      "icao24": "a11d47",
+      "callsign": "DAL676",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "JFK",
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.6486,
+          "longitude": -73.7522,
+          "last_contact": 1797334401
+        }
+      ]
+    },
+    "icao24:acf906": {
+      "icao24": "acf906",
+      "callsign": "JBU604",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR"
+          ],
+          "on_ground": false,
+          "latitude": 40.991,
+          "longitude": -74.8369,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a25f06": {
+      "icao24": "a25f06",
+      "callsign": "N252BA",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "EWR",
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.3125,
+          "longitude": -74.9133,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:abaf47": {
+      "icao24": "abaf47",
+      "callsign": "FDX37",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": false,
+          "latitude": 37.9876,
+          "longitude": -122.4036,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a133b0": {
+      "icao24": "a133b0",
+      "callsign": "FDX1874",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": true,
+          "latitude": 37.7196,
+          "longitude": -122.2161,
+          "last_contact": 1797334409
+        }
+      ]
+    },
+    "icao24:adb424": {
+      "icao24": "adb424",
+      "callsign": "N982SB",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SFO",
+            "OAK"
+          ],
+          "on_ground": true,
+          "latitude": 37.7259,
+          "longitude": -122.2047,
+          "last_contact": 1797334403
+        }
+      ]
+    },
+    "icao24:a47364": {
+      "icao24": "a47364",
+      "callsign": "UPS1014",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3726,
+          "longitude": -71.0265,
+          "last_contact": 1797334335
+        }
+      ]
+    },
+    "icao24:adc238": {
+      "icao24": "adc238",
+      "callsign": "JBU2677",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.5458,
+          "longitude": -70.7905,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a997cc": {
+      "icao24": "a997cc",
+      "callsign": "DAL695",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3693,
+          "longitude": -71.0118,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a880c8": {
+      "icao24": "a880c8",
+      "callsign": "RPA4353",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.2861,
+          "longitude": -70.5664,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a10d7f": {
+      "icao24": "a10d7f",
+      "callsign": "UPS1052",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.9019,
+          "longitude": -71.4239,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:c074fb": {
+      "icao24": "c074fb",
+      "callsign": "CGSHU",
+      "origin_country": "Canada",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": false,
+          "latitude": 42.6561,
+          "longitude": -71.224,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ad7e6f": {
+      "icao24": "ad7e6f",
+      "callsign": "JBU988",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3602,
+          "longitude": -71.0113,
+          "last_contact": 1797334292
+        }
+      ]
+    },
+    "icao24:a18165": {
+      "icao24": "a18165",
+      "callsign": "LJY855",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.4647,
+          "longitude": -71.2901,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:adabfe": {
+      "icao24": "adabfe",
+      "callsign": "JBU919",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BOS"
+          ],
+          "on_ground": true,
+          "latitude": 42.3679,
+          "longitude": -71.0155,
+          "last_contact": 1797334404
+        }
+      ]
+    },
+    "icao24:a91111": {
+      "icao24": "a91111",
+      "callsign": "WIS101",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": false,
+          "latitude": 45.1448,
+          "longitude": -93.2257,
+          "last_contact": 1797334275
+        }
+      ]
+    },
+    "icao24:ab7270": {
+      "icao24": "ab7270",
+      "callsign": "AAL2561",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSP"
+          ],
+          "on_ground": true,
+          "latitude": 44.875,
+          "longitude": -93.2017,
+          "last_contact": 1797334375
+        }
+      ]
+    },
+    "icao24:aca594": {
+      "icao24": "aca594",
+      "callsign": "AAL1020",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "DTW"
+          ],
+          "on_ground": false,
+          "latitude": 42.278,
+          "longitude": -83.2218,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3278d": {
+      "icao24": "a3278d",
+      "callsign": "VJA302",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 26.4247,
+          "longitude": -80.2531,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ab1d30": {
+      "icao24": "ab1d30",
+      "callsign": "DAL278",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "FLL"
+          ],
+          "on_ground": false,
+          "latitude": 25.6372,
+          "longitude": -79.5309,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a4b294": {
+      "icao24": "a4b294",
+      "callsign": "RPA4455",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.8464,
+          "longitude": -75.179,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a03d3c": {
+      "icao24": "a03d3c",
+      "callsign": "XAA292",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": true,
+          "latitude": 39.8665,
+          "longitude": -75.235,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a3a67b": {
+      "icao24": "a3a67b",
+      "callsign": "UPS219",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": true,
+          "latitude": 39.8716,
+          "longitude": -75.2411,
+          "last_contact": 1797334379
+        }
+      ]
+    },
+    "icao24:abdcda": {
+      "icao24": "abdcda",
+      "callsign": "ASH6180",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 40.3773,
+          "longitude": -75.7098,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a295c9": {
+      "icao24": "a295c9",
+      "callsign": "FDX1439",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.8416,
+          "longitude": -74.9248,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:abff87": {
+      "icao24": "abff87",
+      "callsign": "UAL1117",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.996,
+          "longitude": -75.4725,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a4a8b5": {
+      "icao24": "a4a8b5",
+      "callsign": "N4HY",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "PHL"
+          ],
+          "on_ground": false,
+          "latitude": 39.3735,
+          "longitude": -75.2628,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:0d0a63": {
+      "icao24": "0d0a63",
+      "callsign": "TAA642",
+      "origin_country": "Mexico",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 30.2509,
+          "longitude": -97.3352,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a5ca58": {
+      "icao24": "a5ca58",
+      "callsign": "UPS9890",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": true,
+          "latitude": 30.2154,
+          "longitude": -97.6746,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:aa5694": {
+      "icao24": "aa5694",
+      "callsign": "UAL469",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "AUS"
+          ],
+          "on_ground": false,
+          "latitude": 29.6609,
+          "longitude": -96.9378,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a98b7c": {
+      "icao24": "a98b7c",
+      "callsign": "MTN8303",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.3341,
+          "longitude": -77.394,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a8a017": {
+      "icao24": "a8a017",
+      "callsign": "JBU151",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": false,
+          "latitude": 39.2624,
+          "longitude": -76.6481,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a80cf8": {
+      "icao24": "a80cf8",
+      "callsign": "FDX1514",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.9199,
+          "longitude": -76.911,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a92b38": {
+      "icao24": "a92b38",
+      "callsign": "FDX1482",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI",
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.7592,
+          "longitude": -76.738,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a65560": {
+      "icao24": "a65560",
+      "callsign": "EJA507",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": false,
+          "latitude": 39.5655,
+          "longitude": -76.6022,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ae571b": {
+      "icao24": "ae571b",
+      "callsign": "PAT587",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": false,
+          "latitude": 38.9409,
+          "longitude": -76.2404,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ac08d4": {
+      "icao24": "ac08d4",
+      "callsign": null,
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "BWI"
+          ],
+          "on_ground": true,
+          "latitude": 39.1815,
+          "longitude": -76.6727,
+          "last_contact": 1797334135
+        }
+      ]
+    },
+    "icao24:a3ec5c": {
+      "icao24": "a3ec5c",
+      "callsign": "NASH10",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 39.4912,
+          "longitude": -78.0552,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a72b6b": {
+      "icao24": "a72b6b",
+      "callsign": "JBU379",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "IAD"
+          ],
+          "on_ground": false,
+          "latitude": 38.4946,
+          "longitude": -76.9702,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:ab349e": {
+      "icao24": "ab349e",
+      "callsign": "N821AM",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.9171,
+          "longitude": -78.7325,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a90356": {
+      "icao24": "a90356",
+      "callsign": "N680BF",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.4793,
+          "longitude": -78.0535,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a897e4": {
+      "icao24": "a897e4",
+      "callsign": "PDT5811",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 35.7496,
+          "longitude": -78.1999,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a81832": {
+      "icao24": "a81832",
+      "callsign": "SKQ45",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RDU"
+          ],
+          "on_ground": false,
+          "latitude": 36.0899,
+          "longitude": -79.4094,
+          "last_contact": 1797334270
+        }
+      ]
+    },
+    "icao24:a57b5a": {
+      "icao24": "a57b5a",
+      "callsign": "UPS846",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "SLC"
+          ],
+          "on_ground": true,
+          "latitude": 40.7946,
+          "longitude": -111.9776,
+          "last_contact": 1797334412
+        }
+      ]
+    },
+    "icao24:a0306c": {
+      "icao24": "a0306c",
+      "callsign": "FDX1461",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "TPA"
+          ],
+          "on_ground": false,
+          "latitude": 28.1629,
+          "longitude": -82.8446,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:add324": {
+      "icao24": "add324",
+      "callsign": "FDX1464",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "STL"
+          ],
+          "on_ground": false,
+          "latitude": 38.8167,
+          "longitude": -90.8705,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a3428e": {
+      "icao24": "a3428e",
+      "callsign": "AAL665Q",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSY"
+          ],
+          "on_ground": false,
+          "latitude": 30.0319,
+          "longitude": -90.144,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a72830": {
+      "icao24": "a72830",
+      "callsign": "N560PA",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "MSY"
+          ],
+          "on_ground": false,
+          "latitude": 30.2275,
+          "longitude": -89.5699,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a0f99e": {
+      "icao24": "a0f99e",
+      "callsign": "FDX1400",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RSW"
+          ],
+          "on_ground": false,
+          "latitude": 26.9849,
+          "longitude": -81.8505,
+          "last_contact": 1797334413
+        }
+      ]
+    },
+    "icao24:a92171": {
+      "icao24": "a92171",
+      "callsign": "FDX1465",
+      "origin_country": "United States",
+      "observations": [
+        {
+          "date": "2026-12-15",
+          "airports": [
+            "RSW"
+          ],
+          "on_ground": false,
+          "latitude": 26.7093,
+          "longitude": -82.2149,
+          "last_contact": 1797334413
         }
       ]
     }
