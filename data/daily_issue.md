@@ -5,11 +5,11 @@ Successful days: **19**
 
 ## Biggest moves
 
-- **SAN - San Diego International**: down; pressure score 65 -> 0; aircraft observed 0 -> 11.
-- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 57 -> 18.
-- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 55 -> 17.
-- **IAD - Washington Dulles**: activity changed; pressure score 0 -> 0; aircraft observed 34 -> 4.
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 7 -> 34.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 8 -> 192.
+- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 22 -> 172.
+- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 6 -> 145.
+- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 7 -> 123.
+- **ORD - Chicago O'Hare**: activity changed; pressure score 0 -> 0; aircraft observed 32 -> 139.
 
 ## Items changed
 
