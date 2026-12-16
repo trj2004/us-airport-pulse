@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-15
+# Airport Pulse for 2026-12-16
 
 Tracked airports: **36**
-Successful days: **18**
+Successful days: **19**
 
 ## Biggest moves
 
-- **SAN - San Diego International**: up; pressure score 0 -> 65; aircraft observed 28 -> 0.
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 70 -> 7.
-- **SFO - San Francisco International**: activity changed; pressure score 0 -> 0; aircraft observed 69 -> 6.
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 64 -> 8.
-- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 58 -> 6.
+- **SAN - San Diego International**: down; pressure score 65 -> 0; aircraft observed 0 -> 11.
+- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 57 -> 18.
+- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 55 -> 17.
+- **IAD - Washington Dulles**: activity changed; pressure score 0 -> 0; aircraft observed 34 -> 4.
+- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 7 -> 34.
 
 ## Items changed
 
