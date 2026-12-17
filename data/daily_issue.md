@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-16
+# Airport Pulse for 2026-12-17
 
 Tracked airports: **36**
-Successful days: **19**
+Successful days: **20**
 
 ## Biggest moves
 
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 8 -> 192.
-- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 22 -> 172.
-- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 6 -> 145.
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 7 -> 123.
-- **ORD - Chicago O'Hare**: activity changed; pressure score 0 -> 0; aircraft observed 32 -> 139.
+- **MIA - Miami International**: up; pressure score 0 -> 100; aircraft observed 105 -> 34.
+- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 172 -> 104.
+- **IAD - Washington Dulles**: down; pressure score 55 -> 0; aircraft observed 73 -> 99.
+- **ORD - Chicago O'Hare**: activity changed; pressure score 0 -> 0; aircraft observed 139 -> 91.
+- **PHL - Philadelphia International**: activity changed; pressure score 0 -> 0; aircraft observed 59 -> 106.
 
 ## Items changed
 

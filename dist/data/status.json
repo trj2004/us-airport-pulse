@@ -1,7 +1,7 @@
 {
-  "run_time": "2026-12-16T22:14:50.963676Z",
+  "run_time": "2026-12-17T19:08:49.300631Z",
   "first_run_date": "2026-11-27",
-  "days_with_success": 19,
+  "days_with_success": 20,
   "items": 36,
   "new_today": 0,
   "gone_today": 0,
@@ -24,7 +24,7 @@
       "name": "metar",
       "format": "json",
       "ok": true,
-      "count": 80,
+      "count": 102,
       "error": null
     },
     {
