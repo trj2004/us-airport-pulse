@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-20
+# Airport Pulse for 2026-12-21
 
 Tracked airports: **36**
-Successful days: **23**
+Successful days: **24**
 
 ## Biggest moves
 
-- **IAH - George Bush Houston**: activity changed; pressure score 0 -> 0; aircraft observed 95 -> 53.
-- **OAK - Oakland International**: activity changed; pressure score 0 -> 0; aircraft observed 131 -> 98.
-- **SFO - San Francisco International**: activity changed; pressure score 0 -> 0; aircraft observed 129 -> 96.
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 196 -> 167.
-- **DTW - Detroit Metro**: activity changed; pressure score 0 -> 0; aircraft observed 48 -> 28.
+- **DEN - Denver International**: activity changed; pressure score 0 -> 0; aircraft observed 130 -> 55.
+- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 134 -> 74.
+- **PHX - Phoenix Sky Harbor**: up; pressure score 0 -> 50; aircraft observed 167 -> 160.
+- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 159 -> 120.
+- **BOS - Boston Logan**: activity changed; pressure score 0 -> 0; aircraft observed 76 -> 39.
 
 ## Items changed
 
