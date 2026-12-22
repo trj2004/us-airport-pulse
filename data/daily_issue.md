@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-21
+# Airport Pulse for 2026-12-22
 
 Tracked airports: **36**
-Successful days: **24**
+Successful days: **25**
 
 ## Biggest moves
 
-- **DEN - Denver International**: activity changed; pressure score 0 -> 0; aircraft observed 130 -> 55.
-- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 134 -> 74.
-- **PHX - Phoenix Sky Harbor**: up; pressure score 0 -> 50; aircraft observed 167 -> 160.
-- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 159 -> 120.
-- **BOS - Boston Logan**: activity changed; pressure score 0 -> 0; aircraft observed 76 -> 39.
+- **EWR - Newark Liberty**: activity changed; pressure score 0 -> 0; aircraft observed 120 -> 178.
+- **PHL - Philadelphia International**: activity changed; pressure score 0 -> 0; aircraft observed 54 -> 108.
+- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 119 -> 169.
+- **PHX - Phoenix Sky Harbor**: down; pressure score 50 -> 0; aircraft observed 160 -> 107.
+- **SAN - San Diego International**: activity changed; pressure score 0 -> 0; aircraft observed 51 -> 94.
 
 ## Items changed
 
