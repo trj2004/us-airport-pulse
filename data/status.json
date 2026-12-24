@@ -1,7 +1,7 @@
 {
-  "run_time": "2026-12-23T20:00:35.529562Z",
+  "run_time": "2026-12-24T20:02:08.792731Z",
   "first_run_date": "2026-11-27",
-  "days_with_success": 26,
+  "days_with_success": 27,
   "items": 36,
   "new_today": 0,
   "gone_today": 0,
@@ -24,15 +24,15 @@
       "name": "metar",
       "format": "json",
       "ok": true,
-      "count": 98,
+      "count": 91,
       "error": null
     },
     {
       "name": "taf",
       "format": "json",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      "ok": true,
+      "count": 36,
+      "error": null
     }
   ],
   "sample_data": false
