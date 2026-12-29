@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-28
+# Airport Pulse for 2026-12-29
 
 Tracked airports: **36**
-Successful days: **31**
+Successful days: **32**
 
 ## Biggest moves
 
-- **RSW - Southwest Florida**: down; pressure score 80 -> 0; aircraft observed 52 -> 32.
-- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 158 -> 95.
-- **DEN - Denver International**: activity changed; pressure score 0 -> 0; aircraft observed 138 -> 83.
-- **TPA - Tampa International**: activity changed; pressure score 0 -> 0; aircraft observed 98 -> 54.
-- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 139 -> 97.
+- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 77 -> 139.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 95 -> 153.
+- **DEN - Denver International**: activity changed; pressure score 0 -> 0; aircraft observed 83 -> 126.
+- **SLC - Salt Lake City**: activity changed; pressure score 0 -> 0; aircraft observed 47 -> 90.
+- **JFK - John F. Kennedy**: activity changed; pressure score 0 -> 0; aircraft observed 97 -> 138.
 
 ## Items changed
 
