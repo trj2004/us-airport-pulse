@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-30
+# Airport Pulse for 2026-12-31
 
 Tracked airports: **36**
-Successful days: **33**
+Successful days: **34**
 
 ## Biggest moves
 
-- **SLC - Salt Lake City**: activity changed; pressure score 0 -> 0; aircraft observed 90 -> 29.
-- **MCO - Orlando International**: activity changed; pressure score 0 -> 0; aircraft observed 139 -> 92.
-- **FLL - Fort Lauderdale**: activity changed; pressure score 0 -> 0; aircraft observed 108 -> 72.
-- **MIA - Miami International**: up; pressure score 0 -> 35; aircraft observed 107 -> 69.
-- **LAX - Los Angeles International**: activity changed; pressure score 0 -> 0; aircraft observed 88 -> 59.
+- **IAD - Washington Dulles**: activity changed; pressure score 0 -> 0; aircraft observed 59 -> 107.
+- **SEA - Seattle-Tacoma**: activity changed; pressure score 5 -> 5; aircraft observed 39 -> 75.
+- **MIA - Miami International**: down; pressure score 35 -> 0; aircraft observed 69 -> 73.
+- **ATL - Hartsfield-Jackson Atlanta**: activity changed; pressure score 0 -> 0; aircraft observed 80 -> 114.
+- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 132 -> 98.
 
 ## Items changed
 
