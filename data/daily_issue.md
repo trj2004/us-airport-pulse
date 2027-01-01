@@ -1,15 +1,15 @@
-# Airport Pulse for 2026-12-31
+# Airport Pulse for 2027-01-01
 
 Tracked airports: **36**
-Successful days: **34**
+Successful days: **35**
 
 ## Biggest moves
 
-- **IAD - Washington Dulles**: activity changed; pressure score 0 -> 0; aircraft observed 59 -> 107.
-- **SEA - Seattle-Tacoma**: activity changed; pressure score 5 -> 5; aircraft observed 39 -> 75.
-- **MIA - Miami International**: down; pressure score 35 -> 0; aircraft observed 69 -> 73.
-- **ATL - Hartsfield-Jackson Atlanta**: activity changed; pressure score 0 -> 0; aircraft observed 80 -> 114.
-- **DAL - Dallas Love Field**: activity changed; pressure score 0 -> 0; aircraft observed 132 -> 98.
+- **PHX - Phoenix Sky Harbor**: activity changed; pressure score 0 -> 0; aircraft observed 155 -> 101.
+- **IAD - Washington Dulles**: activity changed; pressure score 0 -> 0; aircraft observed 107 -> 64.
+- **SAN - San Diego International**: up; pressure score 0 -> 35; aircraft observed 44 -> 23.
+- **ATL - Hartsfield-Jackson Atlanta**: activity changed; pressure score 0 -> 0; aircraft observed 114 -> 84.
+- **IAH - George Bush Houston**: activity changed; pressure score 0 -> 0; aircraft observed 68 -> 40.
 
 ## Items changed
 

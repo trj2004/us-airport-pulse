@@ -2447,3 +2447,75 @@ date,item_id,item,source,region,arrival_delay_minutes,departure_delay_minutes,gr
 2026-12-31,STL,St. Louis Lambert,opensky,Midwest,,,,,,,28,4,24,
 2026-12-31,TPA,Tampa International,faa,Southeast,0,0,0,0,0,0,,,,0
 2026-12-31,TPA,Tampa International,opensky,Southeast,,,,,,,79,11,68,
+2027-01-01,ATL,Hartsfield-Jackson Atlanta,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,ATL,Hartsfield-Jackson Atlanta,opensky,Southeast,,,,,,,84,25,59,
+2027-01-01,AUS,Austin-Bergstrom,faa,South Central,0,0,0,0,0,0,,,,0
+2027-01-01,AUS,Austin-Bergstrom,opensky,South Central,,,,,,,48,15,33,
+2027-01-01,BNA,Nashville International,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,BNA,Nashville International,opensky,Southeast,,,,,,,29,4,25,
+2027-01-01,BOS,Boston Logan,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,BOS,Boston Logan,opensky,Northeast,,,,,,,57,21,36,
+2027-01-01,BWI,Baltimore/Washington,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,BWI,Baltimore/Washington,opensky,Northeast,,,,,,,57,7,50,
+2027-01-01,CLT,Charlotte Douglas,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,CLT,Charlotte Douglas,opensky,Southeast,,,,,,,41,2,39,
+2027-01-01,DAL,Dallas Love Field,faa,South Central,0,0,0,0,0,0,,,,0
+2027-01-01,DAL,Dallas Love Field,opensky,South Central,,,,,,,107,20,87,
+2027-01-01,DEN,Denver International,faa,Mountain,0,0,0,0,0,0,,,,0
+2027-01-01,DEN,Denver International,opensky,Mountain,,,,,,,86,37,49,
+2027-01-01,DFW,Dallas Fort Worth,faa,South Central,0,0,0,0,0,0,,,,0
+2027-01-01,DFW,Dallas Fort Worth,opensky,South Central,,,,,,,109,20,89,
+2027-01-01,DTW,Detroit Metro,faa,Midwest,0,0,0,0,0,0,,,,0
+2027-01-01,DTW,Detroit Metro,opensky,Midwest,,,,,,,43,10,33,
+2027-01-01,EWR,Newark Liberty,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,EWR,Newark Liberty,opensky,Northeast,,,,,,,118,22,96,
+2027-01-01,FLL,Fort Lauderdale,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,FLL,Fort Lauderdale,opensky,Southeast,,,,,,,72,2,70,
+2027-01-01,HNL,Daniel K. Inouye Honolulu,faa,Pacific,0,0,0,0,0,0,,,,0
+2027-01-01,HNL,Daniel K. Inouye Honolulu,opensky,Pacific,,,,,,,15,3,12,
+2027-01-01,IAD,Washington Dulles,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,IAD,Washington Dulles,opensky,Northeast,,,,,,,64,18,46,
+2027-01-01,IAH,George Bush Houston,faa,South Central,0,0,0,0,0,0,,,,0
+2027-01-01,IAH,George Bush Houston,opensky,South Central,,,,,,,40,0,40,
+2027-01-01,JFK,John F. Kennedy,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,JFK,John F. Kennedy,opensky,Northeast,,,,,,,114,22,92,
+2027-01-01,LAS,Harry Reid International,faa,West,0,0,0,1,0,1,,,,24
+2027-01-01,LAS,Harry Reid International,opensky,West,,,,,,,49,17,32,
+2027-01-01,LAX,Los Angeles International,faa,West,0,0,0,0,0,0,,,,66
+2027-01-01,LAX,Los Angeles International,opensky,West,,,,,,,50,10,40,
+2027-01-01,MCO,Orlando International,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,MCO,Orlando International,opensky,Southeast,,,,,,,125,26,99,
+2027-01-01,MDW,Chicago Midway,faa,Midwest,0,0,0,0,0,0,,,,0
+2027-01-01,MDW,Chicago Midway,opensky,Midwest,,,,,,,73,27,46,
+2027-01-01,MIA,Miami International,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,MIA,Miami International,opensky,Southeast,,,,,,,72,2,70,
+2027-01-01,MSP,Minneapolis-Saint Paul,faa,Midwest,0,0,0,0,0,0,,,,0
+2027-01-01,MSP,Minneapolis-Saint Paul,opensky,Midwest,,,,,,,28,21,7,
+2027-01-01,MSY,Louis Armstrong New Orleans,faa,South Central,0,0,0,0,0,0,,,,0
+2027-01-01,MSY,Louis Armstrong New Orleans,opensky,South Central,,,,,,,25,4,21,
+2027-01-01,OAK,Oakland International,faa,West,0,0,0,0,0,0,,,,0
+2027-01-01,OAK,Oakland International,opensky,West,,,,,,,67,38,29,
+2027-01-01,ORD,Chicago O'Hare,faa,Midwest,0,0,0,0,0,0,,,,0
+2027-01-01,ORD,Chicago O'Hare,opensky,Midwest,,,,,,,75,27,48,
+2027-01-01,PDX,Portland International,faa,Northwest,0,0,0,0,0,0,,,,0
+2027-01-01,PDX,Portland International,opensky,Northwest,,,,,,,64,7,57,
+2027-01-01,PHL,Philadelphia International,faa,Northeast,0,0,0,0,0,0,,,,0
+2027-01-01,PHL,Philadelphia International,opensky,Northeast,,,,,,,59,6,53,
+2027-01-01,PHX,Phoenix Sky Harbor,faa,Southwest,0,0,0,0,0,0,,,,0
+2027-01-01,PHX,Phoenix Sky Harbor,opensky,Southwest,,,,,,,101,48,53,
+2027-01-01,RDU,Raleigh-Durham,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,RDU,Raleigh-Durham,opensky,Southeast,,,,,,,29,3,26,
+2027-01-01,RSW,Southwest Florida,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,RSW,Southwest Florida,opensky,Southeast,,,,,,,38,1,37,
+2027-01-01,SAN,San Diego International,faa,West,0,0,1,0,0,1,,,,22
+2027-01-01,SAN,San Diego International,opensky,West,,,,,,,23,8,15,
+2027-01-01,SEA,Seattle-Tacoma,faa,Northwest,0,0,0,0,0,1,,,,46
+2027-01-01,SEA,Seattle-Tacoma,opensky,Northwest,,,,,,,73,20,53,
+2027-01-01,SFO,San Francisco International,faa,West,0,0,0,0,0,0,,,,0
+2027-01-01,SFO,San Francisco International,opensky,West,,,,,,,66,38,28,
+2027-01-01,SLC,Salt Lake City,faa,Mountain,0,0,0,0,0,0,,,,0
+2027-01-01,SLC,Salt Lake City,opensky,Mountain,,,,,,,39,14,25,
+2027-01-01,STL,St. Louis Lambert,faa,Midwest,0,0,0,0,0,0,,,,0
+2027-01-01,STL,St. Louis Lambert,opensky,Midwest,,,,,,,17,2,15,
+2027-01-01,TPA,Tampa International,faa,Southeast,0,0,0,0,0,0,,,,0
+2027-01-01,TPA,Tampa International,opensky,Southeast,,,,,,,77,3,74,
